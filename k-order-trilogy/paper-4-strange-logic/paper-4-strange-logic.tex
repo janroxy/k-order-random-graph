@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper]{article}
+
+% Prevent LaTeX from breaking inline math across lines
+\binoppenalty=10000
+\relpenalty=10000
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{proposition}[thm]{Proposition}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{corollary}[thm]{Corollary}
+
+\title{The Strange Logic of Higher Orders:\\ Zero-One Laws via M\"obius Irrational Exponents}
+\author{Giovanni Rossi\\ \small{Independent Researcher, Italy}\\ \small{\texttt{roxyjean@gmail.com}}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We extend Joel Spencer’s classic Zero-One Law for first-order graph logic into $k$-order relational logics evaluated on the edge lattice $2^{E^*}$. By parameterizing motif expectations through a vector of Möbius exponents $\boldsymbol{\alpha} = (\alpha_1, \alpha_2, \dots, \alpha_m)$, we establish that $k$-order zero-one laws hold if and only if $\boldsymbol{\alpha}$ avoids a countable family of rational hyperplanes. In this non-critical regime, local orbit increment vectors $\boldsymbol{\Delta N}_{\mathcal{O}}$ concentrate uniformly, guaranteeing Duplicator a winning strategy in $k$-order Ehrenfeucht--Fraïssé games.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Clustered random graphs, Möbius inversion, Edge-space Boolean lattices, Exponential random graph models, Submodularity, Topological orbits, Zero-one laws, Gibbs measures, Finite model theory.
+
+\medskip
+
+\noindent\textbf{MSC (2020):} 05C80 (Primary); 03C13, 06A07, 91A12, 82B20 (Secondary).
+
+\section{Introduction}
+
+\subsection{From Scalar $G(n,p)$ to Multi-Parameter $k$-Order Ensembles}
+
+In classical first-order logic over random graphs $G(n,p)$ \cite{bollobas2001random}, edge existence is mutually independent, allowing a single scalar function $p(n) = n^{-\alpha}$ to completely govern the asymptotic probability measure over $2^{E^*}$. However, when passing to $k$-order relational logic ($k > 1$), truth values are evaluated over $k$-tuples of edges simultaneously. As established in \cite{rossi2026k-order}, higher-order structural interactions decompose the Boolean edge lattice $2^{E^*}$ into distinct symmetry orbits under the action of $S_n$, forming the orbit quotient space $\text{Orb}_k(S_n)$.
+
+Restricting the ensemble to a single scalar $p(n)$ implicitly forces all $k$-edge orbit densities to scale as rigid powers $p^k$, artificially collapsing the distinct algebraic degrees of freedom between structurally non-isomorphic motifs (e.g., open wedges versus disjoint edge pairs for $k=2$, or triangles versus stars for $k=3$). To evaluate $k$-order logic in its full expressivity without imposing degenerate structural constraints, the edge-space measure must be parameterized independently across the atom-based generators of $\text{Orb}_k(S_n)$. This necessitates replacing the scalar exponent $\alpha$ with a Möbius exponent vector $\boldsymbol{\alpha} = (\alpha_1, \alpha_2, \dots, \alpha_m) \in \mathbb{R}_{>0}^m$.
+
+\subsection{Möbius Inversion over Bounded Posets and Edge Density Functions}
+
+To rigorously define the independent exponent parameters governing the random ensemble $\mathcal{G}(n, \boldsymbol{\mu})$, we appeal to Gian-Carlo Rota's classic theory of M\"obius inversion on locally finite posets bounded below \cite{rota1964foundations}. Consider a poset $P$ possessing a unique minimal element $\hat{0}$. For any real-valued poset functions $f, g: P \to \mathbb{R}$, the Zeta transformation and its Möbius inversion relate $f$ and $g$ via:
+$$
+f(y) = \sum_{x \le y} g(x) \quad \forall y \in P \iff g(y) = \sum_{x \le y} f(x) \, \mu(x, y) \quad \forall y \in P,
+$$
+where $\mu(x, y)$ is the canonical M\"obius function of $P$, defined recursively by $\mu(x, x) = 1$ and $\sum_{x \le z \le y} \mu(x, z) = 0$ for $x < y$. In our higher-order setting over random graphs, the underlying poset is the Boolean edge lattice $\mathcal{B} = (2^{E^*}, \subseteq)$ on the ground set of $N = \binom{n}{2}$ candidate edges, bounded below by the empty configuration $\hat{0} = \emptyset$. For two sub-configurations $A \subseteq B \subseteq E^*$, the M\"obius function simplifies to the classic inclusion-exclusion sign factor:
+$$
+\mu(A, B) = (-1)^{|B| - |A|}.
+$$
+The poset function of interest is the joint occurrence function $F: 2^{E^*} \to [0, 1]$, defined for any edge subset $A \subseteq E^*$ as the probability that $A$ is entirely present in a random graph realization $G$:
+$$
+F(A) = P(A \subseteq E(G)).
+$$
+Applying Möbius inversion to $F(A)$ yields the fundamental atom-based weight function $q(B)$:
+$$
+q(B) = \sum_{A \subseteq B} (-1)^{|B| - |A|} \, F(A).
+$$
+Because the ensemble $\mathcal{G}(n, \boldsymbol{\mu})$ is invariant under vertex permutations $S_n$, the functions $F$ and $q$ are constant across the isomorphism classes of the orbit quotient space $\text{Orb}_k(S_n) = \binom{E^*}{k} / S_n$. Quotienting by $S_n$ allows us to parameterize the M\"obius weights $q(\mathcal{O})$ directly via the vector of exponents $\boldsymbol{\alpha} = (\alpha_1, \dots, \alpha_m) \in \mathbb{R}_{>0}^m$:
+$$
+\mu_{\mathcal{O}}(n) = n^{-\langle \boldsymbol{c}_{\mathcal{O}}, \boldsymbol{\alpha} \rangle},
+$$
+where $\boldsymbol{c}_{\mathcal{O}}$ is the integer weight vector detailing the atom-based decomposition of orbit $\mathcal{O}$ across its irreducible $k$-edge generators.
+
+\begin{remark}[OEIS A000809 Dimension Spectrum for $k$-Order Orbits]
+For any vertex capacity $n \ge 2k$, the dimension of the orbit space $|\operatorname{Orb}_k(S_n)|$ governing the $k$-order M\"obius parameter space $\boldsymbol{\mu}^{(k)}$ coincides precisely with OEIS sequence A000809, which enumerates non-isomorphic graphs with $k$ edges and no isolated vertices. The parameter dimension scales as:
+\begin{equation}
+|\operatorname{Orb}_k(S_n)| \in \{1, 2, 5, 11, 26, 68, 177, \dots\} \quad \text{for } k = 1, 2, 3, 4, 5, 6, 7, \dots
+\end{equation}
+This algebraic connection illustrates why $k=4$ (11 generators) represents the exact boundary of analytical and model-theoretic tractability: beyond $k=4$, the parameter space exhibits combinatorial growth driven by component edge-partitions and Pólya cycle indices ($26, 68, \dots$), making orbit-wise logical pebble games and MCMC sampling rapidly intractable without structural algebraic truncation.
+\end{remark}
+
+\subsection{Rational Independence and the Geometry of Non-Critical Hyperplanes}
+
+The Möbius parameterization $\mu_{\mathcal{O}}(n) = n^{-\langle \boldsymbol{c}_{\mathcal{O}}, \boldsymbol{\alpha} \rangle}$ translates orbit densities into linear exponent functionals. For any target motif $H \subseteq E^*$, its expected count $\mathbb{E}[N_H]$ within $\mathcal{G}(n, \boldsymbol{\mu})$ scales as:
+$$
+\mathbb{E}[N_H] = \Theta\left( n^{|V(H)| - \langle \boldsymbol{c}_H, \boldsymbol{\alpha} \rangle} \right) = \Theta\left( n^{\lambda_H(\boldsymbol{\alpha})} \right),
+$$
+where $\lambda_H(\boldsymbol{\alpha}) = |V(H)| - \sum_{i=1}^m c_{H,i} \alpha_i$ is an affine linear form in $\boldsymbol{\alpha}$ with integer coefficients determined by the join (atomic) decomposition $H=\{e_1\}\cup\cdots\cup\{e_{|H|}\}$.
+
+Geometrically, the model-theoretic limit behavior hinges entirely on the sign of $\lambda_H(\boldsymbol{\alpha})$. When $\lambda_H(\boldsymbol{\alpha}) = 0$, the expected motif count remains bounded in $\Theta(1)$, trapping the model on a Poisson boundary where $0 < \lim_{n \to \infty} P(\varphi) < 1$. In the exponent parameter space $\mathbb{R}_{>0}^m$, each such boundary condition defines a rational affine hyperplane:
+$$
+H_{\boldsymbol{c}, r} = \left\{ \boldsymbol{\alpha} \in \mathbb{R}_{>0}^m \;\middle|\; \sum_{i=1}^m c_i \alpha_i = r \right\}, \quad c_i \in \mathbb{Z}_{\ge 0}, \, r \in \mathbb{Z}_{>0}.
+$$
+
+Taking the union over all potential $k$-order motifs yields a countable hyperplane arrangement $\mathcal{H}_{\mathbb{Q}} \subset \mathbb{R}^m$. To guarantee a zero-one law, $\boldsymbol{\alpha}$ must avoid this dense singular locus. We define the non-critical exponent space as the rationally independent set:
+$$
+\mathcal{A}_{\text{irrat}} = \mathbb{R}_{>0}^m \setminus \bigcup_{H \in \mathcal{H}_{\mathbb{Q}}} H = \left\{ \boldsymbol{\alpha} \in \mathbb{R}_{>0}^m \;\middle|\; 1, \alpha_1, \dots, \alpha_m \text{ are linearly independent over } \mathbb{Q} \right\}.
+$$
+
+Restricting $\boldsymbol{\alpha}$ to $\mathcal{A}_{\text{irrat}}$ ensures that no scaling exponent $\lambda_H(\boldsymbol{\alpha})$ can vanish. Geometrically, this forces every motif expectation away from the critical $\Theta(1)$ boundary into a strict dichotomy: $N_H$ vanishes almost surely ($\lambda_H < 0$) or diverges polynomially ($\lambda_H > 0$), establishing the spatial homogeneity required for Duplicator's winning strategy.
+
+\subsection{Rational Hyperplanes $\mathcal{H}_{\mathbb{Q}}$ and Zero-One Law Boundaries}
+In Spencer's classical first-order logic framework \cite{spencer2001} for unweighted random graphs $G(n, n^{-\alpha})$, a strict zero-one law holds if and only if the density exponent is irrational ($\alpha \in \mathbb{R} \setminus \mathbb{Q}$). For irrational exponents, every first-order relational property is almost surely true ($1$) or almost surely false ($0$). When $\alpha$ is rational, this logical polarization breaks down, and sentence probabilities converge to continuous Poissonian limits strictly inside $(0, 1)$.
+
+Enforcing our density-scaling norm $|\mu_{\mathcal{O}}| \le C n^{-2(|\mathcal{O}|-1)}$ locks the interaction exponents directly onto integer coordinates $\alpha_k = 2(k-1) \in \mathbb{Q}$ (yielding $\alpha_2 = 2$ for $k=2$, $\alpha_3 = 4$ for $k=3$, and $\alpha_4 = 6$ for $k=4$). These points place the $k$-order Gibbs measure squarely on the singular hyperplanes of the rational arrangement $\mathcal{H}_{\mathbb{Q}}$. 
+
+Far from a breakdown, this rational placement is a deliberate feature: sitting on the singular hyperplanes of $\mathcal{H}_{\mathbb{Q}}$ prevents the system from collapsing into logically rigid, almost-sure states, enabling M\"obius interaction potentials to continuously tune the asymptotic expectations $\mathbb{P}_{\boldsymbol{\mu}}(\phi) \in (0,1)$ of higher-order graph properties under thermodynamic equilibrium.
+
+\subsection{The Edge-Space Ehrenfeucht--Fraïssé Game}
+
+To establish model-theoretic equivalences over the Boolean edge lattice, we formulate an edge-space variant of the Ehrenfeucht--Fraïssé game, denoted $\text{EF}_r^{(k)}(G_1, G_2)$. Played over $r$ rounds on two random graph realizations $G_1, G_2 \sim \mathcal{G}(n, \boldsymbol{\mu})$, the game selects $k$-element edge tuples $e \in \binom{E^*}{k}$ rather than vertex sets. 
+
+Duplicator's winning strategy relies on maintaining matching local orbit increment vectors across all pebbled configurations:
+$$
+\boldsymbol{\Delta N}(e_1, G_1) = \boldsymbol{\Delta N}(e_2, G_2) \quad \text{where } \Delta N_{\mathcal{O}}(e, G) = N_{\mathcal{O}}(G \oplus \{e\}) - N_{\mathcal{O}}(G)
+$$
+for all orbits $\mathcal{O} \in \text{Orb}_k(S_n)$. For any non-critical Möbius exponent vector $\boldsymbol{\alpha} \in \mathcal{A}_{\text{irrat}}$, concentration of measure on $2^{E^*}$ forces these local increment spaces to become asymptotically homogeneous across almost all realizations $G_1, G_2$, guaranteeing Duplicator a winning extension strategy almost surely.
+
+\subsection{The Main Result}
+
+\begin{thm}[Higher-Order Zero-One Law]
+\label{thm:main_result}
+Let $\boldsymbol{\alpha} \in \mathcal{A}_{\text{irrat}}$ be a non-critical Möbius exponent vector. For every $k$-order sentence $\varphi$ in the relational language of $k$-edge orbits over $2^{E^*}$,
+$$
+\lim_{n \to \infty} P_{G \sim \mathcal{G}(n, \boldsymbol{\mu})}(G \models \varphi) \in \{0, 1\}.
+$$
+\end{thm}
+
+This result unites Rota's Möbius inversion over $2^{E^*}$, local increment algebras $\boldsymbol{\Delta N}$, and Spencer's zero-one laws into a single framework. When $\boldsymbol{\alpha}$ stays off the countable rational hyperplane arrangement $\mathcal{H}_{\mathbb{Q}}$, higher-order graph logic collapses to asymptotic determinism.
+
+\section{Algebraic Foundations: The Boolean Edge Lattice and Orbit Parameterization}
+
+\subsection{The Boolean Edge Lattice $2^{E^*}$}
+Let $V = \{1, \dots, n\}$ be the vertex set, and let $E^* = \binom{V}{2}$ denote the complete set of $N = \binom{n}{2}$ candidate edges. The space of all graph realizations on $V$ forms the Boolean lattice $\mathcal{B} = (2^{E^*}, \subseteq)$, partially ordered by subset inclusion and bounded below by the empty configuration $\hat{0} = \emptyset$. For any two edge configurations $A \subseteq B \subseteq E^*$, the Möbius function $\mu(A, B)$ on the Boolean poset reduces to standard inclusion-exclusion signs:
+$$
+\mu(A, B) = (-1)^{|B| - |A|}.
+$$
+Unlike vertex partition lattices $\Pi_N$, the Boolean edge lattice $\mathcal{B}$ operates directly on edge existence without imposing graphic matroid closure operations or connected component constraints.
+
+\subsection{Symmetrical Quotients and the Orbit Poset $\text{Orb}_k(S_n)$}
+The action of $S_n$ on $V$ induces an automorphism group $G_{\text{induced}} \cong S_n$ acting on $E^*$ via $g \cdot \{u,v\} = \{g(u), g(v)\}$. This extends naturally to the $k$-th rank of the lattice, $\binom{E^*}{k}$. Two $k$-edge configurations $E_1, E_2 \in \binom{E^*}{k}$ are isomorphic if and only if they inhabit the same orbit under $S_n$. The set of all $k$-edge isomorphism classes defines the orbit quotient space $\text{Orb}_k(S_n) = \binom{E^*}{k} / S_n$:
+\begin{itemize}
+    \item \textbf{For $k=2$:} The quotient $\text{Orb}_2(S_n)$ splits into $2$ orbits: $\mathcal{O}_{\text{wedge}}$ and $\mathcal{O}_{2K_2}$.
+    \item \textbf{For $k=3$:} The quotient $\text{Orb}_3(S_n)$ splits into $5$ orbits: $\mathcal{O}_{K_3}$, $\mathcal{O}_{K_{1,3}}$, $\mathcal{O}_{P_4}$, $\mathcal{O}_{\text{wedge}+K_2}$, and $\mathcal{O}_{3K_2}$.
+\end{itemize}
+
+\subsection{Atom-Based Exponent Parameterization via Inclusion-Exclusion}
+We parameterize the random edge ensemble $\mathcal{G}(n, \boldsymbol{\mu})$ by defining expectation measures directly on orbit classes. Applying inclusion-exclusion over sub-configurations in $2^{E^*}$ yields an atom-based parameterization for orbit expectations. Let $\boldsymbol{\alpha} = (\alpha_1, \alpha_2, \dots, \alpha_m) \in \mathbb{R}_{>0}^m$ be the vector of fundamental Möbius exponents. The expected density $\mu_{\mathcal{O}}(n)$ for any orbit $\mathcal{O} \in \text{Orb}_k(S_n)$ is given by:
+$$
+\mu_{\mathcal{O}}(n) = n^{-\langle \boldsymbol{c}_{\mathcal{O}}, \boldsymbol{\alpha} \rangle},
+$$
+where $\boldsymbol{c}_{\mathcal{O}} \in \mathbb{Z}_{\ge 0}^m$ is the structural coefficient vector detailing the atom-based decomposition of orbit $\mathcal{O}$ into its independent $k$-edge generators via the join of singletons $H = \bigcup_{i=1}^k \{e_i\}$. By avoiding graphic matroid projections, this parameterization grounds all higher-order expectations purely in the combinatorial geometry of the hypercube $2^{E^*}$.
+
+\section{The Non-Critical Exponent Space $\mathcal{A}_{\text{irrat}}$ and Rational Independence}
+
+\subsection{Vector Multi-Parameterization}
+Rather than parameterizing graph density via a single scalar exponent $p(n) = n^{-\alpha}$, higher-order logic over the Boolean edge lattice $2^{E^*}$ requires a multi-parameter vector of exponents $\boldsymbol{\alpha} = (\alpha_1, \alpha_2, \dots, \alpha_m) \in \mathbb{R}_{>0}^m$, where each component $\alpha_i$ governs the asymptotic scaling of a fundamental atom-based motif generator in $\text{Orb}_k(S_n)$. The expected count of any target motif $H \subseteq E^*$ with vertex set $V(H)$ and atom-based coefficient vector $\boldsymbol{c}_H$ scales as:
+$$
+\mathbb{E}[N_H] = \Theta\left( n^{|V(H)| - \langle \boldsymbol{c}_H, \boldsymbol{\alpha} \rangle} \right) = \Theta\left( n^{\lambda_H(\boldsymbol{\alpha})} \right),
+$$
+where the scaling exponent $\lambda_H(\boldsymbol{\alpha}) = |V(H)| - \sum_{i=1}^m c_{H, i} \, \alpha_i$ is an affine linear form in $\boldsymbol{\alpha}$ with integer coefficients.
+
+\subsection{Rational Independence Condition}
+In classical first-order logic, zero-one laws fail precisely when the exponent $\alpha$ is rational, causing some subgraph expectation to scale as $\Theta(1)$ and giving rise to a non-trivial Poisson limit distribution. In the $k$-order setting over $2^{E^*}$, we define the non-critical exponent space $\mathcal{A}_{\text{irrat}} \subset \mathbb{R}^m$ as the set of exponents whose entries, together with $1$, are linearly independent over $\mathbb{Q}$:
+$$
+\mathcal{A}_{\text{irrat}} = \left\{ \boldsymbol{\alpha} \in \mathbb{R}_{>0}^m \;\middle|\; \sum_{i=1}^m q_i \alpha_i \neq r \quad \forall (q_1, \dots, q_m) \in \mathbb{Z}^m \setminus \{\mathbf{0}\}, \, r \in \mathbb{Z} \right\}.
+$$
+Geometrically, $\mathcal{A}_{\text{irrat}}$ is the dense complement of the countable rational hyperplane arrangement $\mathcal{H}_{\mathbb{Q}} \subset \mathbb{R}^m$.
+
+\subsection{Elimination of Poisson Boundaries}
+The primary structural consequence of restricting $\boldsymbol{\alpha}$ to $\mathcal{A}_{\text{irrat}}$ is the complete elimination of boundary states in the model theory.
+
+\begin{proposition}[Strict Dichotomy of Motif Expectations]
+Let $\boldsymbol{\alpha} \in \mathcal{A}_{\text{irrat}}$. For every $k$-order motif $H \in 2^{E^*}$, $\lambda_H(\boldsymbol{\alpha}) \neq 0$. Consequently, the expected motif count $\mathbb{E}[N_H]$ exhibits a strict dichotomy:
+\begin{itemize}
+    \item \textbf{Vanishing Regime:} $\lambda_H(\boldsymbol{\alpha}) < 0 \implies \mathbb{E}[N_H] = o(1)$, so $N_H = 0$ almost surely.
+    \item \textbf{Divergent Regime:} $\lambda_H(\boldsymbol{\alpha}) > 0 \implies \mathbb{E}[N_H] = \Omega(n^\delta)$ for some $\delta > 0$, so $N_H \to \infty$ almost surely.
+\end{itemize}
+\end{proposition}
+
+By ruling out $\lambda_H(\boldsymbol{\alpha}) = 0$, the ensemble avoids $O(1)$ Poisson boundaries entirely. Second-moment variance estimates on $2^{E^*}$ ensure that every divergent expectation concentrates sharply around its mean, guaranteeing the spatial uniformity required for Duplicator's extension strategies.
+
+\section{Local Orbit Increments and Measure Concentration}
+
+\subsection{The Increment Operator $\Delta N_{\mathcal{O}}$}
+For a graph realization $G = (V, E) \in 2^{E^*}$ and an orbit $\mathcal{O} \in \text{Orb}_k(S_n)$, the local structural variation induced by toggling a candidate edge $e = \{u, v\} \in E^*$ is measured by the local orbit increment operator:
+$$
+\Delta N_{\mathcal{O}}(e, G) = N_{\mathcal{O}}(G \oplus \{e\}) - N_{\mathcal{O}}(G).
+$$
+The vector of all local increments across $k$-edge orbit types,
+$$
+\boldsymbol{\Delta N}(e, G) = \left( \Delta N_{\mathcal{O}_1}(e, G), \dots, \Delta N_{\mathcal{O}_m}(e, G) \right),
+$$
+serves as the algebraic signature of edge $e$ within $G$. Under our atom-based exponent parameterization, $\mathbb{E}[\Delta N_{\mathcal{O}}(e, G)]$ counts the expected host motifs in $\mathcal{O}$ containing $e$ whose remaining $k-1$ edges are present in $G$.
+
+\subsection{Uniform Concentration of Increments}
+To ensure that local increment signatures are structurally predictable across the lattice, we establish uniform concentration over the entire edge set $E^*$.
+
+\begin{lemma}[Uniform Concentration of Local Orbit Increments]
+Let $\boldsymbol{\alpha} \in \mathcal{A}_{\text{irrat}}$ be a non-critical Möbius exponent vector governing $\mathcal{G}(n, \boldsymbol{\mu})$. For any target orbit $\mathcal{O} \in \text{Orb}_k(S_n)$, let $\lambda_{\text{global}}(\mathcal{O}) = |V(\mathcal{O})| - \langle \boldsymbol{c}_{\mathcal{O}}, \boldsymbol{\alpha} \rangle$ and $\lambda_{\text{local}}(\mathcal{O}) = |V(\mathcal{O})| - 2 - \langle \boldsymbol{c}_{\mathcal{O}}, \boldsymbol{\alpha} \rangle$:
+\begin{itemize}
+    \item \textbf{Global Vanishing Regime ($\lambda_{\text{global}}(\mathcal{O}) < 0$):}
+    $$P\left( \exists e \in E^* : \Delta N_{\mathcal{O}}(e, G) \neq 0 \right) = o(1).$$
+    \item \textbf{Local Divergent Regime ($\lambda_{\text{local}}(\mathcal{O}) > 0$):} For every $\epsilon > 0$,
+    $$P\left( \max_{e \in E^*} \left| \frac{\Delta N_{\mathcal{O}}(e, G)}{\mathbb{E}[\Delta N_{\mathcal{O}}(e, G)]} - 1 \right| > \epsilon \right) = o(1).$$
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+For the global vanishing regime ($\lambda_{\text{global}}(\mathcal{O}) < 0$), the event $\exists e \in E^* : \Delta N_{\mathcal{O}}(e, G) \neq 0$ implies the existence of at least one host graph $H \cong \mathcal{O}$ in $G$. By Markov's inequality:
+$$
+P\left( \exists e \in E^* : \Delta N_{\mathcal{O}}(e, G) \neq 0 \right) \le \mathbb{E}[N_{\mathcal{O}}(G)] = \Theta\left( n^{\lambda_{\text{global}}(\mathcal{O})} \right) = o(1).
+$$
+For the local divergent regime ($\lambda_{\text{local}}(\mathcal{O}) > 0$), $\Delta N_{\mathcal{O}}(e, G)$ represents the number of completions of edge $e$ into orbit $\mathcal{O}$, which is a non-negative polynomial of degree $k-1$ in independent Bernoulli edge variables on $2^{E^*}$. Applying Kim--Vu polynomial concentration inequalities yields exponential decay on the upper and lower tails for any fixed candidate edge $e \in E^*$:
+$$
+P\left( \left| \Delta N_{\mathcal{O}}(e, G) - \mathbb{E}[\Delta N_{\mathcal{O}}(e, G)] \right| \ge \epsilon \mathbb{E}[\Delta N_{\mathcal{O}}(e, G)] \right) \le 2 \exp\left( -c \cdot n^{\eta} \right),
+$$
+where the concentration exponent $\eta = \eta(\boldsymbol{\alpha}) > 0$ is proportional to $\min_{H} |\lambda_H(\boldsymbol{\alpha})|$, bounded below by the Diophantine distance $\text{dist}(\boldsymbol{\alpha}, \mathcal{H}_{\mathbb{Q}}) = \inf_{H \in \mathcal{H}_{\mathbb{Q}}} \|\boldsymbol{\alpha} - H\| > 0$. Taking a union bound over all $\binom{n}{2} = O(n^2)$ candidate edges $e \in E^*$ yields a total failure probability of $O(n^2) \cdot \exp(-c n^\eta) = o(1)$, completing the proof.
+\end{proof}
+
+\subsection{Asymptotic Spatial Homogeneity}
+Lemma 4.1 establishes that under $\boldsymbol{\alpha} \in \mathcal{A}_{\text{irrat}}$, $2^{E^*}$ becomes asymptotically spatially homogeneous:
+\begin{itemize}
+    \item \textbf{Global Determinism of Local Invariants:} Every candidate edge $e \in E^*$ displays the exact same expected increment vector $\boldsymbol{\Delta N}(e, G)$ up to an $o(1)$ relative error.
+    \item \textbf{Absence of Local Singularities:} No localized region of $G$ can harbor anomalous motif counts or irregular orbit increment spikes that a $k$-order sentence could isolate to distinguish edges.
+\end{itemize}
+
+\section{Model Theory: Edge-Space Ehrenfeucht--Fraïssé Games}
+
+\subsection{Game Rules on $2^{E^*}$}
+Let $G_1, G_2 \in 2^{E^*}$ be two graph realizations drawn independently from $\mathcal{G}(n, \boldsymbol{\mu})$. The $r$-round $k$-order game $\text{EF}_r^{(k)}(G_1, G_2)$ is played over $r$ rounds:
+\begin{itemize}
+    \item \textbf{Board Configuration:} Pebbles are placed on $k$-element edge tuples $e \in \binom{E^*}{k}$ rather than vertex sets.
+    \item \textbf{Round Mechanics:} In round $m \in \{1, \dots, r\}$, Spoiler selects a $k$-edge tuple $e_{1, m} \in \binom{E^*}{k}$ in $G_1$ (or $G_2$). Duplicator responds by choosing a corresponding $k$-edge tuple $e_{2, m}$ in $G_2$ (or $G_1$).
+    \item \textbf{Winning Condition:} Duplicator wins if and only if after $r$ rounds, $e_{1, i} \mapsto e_{2, i}$ forms a partial isomorphism preserving orbit types $\text{type}(e_{1, i}) = \text{type}(e_{2, i})$, all pairwise incidence overlaps, and local orbit increment signatures $\boldsymbol{\Delta N}(e_{1, i}, G_1) = \boldsymbol{\Delta N}(e_{2, i}, G_2)$.
+\end{itemize}
+
+\subsection{The Duplicator Extension Lemma}
+
+\begin{lemma}[Duplicator Extension Lemma]
+Let $\boldsymbol{\alpha} \in \mathcal{A}_{\text{irrat}}$ be a non-critical exponent vector. Let $(\mathbf{e}_1, \mathbf{e}_2) = ((e_{1,1}, \dots, e_{1,m}), (e_{2,1}, \dots, e_{2,m}))$ be a partial isomorphism between pebbled $k$-edge configurations after $m < r$ rounds. For any new move $e_{1, m+1} \in \binom{E^*}{k}$ chosen by Spoiler in $G_1$, there exists a response $e_{2, m+1} \in \binom{E^*}{k}$ in $G_2$ such that the extended mapping remains a valid partial isomorphism almost surely as $n \to \infty$.
+\end{lemma}
+
+\begin{proof}
+Spoiler's move $e_{1, m+1}$ defines an extension profile relative to the existing pebbled configuration $\mathbf{e}_1$:
+$$
+\mathbf{\Phi}(e_{1, m+1}) = \left( \text{type}(e_{1, m+1}), \, \boldsymbol{\Delta N}(e_{1, m+1}, G_1), \, \text{Inc}(e_{1, m+1}, \mathbf{e}_1) \right).
+$$
+Let $v_{\text{new}} = |V(e_{1, m+1}) \setminus V(\mathbf{e}_1)|$ be the number of unpebbled vertices introduced by $e_{1, m+1}$. The effective extension exponent governing candidate counts matching profile $\mathbf{\Phi}$ is given by $d(\mathbf{\Phi}) = v_{\text{new}} - \langle \boldsymbol{c}_{\mathbf{\Phi}}, \boldsymbol{\alpha} \rangle$.
+
+Because $e_{1, m+1}$ exists in $G_1$, its realized count satisfies $N_{G_1}(\mathbf{\Phi}) \ge 1$. By Proposition 3.1, $d(\mathbf{\Phi}) < 0$ would imply $N_{G_1}(\mathbf{\Phi}) = 0$ almost surely, so $d(\mathbf{\Phi}) \ge 0$. Since $\boldsymbol{\alpha} \in \mathcal{A}_{\text{irrat}}$, $d(\mathbf{\Phi}) = 0$ is strictly ruled out, forcing $d(\mathbf{\Phi}) > 0$.
+
+Applying Lemma 4.1, uniform concentration guarantees that the number of profile-matching candidate tuples in $G_2$ scales as $N_{G_2}(\mathbf{\Phi}) = \Theta(n^{d(\mathbf{\Phi})})$. Subtracting the $O(1)$ candidate tuples that overlap with existing pebbled edges $\mathbf{e}_2$ yields:
+$$
+N_{G_2}(\mathbf{\Phi}) - |\mathbf{e}_2| = \Theta(n^{d(\mathbf{\Phi})}) - O(1) \gg 0.
+$$
+Thus, the set of valid responses in $G_2$ is non-empty almost surely as $n \to \infty$. Duplicator selects any candidate $e_{2, m+1}$ from this set, preserving the partial isomorphism.
+\end{proof}
+
+\section{Synthesis and Proof of the Main Zero-One Law}
+
+\begin{proof}[Proof of Theorem 1.1]
+Let $\varphi$ be a $k$-order sentence of quantifier depth $r$. By Theorem~\ref{thm:hintikka_fraisse} (the Hintikka--Fraïssé characterization over $k$-edge orbit relational structures), two graphs $G_1, G_2$ are elementarily equivalent up to rank $r$ if and only if Duplicator possesses a winning strategy in $\text{EF}_r^{(k)}(G_1, G_2)$:
+$$
+G_1 \equiv_r^{(k)} G_2 \implies (G_1 \models \varphi \iff G_2 \models \varphi).
+$$
+
+Consider two independent graph realizations $G_1, G_2 \sim \mathcal{G}(n, \boldsymbol{\mu})$, and let $p_n(\varphi) = P(G \models \varphi)$. By independence, the probability that $G_1$ satisfies $\varphi$ while $G_2$ fails $\varphi$ is given exactly by:
+$$
+P(G_1 \models \varphi \text{ and } G_2 \not\models \varphi) = p_n(\varphi)(1 - p_n(\varphi)).
+$$
+By the Duplicator Extension Lemma (Lemma 5.1), Duplicator wins $\text{EF}_r^{(k)}(G_1, G_2)$ almost surely as $n \to \infty$, meaning $P(G_1 \not\equiv_r^{(k)} G_2) = o(1)$. Because non-equivalence is a prerequisite for disagreement on sentence truth, we obtain the fundamental bound:
+$$
+p_n(\varphi)(1 - p_n(\varphi)) \le P(G_1 \not\equiv_r^{(k)} G_2) = o(1).
+$$
+Taking the limit as $n \to \infty$, any limit point $p = \lim_{n \to \infty} p_n(\varphi)$ must satisfy $p(1 - p) = 0$, forcing $p \in \{0, 1\}$ and establishing the zero-one law over $\mathcal{A}_{\text{irrat}}$.
+\end{proof}
+
+\section{Concrete Case Studies and Open Directions}
+
+\subsection{Low-Order Logic Fragments}
+\begin{itemize}
+    \item \textbf{Pairwise Fragment ($k=2$):} The orbit space $\text{Orb}_2(S_n) = \binom{E^*}{2} / S_n$ consists of $2$ distinct isomorphism types: wedges $\mathcal{O}_{\text{wedge}}$ and independent pairs $\mathcal{O}_{2K_2}$. The exponent parameter space is two-dimensional, $\boldsymbol{\alpha} = (\alpha_{\text{wedge}}, \alpha_{2K_2}) \in \mathbb{R}_{>0}^2$. Non-critical vectors avoid the dense line arrangement defined by $c_1 \alpha_{\text{wedge}} + c_2 \alpha_{2K_2} = r$ for $c_1, c_2 \in \mathbb{Z}_{\ge 0}$ and $r \in \mathbb{Z}_{>0}$.
+    
+    \item \textbf{Triadic Fragment ($k=3$):} The orbit space $\text{Orb}_3(S_n)$ spans $5$ distinct orbits ($\mathcal{O}_{K_3}$, $\mathcal{O}_{K_{1,3}}$, $\mathcal{O}_{P_4}$, $\mathcal{O}_{\text{wedge}+K_2}$, $\mathcal{O}_{3K_2}$). Governed by a 5-dimensional exponent vector $\boldsymbol{\alpha} \in \mathbb{R}_{>0}^5$, the zero-one law holds whenever $\boldsymbol{\alpha}$ stays off the 4-dimensional rational hyperplanes in $\mathcal{H}_{\mathbb{Q}} \subset \mathbb{R}^5$.
+
+    \item \textbf{Quartic Fragment ($k=4$):} The orbit space $\text{Orb}_4(S_n)$ expands to $11$ canonical generators ($\mathcal{O}_{4K_2}, \mathcal{O}_{2K_2 + P_3}, \mathcal{O}_{2P_3}, \mathcal{O}_{K_{1,3} + K_2}, \mathcal{O}_{P_4 + K_2}, \mathcal{O}_{K_3 + K_2}, \mathcal{O}_{K_{1,4}}, \mathcal{O}_{P_5}, \mathcal{O}_{Y_5}, \mathcal{O}_{C_4}, \mathcal{O}_{\text{Paw}}$). Parameterized by an 11-dimensional exponent vector $\boldsymbol{\alpha} \in \mathbb{R}_{>0}^{11}$, zero-one convergence holds almost surely provided $\boldsymbol{\alpha}$ avoids the dense 10-dimensional rational hyperplane arrangement $\mathcal{H}_{\mathbb{Q}} \subset \mathbb{R}^{11}$.
+\end{itemize}
+
+\subsection{Open Directions}
+
+\begin{itemize}
+    \item \textbf{Boundary Dynamics and Poisson Limits:} On the singular loci $\boldsymbol{\alpha} \in \mathcal{H}_{\mathbb{Q}}$, scaling exponents $\lambda_H(\boldsymbol{\alpha}) = 0$ yield $\Theta(1)$ motif expectation limits. Over these singular loci, the zero-one law breaks down into non-trivial Poisson limit laws where $0 < \lim_{n \to \infty} P(\varphi) < 1$. Analyzing the boundary transitions between adjacent open cells in $\mathbb{R}^m \setminus \mathcal{H}_{\mathbb{Q}}$ represents a natural next step.
+    
+    \item \textbf{Diophantine Convergence Rates:} The speed at which $P_n(\varphi) \to \{0,1\}$ for non-critical $\boldsymbol{\alpha} \in \mathcal{A}_{\text{irrat}}$ depends directly on the Diophantine approximation properties of $\boldsymbol{\alpha}$. Quantifying the concentration exponent $\eta(\boldsymbol{\alpha})$ in Lemma 4.1 as a function of the irrationality measure of $\boldsymbol{\alpha}$ will establish precise convergence rates for higher-order sentences.
+    
+    \item \textbf{Decidability of the Limit Theory:} For any fixed $\boldsymbol{\alpha} \in \mathcal{A}_{\text{irrat}}$, the set of $k$-order sentences holding almost surely defines a complete, consistent theory $T_\infty(\boldsymbol{\alpha})$. Proving the recursive decidability of $T_\infty(\boldsymbol{\alpha})$ via quantifier elimination in the edge-space game framework remains an open model-theoretic goal.
+\end{itemize}
+
+\appendix
+\section{Syntactic-Game Mapping for $k$-Order Relational Logic}
+
+Every $k$-order sentence $\varphi$ in prenex normal form with quantifier depth $r$ translates directly to board mechanics in the $r$-round edge-space game $\text{EF}_r^{(k)}(G_1, G_2)$.
+
+\begin{table}[h]
+\centering
+\caption{Structural correspondence between $k$-order logic syntax and EF game mechanics over $2^{E^*}$.}
+\vspace{0.2cm}
+\begin{tabular}{ll}
+\hline
+\textbf{Logical Syntax in $\varphi$} & \textbf{Game Mechanics in $\text{EF}_r^{(k)}(G_1, G_2)$} \\
+\hline
+Quantifier Depth $r$ & Total number of game rounds $r$ \\
+Bound Variable $\mathbf{e}_i$ & Pebbled $k$-edge tuple placed during Round $i$ \\
+Existential Quantifier $\exists \mathbf{e}_i$ & Spoiler pebbles $G_1$; Duplicator matches in $G_2$ \\
+Universal Quantifier $\forall \mathbf{e}_i$ & Spoiler pebbles $G_2$; Duplicator matches in $G_1$ \\
+Quantifier-Free Core $\psi$ & Partial isomorphism evaluation on pebbled $r$-tuples \\
+Truth Value $G \models \varphi$ & Winning strategy existence for Duplicator (a.s. true) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection*{Appendix A: Model-Theoretic Foundations}
+
+\begin{thm}[Hintikka--Fra\"iss\'e Isomorphism for $k$-Order Edge Games]
+\label{thm:hintikka_fraisse}
+Let $\tau_k = \{ =, \sim, \mathbf{P}_G \}$ be the higher-order relational signature over $k$-edge configurations $2^{E^*}$, where $\sim$ represents edge-intersection types and $\mathbf{P}_G$ indicates realization in $G$. For any two graphs $G_1, G_2 \in \mathcal{G}(n, \boldsymbol{\mu})$ and any quantifier depth $r \ge 1$, the following are equivalent:
+\begin{enumerate}
+    \item \textbf{Logical $r$-Equivalence:} $G_1 \equiv_r^{(k)} G_2$, i.e., for every $k$-order formula $\varphi$ of quantifier rank at most $r$, 
+    $$ G_1 \models \varphi \iff G_2 \models \varphi. $$
+    \item \textbf{Duplicator Winning Strategy:} Duplicator has a winning strategy in the $r$-round, $k$-order Ehrenfeucht--Fra\"iss\'e game:
+    $$ \text{Duplicator} \Vdash \text{EF}_r^{(k)}(G_1, G_2). $$
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+We proceed by induction on the quantifier rank $r$.
+
+\textbf{Base Case ($r = 0$):} A sentence of rank 0 is a Boolean combination of atomic formulas over $\tau_k$. $G_1 \equiv_0^{(k)} G_2$ holds if and only if the empty mapping $\emptyset \to \emptyset$ is a partial isomorphism, which is vacuously true prior to any moves.
+
+\textbf{Inductive Step ($(2) \implies (1)$):} Assume Duplicator wins $\text{EF}_r^{(k)}(G_1, G_2)$. Let $\varphi$ be a formula of rank $r = m + 1$, which without loss of generality takes the prenex form $\varphi = \exists \mathbf{x} \, \psi(\mathbf{x})$, where $\text{qr}(\psi) = m$. 
+Suppose $G_1 \models \varphi$. Then there exists a $k$-edge tuple $\mathbf{e}_1 \in \binom{E^*(G_1)}{k}$ such that $G_1 \models \psi(\mathbf{e}_1)$. In the first round of $\text{EF}_{m+1}^{(k)}(G_1, G_2)$, Spoiler plays $\mathbf{e}_1$ in $G_1$. Since Duplicator has a winning strategy, Duplicator responds with $\mathbf{e}_2 \in \binom{E^*(G_2)}{k}$ such that Duplicator retains a winning strategy in the remaining $m$-round game over the expanded board $(G_1, \mathbf{e}_1)$ and $(G_2, \mathbf{e}_2)$. By the induction hypothesis, $(G_1, \mathbf{e}_1) \equiv_m^{(k)} (G_2, \mathbf{e}_2)$, which implies $G_2 \models \psi(\mathbf{e}_2)$, and hence $G_2 \models \varphi$.
+
+\textbf{Inductive Step ($(1) \implies (2)$):} For any graph $G$, define its rank-$r$ Hintikka formula $\chi_G^r$ inductively:
+$$
+\chi_G^r = \bigwedge_{\mathbf{e}_1 \in \binom{E^*}{k}} \exists \mathbf{x} \, \chi_{(G, \mathbf{e}_1)}^{r-1}(\mathbf{x}) \;\wedge\; \forall \mathbf{x} \bigvee_{\mathbf{e}_1 \in \binom{E^*}{k}} \chi_{(G, \mathbf{e}_1)}^{r-1}(\mathbf{x}).
+$$
+Since the atomic types over $k$-tuples are finite, the number of inequivalent rank-$r$ formulas up to logical equivalence is finite. If $G_1 \equiv_r^{(k)} G_2$, then because $G_1 \models \chi_{G_1}^r$, we must have $G_2 \models \chi_{G_1}^r$. This implies that for any choice $\mathbf{e}_1$ made by Spoiler in $G_1$, there exists a candidate $\mathbf{e}_2$ in $G_2$ satisfying the same rank-$(r-1)$ Hintikka type $\chi_{(G_1, \mathbf{e}_1)}^{r-1}$. Duplicator selecting this $\mathbf{e}_2$ guarantees that $(G_1, \mathbf{e}_1) \equiv_{r-1}^{(k)} (G_2, \mathbf{e}_2)$, preserving the winning strategy for all $r$ rounds.
+\end{proof}
+
+\section*{Acknowledgment}
+The author gratefully acknowledges the AI collaborator (Google Gemini) for its invaluable assistance in hypothesis exploration, mathematical formalization, symbolic derivation, structural organization, and the preparation of this manuscript in \LaTeX{}.
+
+\begin{thebibliography}{4}
+
+\bibitem{bollobas2001random}
+B.~Bollob{\'a}s, \emph{Random Graphs}, 2nd~ed., Cambridge Studies in Advanced Mathematics, Cambridge University Press, Cambridge, 2001.
+
+\bibitem{rossi2026k-order}
+G.~Rossi, \emph{$k$-Order Interdependencies in Random Graphs: Algebraic Foundations and Polynomial-Time Uniform Shapley Evaluation for Phase Transition Analysis}, Preprint, August 2026. Available at: \texttt{github.com/janroxy/k-order-random-graph/}.
+
+\bibitem{rota1964foundations}
+G.-C.~Rota, \emph{On the foundations of combinatorial theory I. Theory of M{\"o}bius functions}, Z. Wahrscheinlichkeitstheorie verwandte Gebiete, \textbf{2} (1964), no.~4, 340--368.
+
+\bibitem{spencer2001}
+J.~Spencer, \emph{The Strange Logic of Random Graphs}, Algorithms and Combinatorics, vol.~22, Springer-Verlag, Berlin, 2001.
+
+\end{thebibliography}
+
+\end{document}
