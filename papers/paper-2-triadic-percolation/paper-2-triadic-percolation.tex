@@ -9,8 +9,8 @@
 \usepackage{geometry}
 \geometry{margin=1in}
 
-\newtheorem{thm}{Theorem}[section]
 \newtheorem{definition}{Definition}[section]
+\newtheorem{thm}[definition]{Theorem}
 \newtheorem{proposition}[definition]{Proposition}
 \newtheorem{remark}[definition]{Remark}
 \newtheorem{axiom}[definition]{Axiom}
@@ -18,7 +18,7 @@
 \newtheorem{conjecture}[definition]{Conjecture}
 \newtheorem{corollary}[definition]{Corollary}
 
-\title{Triadic Higher-Order Percolation:\\ Submodular Möbius Bounds and FKG Association}
+\title{Triadic Higher-Order Percolation}
 \author{Giovanni Rossi\\ {\small Independent researcher, Italy}\\ {\small\texttt{roxyjean@gmail.com}}}
 \date{\today}
 
@@ -27,10 +27,10 @@
 \maketitle
 
 \begin{abstract}
-Traditional pairwise random graph models and unconstrained exponential families frequently treat local clustering either as a passive byproduct or as a source of catastrophic bimodal collapse. In this paper, we develop a rigorous algebraic framework for clustered random graphs grounded in the edge-space Boolean lattice $2^{E^*}$ under $3$-order ($k=3$) M\"obius support. Operating under the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$, we decompose edge triplets into five distinct topological orbits—triangles, 3-stars, paths of length 3, wedge-disjoint edge configurations, and three mutually disjoint edges—enabling independent and precise control over local motif formation. To prevent thermodynamic degeneracy, we establish explicit orbit-wise submodularity saturation bounds that guarantee diminishing marginal returns and secure the Fortuin--Kasteleyn--Ginibre (FKG) positive association inequality for monotone graph properties. Furthermore, we prove that density-scaled M\"obius norms maintain Hessian convexity of the variational free energy, derive polynomial-time $\mathcal{O}(n^6)$ closed-form uniform Shapley values via Owen integration on the cubic multilinear extension, and construct localized Metropolis--Hastings increment rules for efficient MCMC sampling. Drawing a structural parallel to logical edge-space lattices shows how submodularity constraints replace abrupt zero-one polarization with smooth, tunable thermodynamic convergence, providing a sound foundation for higher-order generative network design.
+We study random graphs whose energy is a set function of M\"obius order at most $3$ on the edge-space Boolean lattice $2^{E^*}$, invariant under vertex relabelling, following the framework of $k$-order random graphs. Such a model has exactly eight parameters, one for each graph with at most three edges and no isolated vertices: edges, wedges, disjoint edge pairs, triangles, 3-stars, paths of length $3$, a wedge with a disjoint edge, and three disjoint edges. We give an exact criterion for submodularity of the energy, and show that it describes the attractive regime: there the Gibbs measure satisfies the Fortuin--Kasteleyn--Ginibre (FKG) inequality and stochastically dominates the Erd\H{o}s--R\'enyi graph $G(n, p_0)$ with $p_0 = (1+e^{\mu_1})^{-1}$, which yields a giant component whenever $n p_0 \to c > 1$. We express the wedge and 3-star terms as exact degree potentials, derive the linear identities that tie the orbit counts together, and give exact, verified orbit increments for single-edge Metropolis--Hastings sampling at cost $\mathcal{O}(\Delta)$ per step. Finally we show that attractive third-order potentials face a scaling dilemma: under the density scaling that makes the mean-field free energy convex the triangle term has a vanishing effect, without scaling sparse clustered states are only metastable, and under the standard dense scaling the model is asymptotically an Erd\H{o}s--R\'enyi mixture. Stable, tunable clustering therefore requires leaving the attractive regime, which we formulate as an open problem.
 \end{abstract}
 
-\textbf{Keywords:} Clustered random graphs; M\"obius inversion; Edge-space Boolean lattices; Exponential random graph models; Submodularity; Topological orbits; Shapley value; Gibbs measures.
+\textbf{Keywords:} Clustered random graphs; M\"obius inversion; Edge-space Boolean lattices; Exponential random graph models; Submodularity; FKG inequality; Stochastic domination; Topological orbits; Gibbs measures.
 
 \textbf{MSC (2020):} 05C80 (Primary); 06A07, 91A12, 82B20 (Secondary).
 
@@ -41,16 +41,17 @@ The statistical modeling of complex networks has historically relied on pairwise
 
 When researchers attempt to control higher-order topology in classical ERGMs by injecting motif-based parameters, the models notoriously break down into structural degeneracy, undergoing catastrophic bimodal phase transitions where networks collapse into either empty graphs or complete cliques. Furthermore, fully isotropic hypergraph expansions ($S_{E^*}$) treat all subsets of identical cardinality as equivalent, introducing topological blindness that makes it impossible to distinguish clustered motifs from diffuse sparsity.
 
-\subsection{The 3-Order Paradigm Shift}
-To overcome these barriers, we advance from pairwise curvature \cite{rossi2026k-order} to an orbit-resolved, third-order M\"obius framework over the edge-space Boolean lattice $2^{E^*}$. By restricting our expansion to the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$, we decompose edge triplets into five distinct topological orbits ($\mathcal{O}_{K_3}, \mathcal{O}_{K_{1,3}}, \mathcal{O}_{P_4}, \mathcal{O}_{\text{wedge}+K_2}, \mathcal{O}_{3K_2}$). This algebraic shift transforms triangles and star configurations from descriptive outputs into active, mathematically controlled design parameters.
+\subsection{Third-Order M\"obius Models}
+Building on the $k$-order framework of \cite{rossi2026k-order}, in which a random graph is the Gibbs measure $\mathbb{P}_f \propto \exp(-f)$ of a set function $f$ on $2^{E^*}$ with M\"obius support on subsets of at most $k$ edges, we study the case $k = 3$ under the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$. This is the smallest order at which triangles, 3-stars and paths of length $3$ receive their own parameters, and the model is an exponential random graph model whose sufficient statistics are the counts of all graphs with at most three edges \cite{frank1986markov}. Our aim is to state exactly what these third-order parameters can and cannot do.
 
 \subsection{Main Contributions}
-The core contributions of this work include:
 \begin{enumerate}
-    \item \textbf{Orbit-Wise Submodularity and FKG Bounds:} Establishing rigorous saturation inequalities ($\mu_{K_3} + 2\mu_{K_{1,3}} \le 0$) that guarantee diminishing marginal returns and preserve positive statistical association via the Fortuin--Kasteleyn--Ginibre (FKG) inequality \cite{fkg1971}.
- \item \textbf{ERGM Degeneracy Avoidance:} Bounding the Hessian spectral norm of $\ln Z(\boldsymbol{\mu})$ via density-scaled M\"obius norms ($|\mu_{\mathcal{O}}| \le C n^{-2(|\mathcal{O}|-1)}$) to ensure strict log-partition convexity (and free energy concavity), thereby eliminating sampling collapse.
-    \item \textbf{Polynomial-Time Shapley Evaluation:} Deriving a cubic multilinear extension and applying Owen's integration path \cite{owen1977multilinear} to compute exact uniform Shapley values and edge centralities in $\mathcal{O}(n^6)$ time, bypassing exponential game-theoretic barriers.
-    \item \textbf{Macro-Scale Asymptotic Control:} Mapping multi-stage cubic percolation thresholds, star-path degree distribution skewness, and active motif-driven clustering control.
+    \item \textbf{The model:} the $S_n$-invariant $3$-order random graph has $8$ parameters, independent of $n$ (Section~\ref{sec:orbits}).
+    \item \textbf{Submodularity and FKG:} an exact criterion for submodularity of the energy (Proposition~\ref{prop:submodularity}), which identifies it with the attractive regime in which the FKG inequality holds.
+    \item \textbf{Percolation under attraction:} in the attractive regime the model stochastically dominates $G(n,p_0)$, so a giant component exists whenever $n p_0 \to c > 1$ (Theorem~\ref{thm:domination} and Corollary~\ref{cor:giant}).
+    \item \textbf{Degrees and motifs:} the wedge and 3-star terms are exact degree potentials, and the orbit counts satisfy linear identities that limit how independently the parameters act (Section~\ref{sec:macro}).
+    \item \textbf{Sampling:} exact, verified orbit increments for single-edge Metropolis--Hastings dynamics, at cost $\mathcal{O}(\Delta)$ per step (Section~\ref{sec:increments}).
+    \item \textbf{The scaling dilemma:} in the attractive regime, third-order potentials either have a vanishing effect, give only metastable clustering, or reduce to Erd\H{o}s--R\'enyi behaviour (Section~\ref{sec:scaling_dilemma}).
 \end{enumerate}
 
 \section{Boolean Lattices and Set Functions on Edge Spaces}
@@ -148,7 +149,7 @@ Because $f$ is an energy, submodularity of $f$ means that $\log \mathbb{P}$ is s
 \section{Maximum Entropy and ERGM Degeneracy}
 
 \subsection{Maximum Entropy Formulation over $2^{E^*}$}
-To rigorously construct the probability distribution over the edge-space Boolean lattice $2^{E^*}$, we invoke Jaynes' Maximum Entropy principle. Given macroscopic constraints on the expected edge count and the expected counts of the 7 orbits of Section~\ref{sec:orbits}, the least-biased probability measure maximizing the Gibbs-Shannon entropy $-\sum_{S} \mathbb{P}(S) \ln \mathbb{P}(S)$ is the Gibbs edge measure of an energy of the form~\eqref{eq:energy} \cite[Theorem~4.1]{rossi2026k-order}:
+To rigorously construct the probability distribution over the edge-space Boolean lattice $2^{E^*}$, we invoke Jaynes' Maximum Entropy principle \cite{jaynes1957}. Given macroscopic constraints on the expected edge count and the expected counts of the 7 orbits of Section~\ref{sec:orbits}, the least-biased probability measure maximizing the Gibbs-Shannon entropy $-\sum_{S} \mathbb{P}(S) \ln \mathbb{P}(S)$ is the Gibbs edge measure of an energy of the form~\eqref{eq:energy} \cite[Theorem~4.1]{rossi2026k-order}:
 \begin{equation}
 \mathbb{P}_{\boldsymbol{\mu}}(S) = \frac{1}{Z(\boldsymbol{\mu})} \exp \big( -f(S) \big), \qquad Z(\boldsymbol{\mu}) = \sum_{S \subseteq E^*} \exp \big( -f(S) \big),
 \end{equation}
@@ -279,7 +280,7 @@ This group action preserves the metric and combinatorial geometry of graphs. Und
 By anchoring the M\"obius support to $G_{\text{induced}}$, we achieve a powerful balance between expressive power and parameter parsimony:
 \begin{enumerate}
     \item \textbf{Parameter Dimensionality:} Instead of an unmanageable combinatorial explosion, the parameter space for $k=3$ is restricted to the $8$ orbit weights $\mu_1$, $\mu_W$, $\mu_D$, $\mu_{K_3}$, $\mu_{K_{1,3}}$, $\mu_{P_4}$, $\mu_{\text{wedge}+K_2}$, $\mu_{3K_2}$ of~\eqref{eq:energy}, a number that does not depend on $n$.
-    \item \textbf{Topological Sensitivity:} Each orbit channel acts as an independent structural control valve. Modulating $\mu_{K_3}$ directly tunes local clustering and transitivity, while $\mu_{K_{1,3}}$ regulates hub formation and degree centralization.
+    \item \textbf{Topological Sensitivity:} Each orbit has its own parameter: $\mu_{K_3}$ acts on triangle closure through the conditional odds of each edge, and $\mu_W$ and $\mu_{K_{1,3}}$ act on the degree sequence (Section~\ref{sec:macro}). The orbit counts are linked by the identities of Section~\ref{sec:macro}, so the parameters do not control the expected counts independently.
     \item \textbf{Invariance Compliance:} The resulting Gibbs measure strictly respects vertex relabeling, ensuring that macroscopic network properties remain independent of arbitrary node indexing while remaining fully sensitive to higher-order motif architecture.
 \end{enumerate}
 
@@ -323,15 +324,9 @@ With adjacency sets and an array of degrees, $c$ costs $\mathcal{O}(\min(d_u, d_
 
 \section{Concluding Remarks}
 
-This work establishes a rigorous mathematical foundation for generating structured, clustered random networks by bridging lattice-theoretic M\"obius inversion with edge-space hypercube expansions at order $k=3$. By moving beyond the passive descriptive limits of pairwise models and the topological blindness of isotropic edge-space symmetries, our framework introduces several decisive breakthroughs:
+At order $3$ under vertex symmetry, M\"obius coordinates give a complete, identifiable parametrization of the clustered random graphs studied here, with eight parameters independent of $n$. Submodularity of the energy, which we characterized exactly, is the attractive regime: it gives positive association and domination of $G(n, p_0)$, and hence a giant component whenever $G(n,p_0)$ has one, but it is also the regime in which exponential random graph models degenerate. The exact degree and count identities, together with the verified orbit increments, make the model straightforward to sample.
 
-First, by anchoring the M\"obius support to the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$, we successfully isolate higher-order interactions into five distinct isomorphism orbits. This preserves geometric sensitivity while reducing parameter complexity to a tractable polynomial scale. 
-
-Second, the establishment of orbit-wise submodularity saturation bounds and density-scaled M\"obius norms ($| \mu_{\mathcal{O}} | \le C n^{-2(|\mathcal{O}|-1)}$) directly solves the long-standing ERGM degeneracy paradox. By guaranteeing strict convexity of the variational free energy and satisfying the FKG lattice correlation inequality \cite{fkg1971}, the framework eliminates bimodal sampling collapse and ensures thermodynamic stability.
-
-Third, the integration of cubic multilinear extensions with Owen's integral formula provides an exact, polynomial-time ($\mathcal{O}(n^6)$) mechanism for computing cooperative game-theoretic Shapley values and edge centralities, bypassing exponential computational barriers.
-
-Finally, mapping macro-scale asymptotics—including multi-stage cubic percolation thresholds, star-path coupled degree distributions, and active triad density control—proves that local algebraic constraints can successfully govern global network architecture. Future research will explore the natural generalisation of these tensor-algebraic lattice principles to full hypergraph simplicial complexes and empirical benchmarking across biological and social network topologies.
+The main limitation is the scaling dilemma of Section~\ref{sec:scaling_dilemma}: no scaling of attractive third-order coefficients yields sparse graphs with stable, tunable clustering. A dedicated numerical study of the metastable regime at $k = 3$, and the open problem of Appendix~A on mixed-sign coefficients, are the natural next steps.
 
 \appendix
 
@@ -371,17 +366,17 @@ C.~M.~Fortuin, P.~W.~Kasteleyn, and J.~Ginibre, \emph{Correlation inequalities o
 \bibitem{frank1986markov}
 O.~Frank and D.~Strauss, \emph{Markov graphs}, J. Amer. Statist. Assoc., \textbf{81} (1986), no.~395, 832--842.
 
+\bibitem{jaynes1957}
+E.~T.~Jaynes, \emph{Information theory and statistical mechanics}, Phys. Rev., \textbf{106} (1957), no.~4, 620--630.
+
 \bibitem{liggett1997}
 T.~M.~Liggett, R.~H.~Schonmann, and A.~M.~Stacey, \emph{Domination by product measures}, Ann. Probab., \textbf{25} (1997), no.~1, 71--95.
-
-\bibitem{owen1977multilinear}
-G.~Owen, \emph{Multilinear extensions of games}, Management Sci., \textbf{18} (1972), no.~5-part-2, P64--P79.
 
 \bibitem{parknewman2004}
 J.~Park and M.~E.~J.~Newman, \emph{Solution of the two-star model of a network}, Phys. Rev. E, \textbf{70} (2004), 066146.
 
 \bibitem{rossi2026k-order}
-G.~Rossi, \emph{$k$-Order Interdependencies in Random Graphs: Algebraic Foundations and Polynomial-Time Uniform Shapley Evaluation for Phase Transition Analysis}, Preprint, August 2026. Available at: \texttt{https://github.com/janroxy/k-order-random-graph/}.
+G.~Rossi, \emph{$k$-Order Interdependencies in Random Graphs: Algebraic Foundations and Polynomial-Time Shapley Evaluation for Phase Transition Analysis}, Preprint, 2026. Available at: \texttt{https://github.com/janroxy/k-order-random-graph/}.
 
 \bibitem{wasserman1996logit}
 S.~Wasserman and P.~Pattison, \emph{Logit models and logistic regressions for social networks: I. An introduction to Markov graphs and $p^*$}, Psychometrika, \textbf{61} (1996), no.~3, 401--425.
