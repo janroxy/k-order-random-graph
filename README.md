@@ -1,33 +1,40 @@
-## Repository Structure
+# k-Order Random Graphs
+
+LaTeX sources and compiled PDFs for a series of four papers on $k$-order
+dependent random graphs and higher-order percolation, by Giovanni Rossi.
+
+## Papers
+
+| # | Title | Folder |
+|---|-------|--------|
+| 1 | $k$-Order Interdependencies in Random Graphs: Algebraic Foundations and Polynomial-Time Uniform Shapley Evaluation for Phase Transition Analysis | [`papers/paper-1-k-order-foundations`](papers/paper-1-k-order-foundations) |
+| 2 | Triadic Higher-Order Percolation: Submodular Möbius Bounds and FKG Association | [`papers/paper-2-triadic-percolation`](papers/paper-2-triadic-percolation) |
+| 3 | Quasi-Native 2-Connectedness in Higher-Order Percolation | [`papers/paper-3-k4-biconnectivity`](papers/paper-3-k4-biconnectivity) |
+| 4 | The Strange Logic of Higher Orders: Zero-One Laws via Möbius Irrational Exponents | [`papers/paper-4-strange-logic`](papers/paper-4-strange-logic) |
+
+## Repository structure
 
 ```text
 k-order-random-graph/
-├── LICENSE                             # CC-BY 4.0 International License
-├── README.md                           # Master repository documentation
-│
-├── papers/
-│   ├── paper-1-k-order-foundations/   # LaTeX source & PDF for Paper 1
-│   ├── paper-2-triadic-percolation/    # LaTeX source & PDF for Paper 2
-│   ├── paper-3-k4-biconnectivity/      # LaTeX source & PDF for Paper 3
-│   └── paper-4-strange-logic/          # LaTeX source & PDF for Paper 4
-│
-└── code/
-    ├── orbit_enumeration/              # Orb_k(S_n) counts & cycle index evaluations
-    ├── owen_shapley/                   # Multilinear extension & O(n^6) Owen integration
-    └── mcmc_samplers/                  # Localized Metropolis-Hastings edge-flip routines
+├── LICENSE                             # CC BY 4.0 International License
+├── README.md
+└── papers/
+    ├── paper-1-k-order-foundations/    # LaTeX source, PDF and references.bib for Paper 1
+    ├── paper-2-triadic-percolation/    # LaTeX source & PDF for Paper 2
+    ├── paper-3-k4-biconnectivity/      # LaTeX source & PDF for Paper 3
+    └── paper-4-strange-logic/          # LaTeX source & PDF for Paper 4
+```
 
-Creative Commons Attribution 4.0 International Public License
+## Building
 
-By exercising the Licensed Rights,
-You accept and agree to be bound by the 
-terms and conditions of this Creative Commons Attribution 4.0
-International 
-Public License ("Public License").
+Each paper builds from its own folder, for example:
 
-You are free to:
-- Share — copy and redistribute the material
-in any medium or format
-- Adapt — remix, transform, and build upon the material for any purpose
-Under the condition
-that you give appropriate credit to Giovanni Rossi (2026).
-[https://creativecommons.org/licenses/by/4.0/]
+```sh
+cd papers/paper-1-k-order-foundations
+latexmk -pdf paper-1-k-order-foundations.tex
+```
+
+## License
+
+Released under the [Creative Commons Attribution 4.0 International License](LICENSE).
+Please give appropriate credit to Giovanni Rossi (2026).
