@@ -208,58 +208,57 @@ The expected value of any orbit statistic $N_{\mathcal{O}}(S)$ under the maximum
 \end{equation}
 The global clustering coefficient compares triangles with wedges, $C_3 = 3N_{K_3}/N_W$, so a target value $C_{\text{target}} \approx 3\,\mathbb{E}[N_{K_3}]/\mathbb{E}[N_W]$ is approached by tuning the triangle coefficient $\mu_{K_3}$ together with the wedge coefficient $\mu_W$. At finite $n$, any target vector of expected counts in the interior of the marginal polytope is attained by a unique $\boldsymbol{\mu}$ \cite[Theorem~4.1]{rossi2026k-order}, but by Section~\ref{sec:scaling_dilemma} that $\boldsymbol{\mu}$ may lie in a near-degenerate region.
 
-\section{Multilinear Extensions and Polynomial-Time Shapley Computation}
+\section{Shapley Values}
+\label{sec:shapley}
+Shapley values of edges for $3$-order energies need no separate treatment here, because Paper~1 settles them \cite[Section~5]{rossi2026k-order}. For a set function of order at most $k$, the Shapley value of an edge is $\phi_e = \sum_{T \ni e} \mu(T)/|T|$, which costs $\mathcal{O}(m^{k-1})$ operations per edge, so $\mathcal{O}(m^2)$ for $k = 3$, instead of a sum over $2^{m-1}$ coalitions. Under $G_{\text{induced}} \cong S_n$ all edges are symmetric players, and the efficiency and symmetry axioms give $\phi_e = f(E^*)/m$ for every edge \cite[Corollary~5.4]{rossi2026k-order}; with the orbit sizes of Section~\ref{sec:orbits}, $f(E^*) = \mu_1 m + \sum_{\mathcal{O} \in \Omega_2 \cup \Omega_3} \mu_{\mathcal{O}} |\mathcal{O}|$ is available in closed form. Shapley values become informative edge centralities only for energies that are not $S_n$-invariant.
 
-\subsection{Cubic Multilinear Extension over the Hypercube}
-To evaluate marginal contributions, edge centralities, and cooperative game-theoretic allocations across the edge-space Boolean lattice $2^{E^*}$, we extend discrete set functions to continuous relaxations over the hypercube $[0,1]^m$ (where $m = \binom{n}{2}$). 
+\section{Percolation, Degrees and Motifs}
+\label{sec:macro}
 
-Using the M\"obius coefficients $\hat{f}(T)$ up to order $k=3$, the cubic multilinear extension $F: [0,1]^m \to \mathbb{R}$ is defined as:
-\begin{equation}
-F(\mathbf{x}) = \sum_{\substack{T \subseteq E^* \\ 1 \le |T| \le 3}} \hat{f}(T) \prod_{e \in T} x_e
-\end{equation}
-where $x_e \in [0,1]$ represents the independent activation probability or fractional inclusion weight of edge $e$. By restricting the expansion to $k=3$, the multilinear extension captures local motif synergies—such as triangles and star clusters—while remaining analytically tractable.
+We now turn to the macroscopic behaviour of the $3$-order random graph: (a) the emergence of the giant component, (b) the vertex degrees, and (c) motif densities.
 
-\subsection{Owen Integration and Closed-Form Shapley Evaluation}
-In classical cooperative game theory, computing the exact Shapley value for every edge requires summing over all subsets, incurring an intractable exponential cost of $\mathcal{O}(2^{\binom{n}{2}})$. However, leveraging the multilinear extension $F(\mathbf{x})$, Owen's integral formula \cite{owen1977multilinear} along the uniform diagonal of the hypercube yields the exact closed-form uniform Shapley value $\phi_e(f)$ for any edge $e \in E^*$:
-\begin{equation}
-\phi_e(f) = \sum_{j=1}^{3} \frac{\mu_j}{j} \binom{m-1}{j-1}
-\end{equation}
-where $m = \binom{n}{2}$ and $\mu_j$ represents the isotropic or orbit-aggregated M\"obius coefficients up to order $k=3$.
+\subsection{The Giant Component under Attraction}
+\label{sec:percolation}
+When all interactions are attractive, the $3$-order random graph contains an Erd\H{o}s--R\'enyi graph whose edge probability is set by $\mu_1$ alone.
 
-\begin{thm}[Polynomial Complexity of $3$-Order Shapley Values]
-Under the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$ and the $k=3$ orbit decomposition, evaluating these symmetric path integrals bypasses the exponential $2^{\binom{n}{2}}$ barrier entirely, reducing computational complexity to:
-\begin{equation}
-\text{Complexity} = \mathcal{O}(n^6).
-\end{equation}
+\begin{thm}[Domination of $G(n, p_0)$]
+\label{thm:domination}
+Let $f$ be given by~\eqref{eq:energy} with $\mu_W, \mu_D \le 0$ and $\mu_{\mathcal{O}} \le 0$ for all $\mathcal{O} \in \Omega_3$, and let $p_0 = (1 + e^{\mu_1})^{-1}$. Then $\mathbb{P}_f$ stochastically dominates $G(n, p_0)$: there is a coupling of $S \sim \mathbb{P}_f$ and $G \sim G(n, p_0)$ with $G \subseteq S$. In particular $\mathbb{P}_f(\mathcal{A}) \ge \mathbb{P}_{G(n,p_0)}(\mathcal{A})$ for every increasing graph property $\mathcal{A}$.
 \end{thm}
 
-This polynomial computability enables efficient, exact game-theoretic sensitivity analysis and edge-centrality ranking for networks driven by higher-order topological interactions.
+\begin{proof}
+For an edge $e$ and any set $S'$ of other edges, the Gibbs form gives \cite[Theorem~6.4]{rossi2026k-order}
+\[
+\mathbb{P}_f(e \in S \mid S \setminus \{e\} = S') = \big(1 + \exp(\Delta_e f(S'))\big)^{-1}, \qquad \Delta_e f(S') = \mu_1 + \sum_{\mathcal{O} \in \Omega_2 \cup \Omega_3} \mu_{\mathcal{O}} N_{\mathcal{O}}(e, S').
+\]
+All coefficients $\mu_{\mathcal{O}}$ are non-positive and all counts $N_{\mathcal{O}}(e,S')$ are non-negative, so $\Delta_e f(S') \le \mu_1$ and the conditional probability is at least $p_0$. Order the edges $e_1, \dots, e_m$. The conditional probability that $e_i \in S$ given the states of $e_1, \dots, e_{i-1}$ is an average of the conditional probabilities above, so it is also at least $p_0$. Let $U_1, \dots, U_m$ be independent uniform on $[0,1]$, put $e_i$ in $S$ when $U_i$ is at most this conditional probability, and put $e_i$ in $G$ when $U_i \le p_0$. Then $S \sim \mathbb{P}_f$, $G \sim G(n,p_0)$ and $G \subseteq S$ \cite{liggett1997}.
+\end{proof}
 
-\section{Cubic Phase Transitions and Macro-Scale Asymptotics}
+\begin{corollary}[Giant Component]
+\label{cor:giant}
+In the setting of Theorem~\ref{thm:domination}, suppose $n p_0 \to c > 1$, that is, $\mu_1 = \log(n/c) + o(1)$. Then for every $\varepsilon > 0$ the largest component $C_{\max}$ of $S \sim \mathbb{P}_f$ satisfies $|C_{\max}| \ge (\beta(c) - \varepsilon)\, n$ with probability tending to one, where $\beta(c)$ is the largest solution of $\beta = 1 - e^{-c\beta}$.
+\end{corollary}
 
-To establish structural continuity with our pairwise framework \cite{rossi2026k-order}, we analyze the macro-scale behavior of the $k=3$ model through three fundamental asymptotic lenses: (a) the emergence of the giant component, (b) the vertex degree distribution, and (c) active triad and motif densities.
+\begin{proof}
+Under the coupling of Theorem~\ref{thm:domination}, the largest component of $S$ is at least that of $G$, and $|C_{\max}(G)|/n \to \beta(c)$ in probability for $G \sim G(n, c/n)$ \cite{bollobas2001random}.
+\end{proof}
 
-\subsection{The Giant Component and Cubic Percolation}
-In the 2-order baseline, the percolation threshold is governed by a quadratic branching condition. Lifting this to $k=3$ incorporates cubic gradient terms and the 5 topological orbits, transforming the transition into a multi-stage percolation process. 
+Attractive third-order interactions can therefore only bring the giant component forward, compared with independent edges at the same $\mu_1$. The comparison is in the parameter $\mu_1$, not in the mean degree: attraction also raises the edge density, and the threshold measured in mean degree need not move. Under full edge-exchangeability it does not move at all, since such models are mixtures of $G(n,M)$ and their giant component appears exactly at mean degree $1$ \cite[Theorem~6.1 and Corollary~6.2]{rossi2026k-order}. Whether vertex-induced triplet interactions can shift the threshold in mean degree is open.
 
-Let $\tilde{p}_e(p)$ be the effective edge activation probability along the diagonal of the Boolean hypercube. The critical percolation threshold $p_c$, marking the divergence of expected connected component sizes and the birth of the macroscopic giant component, is dictated by the generalized cubic branching condition where the spectral radius of the local neighborhood operator equals unity:
+\subsection{Vertex Degrees and the Star Orbits}
+The wedge and 3-star counts are functions of the degree sequence:
 \begin{equation}
-(n-1) \left( \mu_1 + \mu_2(m-1)p_c + \mu_3 \binom{m-1}{2}p_c^2 \right) = 1.
+N_W(S) = \sum_{v \in V} \binom{d_v}{2}, \qquad N_{K_{1,3}}(S) = \sum_{v \in V} \binom{d_v}{3},
 \end{equation}
-Depending on the signs and orbit-weighted magnitudes of $\mu_{K_3}$ and $\mu_{K_{1,3}}$, this cubic root structure enables accelerated local connectivity and smooth motif-catalyzed phase boundaries without triggering abrupt mean-field collapse.
+because a wedge or a 3-star is determined by its centre and a choice of two or three of its edges. The energy~\eqref{eq:energy} therefore contains the exact degree potential $\sum_v \big( \mu_W \binom{d_v}{2} + \mu_{K_{1,3}} \binom{d_v}{3} \big)$. A repulsive 3-star coefficient $\mu_{K_{1,3}} > 0$ penalizes high degrees cubically and concentrates the degree distribution. An attractive one, $\mu_{K_{1,3}} < 0$, rewards high degrees cubically and favours hubs; with coefficients of order one this drives the model towards dense graphs, the known degeneracy of star models \cite{parknewman2004}.
 
-\subsection{Vertex Degree Distribution and Star-Path Coupling}
-Unlike pairwise models where the degree distribution is shaped purely by edge density and simple thinning, the $k=3$ framework directly couples node degrees to higher-order structural motifs—specifically the 3-star orbit ($\mathcal{O}_{K_{1,3}}$) and the path orbit ($\mathcal{O}_{P_4}$). 
-
-Because individual vertices serve as the focal hubs for 3-star configurations, the expected degree distribution $\mathbb{P}(d_v = k)$ acquires higher-order skewness. The local neighborhood potential shifts the effective Poissonian degree expansion of classic Erd\H{o}s--R\'enyi graphs toward clustered or heavy-tailed degree profiles, governed by the marginal contributions of star-forming M\"obius weights satisfying the submodularity saturation constraint:
-\begin{equation}
-\mu_{K_3} + 2\mu_{K_{1,3}} \le 0.
-\end{equation}
-
-\subsection{Active Triad and Motif Densities}
-In 2-order models, triads ($K_3$) act merely as a passive descriptive output, illustrating that pairwise curvature cannot independently tune clustering. In sharp contrast, the $k=3$ framework elevates triangles and star motifs into \textbf{active design parameters}. 
-
-By assigning independent M\"obius parameters $\mu_{\mathcal{O}}$ across the 5 isomorphism classes within the bounds permitted by our orbit-wise submodularity inequalities, the generative model can independently prescribe expected global clustering coefficients and local motif densities. This transforms triad control from a post-hoc observation into an explicit, mathematically stable control knob for synthetic network generation.
+\subsection{Motif Densities}
+The triangle coefficient acts on triangle closure exactly: holding the other orbit counts fixed, each triangle that an edge closes multiplies its conditional odds by $\exp(-\mu_{K_3})$ \cite[Theorem~6.4]{rossi2026k-order}. The orbit counts are not independent statistics, however. For a graph $S$ with $s = |S|$ edges, classifying the third edge added to a wedge or to a disjoint pair gives
+\begin{align}
+(s-2)\, N_W(S) &= 3N_{K_3}(S) + 3N_{K_{1,3}}(S) + 2N_{P_4}(S) + N_{\text{wedge}+K_2}(S), \\
+(s-2)\, N_D(S) &= N_{P_4}(S) + 2N_{\text{wedge}+K_2}(S) + 3N_{3K_2}(S),
+\end{align}
+and the five triplet counts sum to $\binom{s}{3}$. The disconnected orbits are thus close to density-modulated versions of the pair orbits; for instance $\mu_{3K_2} N_{3K_2}$ differs from a function of $s$ and $N_W$, $N_D$ only through the connected triplet counts. Each M\"obius parameter is identifiable \cite[Corollary~3.7]{rossi2026k-order}, but the parameters do not act as independent controls of the corresponding expected counts, and by Section~\ref{sec:scaling_dilemma} attractive settings that raise clustering at sparse density do so only in metastable states.
 
 \section{Vertex-Induced Symmetry and Topological Sensitivity}
 
@@ -428,8 +427,14 @@ C.~M.~Fortuin, P.~W.~Kasteleyn, and J.~Ginibre, \emph{Correlation inequalities o
 \bibitem{frank1986markov}
 O.~Frank and D.~Strauss, \emph{Markov graphs}, J. Amer. Statist. Assoc., \textbf{81} (1986), no.~395, 832--842.
 
+\bibitem{liggett1997}
+T.~M.~Liggett, R.~H.~Schonmann, and A.~M.~Stacey, \emph{Domination by product measures}, Ann. Probab., \textbf{25} (1997), no.~1, 71--95.
+
 \bibitem{owen1977multilinear}
 G.~Owen, \emph{Multilinear extensions of games}, Management Sci., \textbf{18} (1972), no.~5-part-2, P64--P79.
+
+\bibitem{parknewman2004}
+J.~Park and M.~E.~J.~Newman, \emph{Solution of the two-star model of a network}, Phys. Rev. E, \textbf{70} (2004), 066146.
 
 \bibitem{rossi2026k-order}
 G.~Rossi, \emph{$k$-Order Interdependencies in Random Graphs: Algebraic Foundations and Polynomial-Time Uniform Shapley Evaluation for Phase Transition Analysis}, Preprint, August 2026. Available at: \texttt{https://github.com/janroxy/k-order-random-graph/}.
