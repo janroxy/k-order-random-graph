@@ -20,7 +20,7 @@
 
 \maketitle
 \begin{abstract}
-We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge as a degenerate, zero-variance $k=1$ baseline of a broader multidimensional interaction structure. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$ under edge-exchangeable symmetry, we define $k$-order dependent random graphs and prove that their effective parameter space collapses from $2^{\binom{n}{2}}$ to $\mathcal{O}(n^{2k})$. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, establish polynomial-time tractability for the uniform Shapley value, and map these structures directly to shifts in critical phase transitions and giant component emergence.
+We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$ under edge-exchangeable symmetry, we define $k$-order dependent random graphs and prove that their effective parameter space collapses from $2^{\binom{n}{2}}$ to $\mathcal{O}(n^{2k})$. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, establish polynomial-time tractability for the uniform Shapley value, and map these structures directly to shifts in critical phase transitions and giant component emergence.
 \end{abstract}
 
 \noindent \textbf{Keywords:} $k$-order dependent random graphs, Boolean lattices, M\"obius inversion, multilinear extension, uniform Shapley value, phase transitions, admissible permutation subgroup.
@@ -38,7 +38,7 @@ Classical random graph theory, anchored predominantly by the Erd\H{o}s--R\'enyi 
 
 Traditional attempts to model higher-order dependencies typically rely on vertex-based hypergraphs or simplicial complexes \cite{battiston2020,giusti2016}. However, grouping arbitrary subsets of vertices as hyperedges introduces heavy combinatorial friction \cite{bianconi2021} and obscures the geometry of pairwise relationships. This structural limitation echoes foundational developments in combinatorial lattice theory established by Rota \cite{rota1964}, where partially ordered sets and finite Boolean algebras were studied through the rigorous lens of M\"obius inversion rather than unstructured hypergraph heuristics.
 
-In this work, we present a conceptual and structural shift: moving the carrier space of higher-order interactions entirely onto the complete edge set $E^* = \binom{V}{2}$ of $K_n$. Leveraging lattice-theoretic set functions and bounded M\"obius support over the finite Boolean lattice $2^{E^*}$, we construct a rigorous algebraic framework where classical independent models emerge strictly as the degenerate, zero-variance $k=1$ baseline \cite{rossi2019}.
+In this work, we present a conceptual and structural shift: moving the carrier space of higher-order interactions entirely onto the complete edge set $E^* = \binom{V}{2}$ of $K_n$. Leveraging lattice-theoretic set functions and bounded M\"obius support over the finite Boolean lattice $2^{E^*}$, we construct a rigorous algebraic framework in which a random graph is the Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ of a set function $f$, and classical independent-edge models emerge exactly as the $k=1$ case \cite{rossi2019}.
 
 Furthermore, we address the classical computational barrier of cooperative game theory—where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general—by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. By enforcing edge-exchangeable symmetry, we prove that bounding the M\"obius support to order $k$ collapses the effective parameter space down to $\mathcal{O}(n^{2k})$, unlocking polynomial-time evaluation of uniform Shapley values and exact analytical mapping of phase transition thresholds.
 
@@ -82,8 +82,6 @@ While simplicial complexes constrain interactions to downward-closed vertex subs
 \label{sec:canonical_embedding}
 Let $V$ be a finite vertex set with $|V| = n$, and let $E^* = \binom{V}{2}$ denote the complete edge set of $K_n$, with cardinality $m = \binom{n}{2}$. The power set $2^{E^*}$, ordered by set inclusion, forms a finite Boolean lattice of dimension $m$. Every element $S \in 2^{E^*}$ represents a specific subgraph of $K_n$. 
 
-By shifting our analytical locus from the vertex set to the edge set $E^*$, we canonically embed classical random graphs into an edge-centric Boolean algebra $2^{E^*}$, where global topological constraints are transparently tracked via set functions while preserving all underlying relational information.
-
 By shifting our analytical locus from the vertex set to the edge set $E^*$, we canonically embed classical random graphs into an edge-centric Boolean algebra $2^{E^*}$, where global topological constraints are transparently tracked via set functions while preserving all underlying relational information \cite{rossi2019}.
 
 \subsection{Set Functions and M\"obius Inversion}
@@ -98,13 +96,34 @@ The inverse transformation yields the M\"obius coefficients explicitly for any $
 \]
 These coefficients $\mu(T)$ measure the pure, irreducible interaction contribution of the exact edge subset $T$, stripping away all lower-order subset effects.
 
-\subsection{Recovering Classical Models: The $k=1$ Degenerate Baseline}
+\subsection{Gibbs Measures of Edge-Space Set Functions}
+\label{sec:gibbs_definition}
+Throughout this paper a set function on the edge space defines a random graph through its Gibbs measure. We use the energy convention: $f$ plays the role of a Hamiltonian, and subgraphs of lower energy are more likely.
+
+\begin{definition}[Gibbs Edge Measure]
+\label{def:gibbs}
+Let $f: 2^{E^*} \to \mathbb{R}$ with $f(\emptyset) = 0$. The Gibbs edge measure of $f$ is the probability distribution on the subgraphs of $K_n$
+\[
+\mathbb{P}_f(S) = \frac{1}{Z_f} \exp(-f(S)), \qquad Z_f = \sum_{S \subseteq E^*} \exp(-f(S)).
+\]
+\end{definition}
+
+Under this convention a negative M\"obius coefficient $\mu(T) < 0$ lowers the energy of every subgraph containing $T$, so it favours the joint presence of the edges in $T$ (an attractive interaction). A positive coefficient disfavours it (a repulsive interaction). Every strictly positive distribution on $2^{E^*}$ is $\mathbb{P}_f$ for exactly one normalized $f$, namely $f(S) = \log \mathbb{P}(\emptyset) - \log \mathbb{P}(S)$.
+
+\subsection{Recovering Classical Models: The $k=1$ Case}
 \label{sec:degenerate_baseline}
-To anchor our approach within classical random graph theory, we examine the behavior of the standard Erd\H{o}s--R\'enyi model $G(n,p)$ through this lattice lens.
+To anchor our approach within classical random graph theory, we examine the Erd\H{o}s--R\'enyi model $G(n,p)$ through this lattice lens.
 
 \begin{proposition}
-The classical Erd\H{o}s--R\'enyi model $G(n,p)$ corresponds to a purely modular (additive) set function $f(S) = p|S|$ whose M\"obius inversion $\mu$ is supported exclusively on the singleton atoms of $2^{E^*}$, with $\mu(\{e\}) = p$ for all $e \in E^*$, and $\mu(T) = 0$ for all $|T| > 1$. Thus, $G(n,p)$ represents the degenerate $k=1$ boundary point where all higher-order interaction curvature is nullified.
+\label{prop:er_baseline}
+Let $0 < p < 1$ and $\theta = \log\frac{1-p}{p}$. The Erd\H{o}s--R\'enyi model $G(n,p)$ is the Gibbs edge measure of the modular (additive) set function $f(S) = \theta |S|$, whose M\"obius inversion is supported exclusively on the singleton atoms of $2^{E^*}$, with $\mu(\{e\}) = \theta$ for all $e \in E^*$ and $\mu(T) = 0$ for all $|T| > 1$. More generally, $\mathbb{P}_f$ has independent edges if and only if $f$ is modular, in which case edge $e$ is present with probability $p_e = (1 + e^{\mu(\{e\})})^{-1}$.
 \end{proposition}
+
+\begin{proof}
+If $f(S) = \sum_{e \in S} \mu(\{e\})$, then $\exp(-f(S)) = \prod_{e \in S} e^{-\mu(\{e\})}$ factorizes over edges and $Z_f = \prod_{e \in E^*} (1 + e^{-\mu(\{e\})})$, so $\mathbb{P}_f(S) = \prod_{e \in S} p_e \prod_{e \notin S} (1 - p_e)$ with $p_e = (1 + e^{\mu(\{e\})})^{-1}$. For $\mu(\{e\}) = \theta$ this gives $p_e = p$, which is $G(n,p)$. Conversely, if the edges are independent with probabilities $p_e \in (0,1)$, then $f(S) = \log \mathbb{P}(\emptyset) - \log \mathbb{P}(S) = \sum_{e \in S} \log\frac{1-p_e}{p_e}$ is modular.
+\end{proof}
+
+Thus $G(n,p)$ is the $k=1$ case: all M\"obius interaction terms of order two or more vanish.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %    SECTION    3  :  K-ORDER DEPENDENT SET FUNCTIONS AND SUPPORT COLLAPSE
@@ -115,11 +134,22 @@ The classical Erd\H{o}s--R\'enyi model $G(n,p)$ corresponds to a purely modular 
 
 \subsection{Definition of $k$-Order Support}
 \label{sec:k_support}
-To capture structured, multi-way interactions without falling into full combinatorial explosion, we restrict the granularity of the edge-space dependency. A set function $f: 2^{E^*} \to \mathbb{R}$ is said to be of \textbf{order $k$} if its M\"obius inversion $\mu$ \cite{rota1964} (as defined in Section~\ref{sec:mobius_inversion}) is supported exclusively on a subfamily $X^* \subseteq 2^{E^*}$ such that the cardinality of the largest interacting subset is bounded by $k$:
+To capture structured, multi-way interactions without falling into full combinatorial explosion, we restrict the granularity of the edge-space dependency. A set function $f: 2^{E^*} \to \mathbb{R}$ is said to be of \textbf{order $k$} if its M\"obius inversion $\mu$ \cite{rota1964} (as defined in Section~\ref{sec:mobius_inversion}) is supported exclusively on a subfamily $X^* \subseteq 2^{E^*}$ such that the cardinality of every interacting subset is at most $k$:
 \[
-\max_{T \in X^*} |T| = k, \quad \text{where } \mu(T) = 0 \text{ for all } T \notin X^*
+\max_{T \in X^*} |T| \le k, \quad \text{where } \mu(T) = 0 \text{ for all } T \notin X^*
 \]
-This restriction controls the parameter space, ensuring that every non-zero M\"obius coefficient corresponds precisely to an interaction among a specific collection of edges in $K_n$. Under this setting, the classical Erd\H{o}s--R\'enyi model $G(n,p)$ examined in Section~\ref{sec:degenerate_baseline} represents the strict $k=1$ baseline, where non-zero M\"obius support is restricted entirely to singleton atoms.
+This restriction controls the parameter space, ensuring that every non-zero M\"obius coefficient corresponds precisely to an interaction among a specific collection of edges in $K_n$. Under this setting, the classical Erd\H{o}s--R\'enyi model $G(n,p)$ examined in Section~\ref{sec:degenerate_baseline} is the $k=1$ case, where non-zero M\"obius support is restricted entirely to singleton atoms.
+
+\begin{definition}[$k$-Order Random Graph]
+\label{def:k_order_random_graph}
+A \textbf{$k$-order random graph} on $n$ vertices is the Gibbs edge measure (Definition~\ref{def:gibbs})
+\[
+\mathbb{P}_f(S) = \frac{1}{Z_f} \exp\Big(-\sum_{T \subseteq S,\ |T| \le k} \mu(T)\Big)
+\]
+of a normalized set function $f$ of order at most $k$. Its parameters are the M\"obius coefficients $\mu(T)$, $1 \le |T| \le k$.
+\end{definition}
+
+By Proposition~\ref{prop:er_baseline}, the $1$-order random graphs are exactly the independent-edge models, and $G(n,p)$ is the symmetric one among them.
 
 \subsection{Edge-Exchangeable M\"obius Support Collapse}
 \label{sec:support_collapse}
@@ -215,32 +245,32 @@ This geometric dimension confirms the overall coordinate parameter bounds establ
 To construct a canonical probability measure over the Boolean lattice $2^{E^*}$ without introducing unverified structural constraints beyond specified $k$-order interaction marginals, we apply Jaynes' Maximum Entropy Principle \cite{jaynes1957}.
 
 \begin{theorem}[Maximum Entropy $k$-Order Distribution]
-Let $\mathcal{P}(2^{E^*})$ be the space of probability distributions over the subgraphs of $K_n$. Given expected interaction constraints $\mathbb{E}_P[u_T] = \alpha_T$ for all edge subsets $T \subseteq E^*$ with $|T| \le k$ (where $u_T(S) = \mathbf{1}_{T \subseteq S}$ denotes the unanimity game basis function), the distribution $P^* \in \mathcal{P}(2^{E^*})$ that maximizes the Gibbs-Shannon entropy
+Let $\mathcal{P}(2^{E^*})$ be the space of probability distributions over the subgraphs of $K_n$. Given expected interaction constraints $\mathbb{E}_P[u_T] = \alpha_T$ for all edge subsets $T \subseteq E^*$ with $1 \le |T| \le k$ (where $u_T(S) = \mathbf{1}_{T \subseteq S}$ denotes the unanimity game basis function), the distribution $P^* \in \mathcal{P}(2^{E^*})$ that maximizes the Gibbs-Shannon entropy
 \[
 H(P) = -\sum_{S \subseteq E^*} P(S) \log P(S)
 \]
-is uniquely given by the Gibbs measure:
+is unique and, whenever some strictly positive distribution satisfies the constraints, it is the $k$-order random graph (Definition~\ref{def:k_order_random_graph}):
 \[
-P^*(S) = \frac{1}{Z} \exp \left( \sum_{T \subseteq S, |T| \le k} \mu_f(T) \right) = \frac{1}{Z} \exp(f(S))
+P^*(S) = \frac{1}{Z} \exp \left( - \sum_{T \subseteq S, |T| \le k} \mu_f(T) \right) = \frac{1}{Z} \exp(-f(S))
 \]
-where  $Z = \sum_{S \subseteq E^*} \exp(f(S))$ is the normalizing constant and $f: 2^{E^*} \to \mathbb{R}$ is a set function with M\"obius support bounded by order $k$.
+where  $Z = \sum_{S \subseteq E^*} \exp(-f(S))$ is the normalizing constant and $f: 2^{E^*} \to \mathbb{R}$ is a set function with M\"obius support bounded by order $k$.
 \end{theorem}
 
 \begin{proof}
-Formulating the constrained optimization problem via Lagrange multipliers $\lambda_0$ (for normalization) and $\mu(T)$ for each constraint $T \in X^*$:
+Formulating the constrained optimization problem via Lagrange multipliers $\lambda_0$ (for normalization) and $-\mu(T)$ for each constraint $T \in X^*$, where $X^* = \{T : 1 \le |T| \le k\}$ (the sign is chosen to match Definition~\ref{def:gibbs}):
 \[
-\mathcal{L}(P, \lambda_0, \mu) = -\sum_{S \subseteq E^*} P(S) \log P(S) - \lambda_0 \left( \sum_{S \subseteq E^*} P(S) - 1 \right) + \sum_{T \in X^*} \mu(T) \left( \sum_{S \supseteq T} P(S) - \alpha_T \right)
+\mathcal{L}(P, \lambda_0, \mu) = -\sum_{S \subseteq E^*} P(S) \log P(S) - \lambda_0 \left( \sum_{S \subseteq E^*} P(S) - 1 \right) - \sum_{T \in X^*} \mu(T) \left( \sum_{S \supseteq T} P(S) - \alpha_T \right)
 \]
 Exchanging the order of summation in the constraint term yields $\sum_{T \in X^*} \mu(T) \sum_{S \supseteq T} P(S) = \sum_{S \subseteq E^*} P(S) \sum_{T \subseteq S, T \in X^*} \mu(T)$. Differentiating with respect to $P(S)$ and setting to zero:
 \[
-\frac{\partial \mathcal{L}}{\partial P(S)} = -\log P(S) - 1 - \lambda_0 + \sum_{T \subseteq S, T \in X^*} \mu(T) = 0
+\frac{\partial \mathcal{L}}{\partial P(S)} = -\log P(S) - 1 - \lambda_0 - \sum_{T \subseteq S, T \in X^*} \mu(T) = 0
 \]
-Solving for $P(S)$ gives $P^*(S) = \exp(-1 - \lambda_0) \exp\left( \sum_{T \subseteq S, T \in X^*} \mu(T) \right)$. Absorbing the constant $\exp(1 + \lambda_0)$ into the normalizing term $Z$ completes the proof. Uniqueness follows directly from the strict concavity of Gibbs-Shannon entropy on the probability simplex.
+Solving for $P(S)$ gives $P^*(S) = \exp(-1 - \lambda_0) \exp\left( -\sum_{T \subseteq S, T \in X^*} \mu(T) \right)$. Absorbing the constant $\exp(1 + \lambda_0)$ into the normalizing term $Z$ and setting $f(S) = \sum_{T \subseteq S, T \in X^*} \mu(T)$ completes the proof. Uniqueness follows from the strict concavity of Gibbs-Shannon entropy on the convex constraint set. When a strictly positive feasible distribution exists, the maximizer is strictly positive, so the stationarity condition above applies.
 \end{proof}
 
 \subsection{Absence of ERGM Model Degeneracy via Free Energy Curvature}
 \label{sec:ergm_degeneracy_avoidance}
-A central limitation in classical Exponential Random Graph Models (ERGMs) is \emph{model degeneracy}, wherein parameter choices trigger discontinuous phase transitions that collapse MCMC sampling onto trivial full ($K_n$) or empty ($\bar{K}_n$) graphs \cite{chatterjee2013, handcock2003}. In a mean-field variational framework over the edge hypercube $[0,1]^m$, degeneracy manifests as non-convexity in the variational free energy $\Phi(\mathbf{x}) = F(\mathbf{x}) + S(\mathbf{x})$, where $F(\mathbf{x})$ is the multilinear extension of $f(S)$ and $S(\mathbf{x}) = \sum_{e \in E^*} [x_e \log x_e + (1-x_e)\log(1-x_e)]$ represents the edge-wise entropy.
+A central limitation in classical Exponential Random Graph Models (ERGMs) is \emph{model degeneracy}, wherein parameter choices trigger discontinuous phase transitions that collapse MCMC sampling onto trivial full ($K_n$) or empty ($\bar{K}_n$) graphs \cite{chatterjee2013, handcock2003}. In a mean-field variational framework over the edge hypercube $[0,1]^m$, degeneracy manifests as non-convexity in the variational free energy $\Phi(\mathbf{x}) = F(\mathbf{x}) + S(\mathbf{x})$ of the Gibbs edge measure $\mathbb{P}_f \propto \exp(-f)$ (minimizing $\Phi$ over product measures gives the mean-field approximation of $\mathbb{P}_f$), where $F(\mathbf{x})$ is the multilinear extension of $f(S)$ and $S(\mathbf{x}) = \sum_{e \in E^*} [x_e \log x_e + (1-x_e)\log(1-x_e)]$ represents the edge-wise entropy.
 
 \begin{theorem}[Strict Convexity and Degeneracy Avoidance]
 Let $F: [0,1]^{m} \to \mathbb{R}$ be the continuous multilinear extension of a $k$-order set function $f$ on $m = \binom{n}{2}$ edges. If the M\"obius interaction coefficients satisfy the orbit-wise density normalization bound $|\mu(T)| \le \frac{C}{n^{2(|T|-1)}}$ for all $|T| \le k$ and a constant $C > 0$, then:
@@ -292,6 +322,7 @@ Leveraging the unique M\"obius expansion $f(S) = \sum_{T \subseteq S} \mu(T)$ es
 \[
 F(\mathbf{x}) = \sum_{T \subseteq E^*} \mu(T) \prod_{e \in T} x_e
 \]
+The multilinear extension is a mean-field and game-theoretic tool. $F(\mathbf{x})$ is the expected energy $\mathbb{E}[f(S)]$ when edges are drawn independently with probabilities $\mathbf{x}$; it is not the law of the $k$-order random graph $\mathbb{P}_f$, and $\mathbf{x}$ is not in general the vector of edge marginals of $\mathbb{P}_f$.
 
 \subsection{Gradient Mechanics and Effective Activation Probabilities}
 \label{sec:gradient_mechanics}
@@ -456,7 +487,7 @@ Under full $S_{E^*}$ invariance, the M\"obius coefficients satisfy $\mu(T) = \mu
 \[
 f(S) = \sum_{T \subseteq S} \mu(T) = \sum_{j=1}^{k} \mu_j \binom{|S|}{j}
 \]
-The evaluation depends solely on the scalar size $s = |S|$. Consequently, for any two edge subsets $S_1, S_2 \subseteq E^*$ with equal cardinality $|S_1| = |S_2| = s$, we have $f(S_1) = f(S_2)$. Thus, a star graph $K_{1,s}$, a collection of $s$ vertex-disjoint edges $s K_2$, and a Hamiltonian cycle of length $s$ are assigned identical energy levels under the potential function $f(S)$, making the Gibbs measure $\mathbb{P}(S) \propto \exp(f(S))$ topologically blind.
+The evaluation depends solely on the scalar size $s = |S|$. Consequently, for any two edge subsets $S_1, S_2 \subseteq E^*$ with equal cardinality $|S_1| = |S_2| = s$, we have $f(S_1) = f(S_2)$. Thus, a star graph $K_{1,s}$, a collection of $s$ vertex-disjoint edges $s K_2$, and a Hamiltonian cycle of length $s$ are assigned identical energy levels under the potential function $f(S)$, making the Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ topologically blind.
 \end{proof}
 
 \subsection{The Admissible Permutation Subgroup $G_{\text{induced}}$}
@@ -517,7 +548,7 @@ The full edge-exchangeable formulation $S_{E^*}$ serves as an isotropic mean-fie
 
 \subsection{Orbit-Aware Metropolis-Hastings Sampling}
 \label{sec:mh_sampling}
-Direct evaluation of the Gibbs measure $P(S) = \frac{1}{Z} \exp(f(S))$ over the Boolean lattice $2^{E^*}$ requires computing $Z = \sum_{S \subseteq E^*} \exp(f(S))$, which is computationally intractable for large $n$. However, Markov Chain Monte Carlo (MCMC) sampling via single-edge flip Metropolis-Hastings transitions bypasses $Z$ by evaluating marginal potential differences.
+Direct evaluation of the Gibbs measure $P(S) = \frac{1}{Z} \exp(-f(S))$ over the Boolean lattice $2^{E^*}$ requires computing $Z = \sum_{S \subseteq E^*} \exp(-f(S))$, which is computationally intractable for large $n$. However, Markov Chain Monte Carlo (MCMC) sampling via single-edge flip Metropolis-Hastings transitions bypasses $Z$ by evaluating marginal potential differences.
 
 \begin{proposition}[Local Update Complexity]
 \label{prop:local_update_complexity}
@@ -534,7 +565,7 @@ By M\"obius expansion, $f(S \cup \{e\}) - f(S \setminus \{e\}) = \sum_{T \subset
 
 The Metropolis-Hastings transition probability for proposing update $S \to S \Delta \{e\}$ for an edge state is given by:
 \[
-A(S \to S \Delta \{e\}) = \min\left(1, \exp\left( (-1)^{\mathbf{1}_{e \in S}} \Delta_e f(S) \right)\right)
+A(S \to S \Delta \{e\}) = \min\left(1, \exp\left( (-1)^{\mathbf{1}_{e \notin S}} \Delta_e f(S) \right)\right)
 \]
 
 \subsection{Empirical Validation of Critical Percolation Boundaries}
