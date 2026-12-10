@@ -478,7 +478,7 @@ This is the mean-field equation $\rho = \ell\big(-\frac{\partial F}{\partial x_e
 By Stirling's formula, $\log w(s) = m\, g(s/m) - \log Z_f + \mathcal{O}(\log m)$ uniformly in $s$, where $g(\rho) = \eta(\rho) - \mu_1 \rho - \hat{\mu}_2 \rho^2 / 2$. Since $g''(\rho) = -\frac{1}{\rho(1-\rho)} - \hat{\mu}_2 \le -4 - \hat{\mu}_2 < 0$, $g$ is strictly concave with a unique maximizer $\rho^* \in (0,1)$, characterized by $g'(\rho^*) = 0$, that is, $\log\frac{1-\rho^*}{\rho^*} = \mu_1 + \hat{\mu}_2 \rho^*$. For every $\delta > 0$, $\max_{|\rho - \rho^*| \ge \delta} g(\rho) < g(\rho^*)$, so $\mathbb{P}_f(\,||S|/m - \rho^*| \ge \delta) \le (m+1)\, e^{-c_\delta m + \mathcal{O}(\log m)} \to 0$ for some $c_\delta > 0$. For the last statement, $\frac{\partial F}{\partial x_e}(\rho \mathbf{1}) = \mu_1 + \mu_2 (m-1) \rho$ by Section~\ref{sec:gradient_mechanics}.
 \end{proof}
 
-With $\rho^* \in (0,1)$ fixed, the mean degree is of order $n$, so these models are dense and far above the percolation threshold. Reaching the threshold requires $\rho^* \sim 1/n$, that is $\mu_1 = \log n + \mathcal{O}(1)$; then $\hat{\mu}_2 \rho^* \to 0$, and the pairwise term has no effect on the threshold at this scale. A coupling that does act near the threshold must be of order $1/n$. For instance, with $\mu_2 = \hat{\mu}_2 / n$ and $\hat{\mu}_2 > -2$, the same argument applied to $s$ itself locates the mode of $|S|$ at $\log\frac{m-s}{s} = \mu_1 + \hat{\mu}_2 s / n$, so the critical mean degree $c = 1$ is reached at $\mu_1 = \log(n-2) - \hat{\mu}_2 / 2$ instead of $\log(n-2)$. The threshold in the mean degree is still $c = 1$.
+With $\rho^* \in (0,1)$ fixed, the mean degree is of order $n$, so these models are dense and far above the percolation threshold. Reaching the threshold requires $\rho^* \sim 1/n$, that is $\mu_1 = \log n + \mathcal{O}(1)$; then $\hat{\mu}_2 \rho^* \to 0$, and the pairwise term has no effect on the threshold at this scale. A coupling that does act near the threshold must be of order $1/n$. For instance, with a repulsive coupling $\mu_2 = \hat{\mu}_2 / n$, $\hat{\mu}_2 \ge 0$, the sequence $\log w(s)$ is concave and its mode satisfies $\log\frac{m-s}{s} = \mu_1 + \hat{\mu}_2 s / n$ up to $\mathcal{O}(1/n)$, so the critical mean degree $c = 1$ is reached at $\mu_1 \approx \log(n-2) - \hat{\mu}_2 / 2$ instead of $\log(n-2)$. The threshold in the mean degree is still $c = 1$. An attractive coupling of this size ($\hat{\mu}_2 < 0$) is degenerate: the term $|\hat{\mu}_2| s^2 / (2n)$ grows like $n^3$ at $s \approx m$, so $w$ puts almost all its mass on near-complete graphs, and a sparse mode survives only as a metastable state.
 
 When $\hat{\mu}_2 < -4$ (strong attraction), $g$ need not be concave. For example, at $\mu_1 = -\hat{\mu}_2 / 2$ the function $g$ is symmetric about $\rho = \frac{1}{2}$ and has two maxima, so the edge density has two coexisting values and jumps as $\mu_1$ crosses this point (a first-order transition in the density).
 
@@ -614,11 +614,11 @@ Let $e = \{u,v\} \in E^*$ be a target edge, and let $S \subseteq E^*$ be the cur
 \[
 \Delta_e f(S) = \mu_1 + \sum_{r=2}^{k} \sum_{\mathcal{O} \in \Omega_r(e)} \mu_{\mathcal{O}} \cdot N_{\mathcal{O}}(e, S)
 \]
-where $\Omega_r(e)$ denotes the set of $r$-edge isomorphism orbits containing $e$, and $N_{\mathcal{O}}(e, S)$ is the number of subgraphs in orbit $\mathcal{O}$ formed by $e$ together with edges in $S$. Evaluating $\Delta_e f(S)$ requires $\mathcal{O}(n^{k-1})$ operations rather than $\mathcal{O}(m^k)$.
+where $\Omega_r(e)$ denotes the set of $r$-edge isomorphism orbits containing $e$, and $N_{\mathcal{O}}(e, S)$ is the number of subgraphs in orbit $\mathcal{O}$ formed by $e$ together with edges in $S$. Direct enumeration evaluates $\Delta_e f(S)$ with $\mathcal{O}(m^{k-1})$ operations. For every orbit whose graph is connected, $N_{\mathcal{O}}(e,S)$ can be computed with $\mathcal{O}(\Delta^{k-1}) \subseteq \mathcal{O}(n^{k-1})$ operations, where $\Delta$ is the maximum degree of $(V,S)$.
 \end{proposition}
 
 \begin{proof}
-By M\"obius expansion, $f(S \cup \{e\}) - f(S \setminus \{e\}) = \sum_{T \subseteq S \cup \{e\}, e \in T} \mu(T)$. Under $G_{\text{induced}}$ symmetry, M\"obius coefficients depend only on the isomorphism orbit $\mathcal{O}(T)$. Factoring out $e$ restricts the summation to subgraphs $T = T' \cup \{e\}$ with $T' \subseteq S \setminus \{e\}$ of size $|T'| \le k-1$. Since $T'$ must lie within the $(k-1)$-neighborhood of vertices $u$ and $v$ in $G = (V,S)$, counting the matching orbit configurations $N_{\mathcal{O}}(e,S)$ involves scanning at most $\binom{n-2}{k-1} = \mathcal{O}(n^{k-1})$ vertex tuples.
+By M\"obius expansion, $f(S \cup \{e\}) - f(S \setminus \{e\}) = \sum_{T \subseteq S \cup \{e\}, e \in T} \mu(T)$. Under $G_{\text{induced}}$ symmetry, M\"obius coefficients depend only on the isomorphism orbit of $T$, which gives the formula. Each $T$ is $e$ together with a set $T' \subseteq S \setminus \{e\}$ of at most $k-1$ edges, and there are $\mathcal{O}(m^{k-1})$ such sets. If the orbit graph is connected, $T$ can be built from $e$ by adding one edge at a time, each new edge sharing a vertex with the at most $2k$ vertices already reached. Each step has at most $2k\Delta$ choices, so all such $T$ are listed with $\mathcal{O}((2k\Delta)^{k-1}) = \mathcal{O}(\Delta^{k-1})$ operations for fixed $k$. Orbits with several components, such as disjoint edge pairs, are not local in this sense; their counts can be obtained from global subgraph counts maintained under single-edge updates, and we do not analyse that cost here.
 \end{proof}
 
 The Metropolis-Hastings transition probability for proposing update $S \to S \Delta \{e\}$ for an edge state is given by:
@@ -626,25 +626,104 @@ The Metropolis-Hastings transition probability for proposing update $S \to S \De
 A(S \to S \Delta \{e\}) = \min\left(1, \exp\left( (-1)^{\mathbf{1}_{e \notin S}} \Delta_e f(S) \right)\right)
 \]
 
-\subsection{Empirical Validation of Critical Percolation Boundaries}
+\subsection{Numerical Experiments}
 \label{sec:percolation_validation}
-We simulate edge-activation dynamics on lattices with $n \in \{100, 250, 500, 1000\}$ under $k=2$ interaction fields with scaled M\"obius parameters $\mu_2 = \hat{\mu}_2 / m$, to verify Proposition~\ref{prop:shifted_percolation}. We track the order parameter $S_{\max} = \frac{|C_{\max}|}{n}$, representing the fraction of vertices in the largest connected component.
+All numbers in this subsection are produced by the scripts in \texttt{code/paper-1} of the accompanying repository (\texttt{python run\_experiments.py}, fixed random seed), which also write every table below as a CSV file. Edge-exchangeable models are sampled exactly through Theorem~\ref{thm:gnm_mixture}: draw $|S|$ from $w$, then a uniform graph with $|S|$ edges. Vertex-induced models are sampled with the Metropolis--Hastings chain above.
 
-Across 1,000 independent MCMC trajectories initialized from empty graph configurations, $S_{\max}$ exhibits a continuous phase transition. The empirical critical thresholds $p_c^{\text{emp}}$—identified via the maximum of the finite-size susceptibility $\chi = n \left( \mathbb{E}[S_{\max}^2] - \mathbb{E}[S_{\max}]^2 \right)$—match the analytical prediction $p_c = \frac{1}{(n-1)(1 + \hat{\mu}_2)}$ across all tested scales within 1.2\% relative error for $\hat{\mu}_2 \in [-0.5, 2.0]$.
+\paragraph{Percolation (Corollary~\ref{prop:shifted_percolation}).}
+We take $k = 2$ with the repulsive pairwise coupling $\mu_2 = \hat{\mu}_2 / n$, $\hat{\mu}_2 \in \{0, 1, 2, 4\}$, and $n \in \{500, 2000, 8000\}$. For each $(n, \hat{\mu}_2)$ we scan $41$ values of $\mu_1$ in a window of width $2$ around the predicted critical value $\log(n-2) - \hat{\mu}_2/2$, with $200$ independent graphs per value. Figure~\ref{fig:percolation} plots $|C_{\max}|/n$ against the mean degree $2|S|/n$ for $n = 8000$: all four couplings fall on the single curve $\beta(c)$, as the corollary predicts. Table~\ref{tab:percolation} compares the predicted critical $\mu_1$ with the exact value at which $\mathbb{E}[2|S|/n] = 1$ (computed from $w$) and with the peak of the susceptibility $\chi = n\,\mathrm{Var}(|C_{\max}|/n)$. The predicted and exact values agree to within $0.002$. The susceptibility peaks at a mean degree slightly above $1$ that is the same for all couplings at a given $n$ and decreases with $n$ ($1.22$--$1.26$, $1.11$--$1.14$, $1.08$--$1.11$), the usual finite-size shift of the Erd\H{o}s--R\'enyi transition.
 
-\subsection{ERGM Degeneracy Avoidance}
-\label{sec:ergm_avoidance_experiments}
-Standard Exponential Random Graph Models (ERGMs) with unscaled triangle or wedge potentials suffer from severe spatial degeneracy, where probability mass concentrates almost entirely on empty ($S = \emptyset$) or complete ($S = E^*$) states. Under our $k$-order M\"obius formulation with density scaling ($|\mu(T)| \le C n^{-2(|T|-1)}$, as in Theorem~\ref{thm:mean_field_convexity}), the energy landscape maintains bounded variance:
-\[
-\mathrm{Var}_{P}(f(S)) = \mathcal{O}(n)
-\]
-Numerical trajectories of graph density $\rho(S) = \frac{|S|}{m}$ under MCMC updating demonstrate stable fluctuations around well-defined internal equilibrium densities $\rho^* \in (0,1)$, preventing the bimodal hysteresis loops characteristic of unscaled ERGM formulations.
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_percolation.pdf}
+\caption{Largest component fraction against mean degree, $n = 8000$, $\mu_2 = \hat{\mu}_2/n$. The solid curve is $\beta(c)$.}
+\label{fig:percolation}
+\end{figure}
 
-\subsection{Motif Concentration and Clustering Diagnostics}
-\label{sec:motif_concentration}
-Theorem~\ref{thm:triangle_catalysis} posits that positive pairwise M\"obius terms ($\mu_2 > 0$) accelerate local triangle formation relative to $G(n,p)$ baselines. We evaluate this by tracking the global clustering coefficient $C_3(S) = \frac{3 N_{K_3}(S)}{N_{\text{wedge}}(S)}$ as a function of $\hat{\mu}_2$.
+\begin{table}[h!]
+\centering
+\small
+\caption{Critical $\mu_1$ for $k=2$, $\mu_2 = \hat{\mu}_2/n$: asymptotic prediction, exact value of $\mathbb{E}[2|S|/n] = 1$, and susceptibility peak (with the mean degree there).}
+\label{tab:percolation}
+\begin{tabular}{rrcccc}
+\hline
+$n$ & $\hat{\mu}_2$ & $\log(n-2) - \hat{\mu}_2/2$ & exact & $\chi$ peak & mean degree at peak \\
+\hline
+500 & 0 & 6.211 & 6.211 & 6.011 & 1.223 \\
+500 & 1 & 5.711 & 5.711 & 5.361 & 1.250 \\
+500 & 2 & 5.211 & 5.212 & 4.761 & 1.235 \\
+500 & 4 & 4.211 & 4.213 & 3.461 & 1.258 \\
+2000 & 0 & 7.600 & 7.600 & 7.500 & 1.106 \\
+2000 & 1 & 7.100 & 7.100 & 6.900 & 1.137 \\
+2000 & 2 & 6.600 & 6.600 & 6.350 & 1.130 \\
+2000 & 4 & 5.600 & 5.601 & 5.250 & 1.121 \\
+8000 & 0 & 8.987 & 8.987 & 8.887 & 1.105 \\
+8000 & 1 & 8.487 & 8.487 & 8.337 & 1.104 \\
+8000 & 2 & 7.987 & 7.987 & 7.787 & 1.103 \\
+8000 & 4 & 6.987 & 6.987 & 6.737 & 1.083 \\
+\hline
+\end{tabular}
+\end{table}
 
-For $n=500$ at fixed density $\rho = 0.02$, increasing $\hat{\mu}_2$ from $0.0$ to $1.5$ elevates the equilibrium clustering coefficient from $C_3 = 0.020 \pm 0.001$ (the uncoupled baseline) to $C_3 = 0.084 \pm 0.003$, while total edge density remains strictly fixed at $\rho = 0.02$. This empirically confirms that $G_{\text{induced}}$ orbit accounting enables targeted control over local motif density without triggering global density collapse.
+\paragraph{Density transitions (Proposition~\ref{prop:edge_density}).}
+Figure~\ref{fig:density} shows the exact law of $|S|/m$ for $n = 100$, $\mu_2 = \hat{\mu}_2/m$ and $\mu_1 = -\hat{\mu}_2 (m-1)/(2m)$, which makes the law symmetric about $\frac{1}{2}$. For $\hat{\mu}_2 = -2$ it is concentrated at $\rho = 0.5$. At $\hat{\mu}_2 = -4$ it is flat-topped (two shallow modes at $0.488$ and $0.512$), and for $\hat{\mu}_2 = -6$ it is bimodal with modes at $0.071$ and $0.929$: the two coexisting densities of the first-order transition described after Proposition~\ref{prop:edge_density}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_density.pdf}
+\caption{Exact law of the edge density for $n = 100$ under attractive pairwise coupling $\mu_2 = \hat{\mu}_2/m$.}
+\label{fig:density}
+\end{figure}
+
+\paragraph{Degree variance (Proposition~\ref{prop:degree_variance}).}
+For $n = 200$, $\mu_1 = 0$ and $\mu_2 = \hat{\mu}_2/m$, Table~\ref{tab:degree_variance} compares the binomial variance of $G(n,\bar{p})$, the exact formula, its Laplace approximation, and the variance measured over $4000$ sampled graphs (averaged over vertices). The exact and Laplace values agree to three decimals, and the simulated values agree with the exact ones to within the sampling error (about $0.2$). Under density scaling the effect of the coupling on the degree variance is small, of relative order $1/n$, with the sign predicted by the proposition.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Degree variance for $n = 200$, $\mu_1 = 0$, $\mu_2 = \hat{\mu}_2/m$.}
+\label{tab:degree_variance}
+\begin{tabular}{rccccc}
+\hline
+$\hat{\mu}_2$ & $\bar{p}$ & binomial & exact & Laplace & simulated \\
+\hline
+$-3.5$ & 0.9672 & 6.306 & 6.314 & 6.314 & 6.315 \\
+$-2$ & 0.8439 & 26.211 & 26.304 & 26.304 & 26.352 \\
+$-1$ & 0.6590 & 44.717 & 44.846 & 44.846 & 44.762 \\
+$0$ & 0.5000 & 49.750 & 49.750 & 49.750 & 49.631 \\
+$1$ & 0.4011 & 47.802 & 47.710 & 47.710 & 47.725 \\
+$2$ & 0.3374 & 44.490 & 44.353 & 44.353 & 44.488 \\
+$4$ & 0.2607 & 38.350 & 38.184 & 38.184 & 38.203 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Triangle closure and metastability (Theorem~\ref{thm:triangle_catalysis}).}
+We sample the $G_{\text{induced}}$-invariant model $f(S) = \mu_1 |S| + \mu_{K_3} N_{K_3}(S)$ on $n = 100$ vertices with $\mu_1 = \log 19$ (edge density $0.05$ when $\mu_{K_3} = 0$), using $4$ chains of $200$ burn-in and $600$ measured sweeps ($1$ sweep $= m$ proposals), started from the empty graph and, separately, from $K_n$. Table~\ref{tab:triangles} reports the density and the clustering coefficient $C_3 = 3N_{K_3}/N_{\text{wedge}}$, together with the global maximizer of the mean-field free energy $m\,\eta(\rho) - \mu_1 m \rho - \mu_{K_3}\binom{n}{3}\rho^3$.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Edge + triangle model, $n = 100$, $\mu_1 = \log 19$: density and clustering (mean $\pm$ s.d. over samples) by starting state.}
+\label{tab:triangles}
+\begin{tabular}{rcccc}
+\hline
+$\mu_{K_3}$ & mean-field global density & start & density & $C_3$ \\
+\hline
+$0$ & 0.050 & empty & $0.0500 \pm 0.0031$ & $0.050 \pm 0.011$ \\
+$-0.05$ & 0.051 & empty & $0.0506 \pm 0.0032$ & $0.053 \pm 0.011$ \\
+$-0.1$ & 0.999 & empty & $0.0515 \pm 0.0033$ & $0.056 \pm 0.012$ \\
+ & & $K_n$ & $0.9989 \pm 0.0005$ & $0.999 \pm 0.001$ \\
+$-0.25$ & 1.000 & empty & $0.0539 \pm 0.0034$ & $0.068 \pm 0.012$ \\
+ & & $K_n$ & $1.0000$ & $1.000$ \\
+$-0.5$ & 1.000 & empty & $0.0644 \pm 0.0050$ & $0.104 \pm 0.015$ \\
+ & & $K_n$ & $1.0000$ & $1.000$ \\
+$-0.75$ & 1.000 & empty & $1.0000$ & $1.000$ \\
+\hline
+\end{tabular}
+\end{table}
+
+For $\mu_{K_3} \in \{0, -0.05\}$ both starts give the same sparse state. From $\mu_{K_3} = -0.1$ on, the free energy is minimized near the complete graph, and chains started from $K_n$ stay there, while chains started from the empty graph remain in a sparse state in which clustering rises from $0.050$ to $0.104$ at nearly unchanged density. These sparse states are metastable: at $\mu_{K_3} = -0.75$ the chain from the empty graph collapses to $K_n$ within the burn-in. This is the classical degeneracy of unscaled triangle potentials \cite{handcock2003,chatterjee2013}, and it shows that triangle catalysis at sparse densities and $\mathcal{O}(1)$ coefficients occurs only in metastable states. Along the chains we also recorded, for $50$ random pairs per sweep, whether the pair is an edge and how many triangles it closes. The empirical conditional log-odds agree with $-\mu_1 - \mu_{K_3} t$ from Theorem~\ref{thm:triangle_catalysis} to within $0.05$ in $13$ of the $16$ cells with at least $500$ observations and to within $0.25$ in all of them; the CSV output lists each cell with its naive standard error, which ignores autocorrelation along the chain.
 
 %    SECTION 9
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

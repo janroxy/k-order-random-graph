@@ -7,7 +7,7 @@ dependent random graphs and higher-order percolation, by Giovanni Rossi.
 
 | # | Title | Folder |
 |---|-------|--------|
-| 1 | $k$-Order Interdependencies in Random Graphs: Algebraic Foundations and Polynomial-Time Uniform Shapley Evaluation for Phase Transition Analysis | [`papers/paper-1-k-order-foundations`](papers/paper-1-k-order-foundations) |
+| 1 | $k$-Order Interdependencies in Random Graphs: Algebraic Foundations and Polynomial-Time Shapley Evaluation for Phase Transition Analysis | [`papers/paper-1-k-order-foundations`](papers/paper-1-k-order-foundations) |
 | 2 | Triadic Higher-Order Percolation: Submodular Möbius Bounds and FKG Association | [`papers/paper-2-triadic-percolation`](papers/paper-2-triadic-percolation) |
 | 3 | Quasi-Native 2-Connectedness in Higher-Order Percolation | [`papers/paper-3-k4-biconnectivity`](papers/paper-3-k4-biconnectivity) |
 | 4 | The Strange Logic of Higher Orders: Zero-One Laws via Möbius Irrational Exponents | [`papers/paper-4-strange-logic`](papers/paper-4-strange-logic) |
@@ -18,6 +18,8 @@ dependent random graphs and higher-order percolation, by Giovanni Rossi.
 k-order-random-graph/
 ├── LICENSE                             # CC BY 4.0 International License
 ├── README.md
+├── code/
+│   └── paper-1/                        # samplers and experiments behind Paper 1, Section 8
 └── papers/
     ├── paper-1-k-order-foundations/    # LaTeX source, PDF and references.bib for Paper 1
     ├── paper-2-triadic-percolation/    # LaTeX source & PDF for Paper 2
@@ -33,6 +35,19 @@ Each paper builds from its own folder, for example:
 cd papers/paper-1-k-order-foundations
 latexmk -pdf paper-1-k-order-foundations.tex
 ```
+
+## Reproducing the numerical results
+
+The numbers and figures in Paper 1, Section 8 come from `code/paper-1`:
+
+```sh
+cd code/paper-1
+pip install -r requirements.txt
+python run_experiments.py          # about 25 minutes; add --quick for a smoke test
+```
+
+The script writes CSV tables to `code/paper-1/results/` and the figures to
+`papers/paper-1-k-order-foundations/figures/`.
 
 ## License
 
