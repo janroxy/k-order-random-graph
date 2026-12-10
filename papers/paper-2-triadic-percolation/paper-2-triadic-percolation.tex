@@ -59,26 +59,33 @@ The core contributions of this work include:
 Let $V = \{1, 2, \dots, n\}$ denote the vertex set of a network, and let $E^* = \binom{V}{2}$ represent the complete set of potential edges, with cardinality $m = \binom{n}{2}$. The collection of all possible graphs on vertex set $V$ forms the edge-space Boolean lattice, ordered by subset inclusion: $(2^{E^*},\subseteq)$. Any specific network realization $G = (V, E)$ corresponds to an element $S \in 2^{E^*}$.
 
 \subsection{Generalized M\"obius Inversion on $2^{E^*}$}
-To analyze interactions among edge subsets, we consider set functions $f: 2^{E^*} \to \mathbb{R}$. By the fundamental theorem of M\"obius inversion on distributive lattices, any set function $f(S)$ defined on the Boolean lattice can be uniquely expressed in terms of its M\"obius coefficients $\hat{f}(T)$:
+To analyze interactions among edge subsets, we consider set functions $f: 2^{E^*} \to \mathbb{R}$ normalized by $f(\emptyset) = 0$, as in \cite{rossi2026k-order}. By M\"obius inversion on the Boolean lattice, any such set function can be uniquely expressed in terms of its M\"obius coefficients $\mu(T)$:
 \begin{equation}
-f(S) = \sum_{T \subseteq S} \hat{f}(T)
+f(S) = \sum_{T \subseteq S} \mu(T)
 \end{equation}
 with the M\"obius inverse given by:
 \begin{equation}
-\hat{f}(T) = \sum_{S \subseteq T} (-1)^{|T|-|S|} f(S).
+\mu(T) = \sum_{S \subseteq T} (-1)^{|T|-|S|} f(S),
 \end{equation}
+so that $\mu(\emptyset) = f(\emptyset) = 0$.
 
 \subsection{Truncation to Order $k=3$}
-To prevent combinatorial explosion while capturing higher-order structural dependencies, we truncate the M\"obius expansion at order $k=3$:
+To prevent combinatorial explosion while capturing higher-order structural dependencies, we truncate the M\"obius expansion at order $k=3$, that is, we take $f$ of order at most $3$ in the sense of \cite[Definition~3.1]{rossi2026k-order}:
 \begin{equation}
-f(S) = \sum_{\substack{T \subseteq S \\ 0 \le |T| \le 3}} \hat{f}(T).
+f(S) = \sum_{\substack{T \subseteq S \\ 1 \le |T| \le 3}} \mu(T).
 \end{equation}
-This truncation confines the interaction field to single edges ($|T|=1$), pairs of edges ($|T|=2$), and triplets of edges ($|T|=3$). By combining this expansion with the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$, the unmanaged combinatorial parameter space collapses into 5 tractable isomorphism orbits, establishing the foundational algebra for clustered random network generation.
+This truncation confines the interaction field to single edges ($|T|=1$), pairs of edges ($|T|=2$), and triplets of edges ($|T|=3$). Combining this expansion with the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$ leaves one parameter per isomorphism orbit: one for single edges, two for pairs and five for triplets, eight in total, a number that does not depend on $n$ (Section~\ref{sec:orbits}).
 
 \section{3-Order Dependent Set Functions and Orbit-Wise Submodularity}
 
-\subsection{The 5 Isomorphism Orbits for $k=3$}
-To capture structured 3-body interactions without falling into full combinatorial explosion, we restrict the granularity of the edge-space dependency to order $k=3$. Under the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$, the $\binom{m}{3}$ edge triplets decompose into exactly 5 distinct non-isomorphic graph isomorphism orbits:
+\subsection{The Isomorphism Orbits for $k=3$}
+\label{sec:orbits}
+To capture structured 3-body interactions without falling into full combinatorial explosion, we restrict the granularity of the edge-space dependency to order $k=3$. Under the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$ ($n \ge 6$), the $m$ single edges form one orbit, and the $\binom{m}{2}$ edge pairs decompose into 2 orbits \cite[Proposition~7.3]{rossi2026k-order}:
+\begin{itemize}
+    \item \textbf{Wedge Orbit ($\mathcal{O}_{W}$):} Two edges sharing a vertex (a 2-star). Exact count: $n \binom{n-1}{2} = \frac{1}{2} n(n-1)(n-2)$.
+    \item \textbf{Disjoint Pair Orbit ($\mathcal{O}_{D}$):} Two vertex-disjoint edges. Exact count: $3 \binom{n}{4} = \frac{1}{8} n(n-1)(n-2)(n-3)$.
+\end{itemize}
+The $\binom{m}{3}$ edge triplets decompose into exactly 5 distinct non-isomorphic graph isomorphism orbits:
 \begin{itemize}
     \item \textbf{Triangle Orbit ($\mathcal{O}_{K_3}$):} Closed 3-cycles. Exact count: $\binom{n}{3} = \frac{1}{6} n(n-1)(n-2)$.
    \item \textbf{3-Star Orbit ($\mathcal{O}_{K_{1,3}}$):} Configuration of three edges sharing a common central vertex. Total count is given by $n \binom{n-1}{3} = \frac{1}{6} n(n-1)(n-2)(n-3)$.
@@ -86,6 +93,12 @@ To capture structured 3-body interactions without falling into full combinatoria
     \item \textbf{Wedge + Disjoint Edge Orbit ($\mathcal{O}_{\text{wedge}+K_2}$):} A 2-edge wedge plus an independent edge. Exact count: $30\binom{n}{5}=\frac{1}{4} n(n-1)(n-2)(n-3)(n-4)$.
     \item \textbf{3-Disjoint Edges Orbit ($\mathcal{O}_{3K_2}$):} Three mutually vertex-disjoint edges. Exact count: $15 \binom{n}{6} = \frac{1}{48} n(n-1)(n-2)(n-3)(n-4)(n-5)$.
 \end{itemize}
+Write $\Omega_2 = \{\mathcal{O}_W, \mathcal{O}_D\}$ and $\Omega_3$ for the five triplet orbits. Since the M\"obius coefficients of an $S_n$-invariant $f$ are constant on orbits \cite[Theorem~3.6]{rossi2026k-order}, every $S_n$-invariant normalized set function of order at most $3$ has the form
+\begin{equation}
+\label{eq:energy}
+f(S) = \mu_1 |S| + \sum_{\mathcal{O} \in \Omega_2 \cup \Omega_3} \mu_{\mathcal{O}} N_{\mathcal{O}}(S),
+\end{equation}
+where $N_{\mathcal{O}}(S)$ is the number of edge subsets of $S$ that lie in $\mathcal{O}$. Its $1 + 2 + 5 = 8$ parameters $\mu_1, \mu_W, \mu_D, \mu_{K_3}, \mu_{K_{1,3}}, \mu_{P_4}, \mu_{\text{wedge}+K_2}, \mu_{3K_2}$ are free and uniquely determined by $f$ \cite[Corollary~3.7]{rossi2026k-order}.
 
 \subsection{Orbit-Wise Submodularity Saturation Bounds}
 To characterize the global qualitative mechanics of these 3-order interaction fields over the Boolean lattice $2^{E^*}$, we establish the algebraic conditions under which $f$ exhibits diminishing marginal returns. A set function $f: 2^{E^*} \to \mathbb{R}$ is submodular if for all edge subsets $S \subseteq T \subset E^*$ and any edge $e \notin T$:
@@ -117,11 +130,11 @@ Negative M\"obius interaction potentials of $f$ across these orbit channels yiel
 \section{Maximum Entropy and ERGM Degeneracy Avoidance}
 
 \subsection{Maximum Entropy Formulation over $2^{E^*}$}
-To rigorously construct the probability distribution over the edge-space Boolean lattice $2^{E^*}$, we invoke Jaynes' Maximum Entropy principle. Given macroscopic constraints on expected edge density and the 5 topological orbit statistics up to order $k=3$, the least-biased probability measure $\mathbb{P}_{\boldsymbol{\mu}}(G)$ maximizing the Gibbs-Shannon entropy $S(\mathbb{P}) = -\sum_{G} \mathbb{P}(G) \ln \mathbb{P}(G)$ takes the canonical exponential family form:
+To rigorously construct the probability distribution over the edge-space Boolean lattice $2^{E^*}$, we invoke Jaynes' Maximum Entropy principle. Given macroscopic constraints on the expected edge count and the expected counts of the 7 orbits of Section~\ref{sec:orbits}, the least-biased probability measure maximizing the Gibbs-Shannon entropy $-\sum_{S} \mathbb{P}(S) \ln \mathbb{P}(S)$ is the Gibbs edge measure of an energy of the form~\eqref{eq:energy} \cite[Theorem~4.1]{rossi2026k-order}:
 \begin{equation}
-\mathbb{P}_{\boldsymbol{\mu}}(G) = \frac{1}{Z(\boldsymbol{\mu})} \exp \left( \mu_1 |E(G)| + \sum_{\mathcal{O} \in \Omega_3} \mu_{\mathcal{O}} N_{\mathcal{O}}(G) \right)
+\mathbb{P}_{\boldsymbol{\mu}}(S) = \frac{1}{Z(\boldsymbol{\mu})} \exp \big( -f(S) \big), \qquad Z(\boldsymbol{\mu}) = \sum_{S \subseteq E^*} \exp \big( -f(S) \big),
 \end{equation}
-where $Z(\boldsymbol{\mu}) = \sum_{G \in 2^{E^*}} \exp(-\mathcal{H}(G))$ is the partition function, and $\mathcal{H}(G)$ is the third-order Hamiltonian energy function.
+that is, the $3$-order random graph of \cite[Definition~3.1]{rossi2026k-order}. As in \cite{rossi2026k-order}, $f$ plays the role of an energy: a negative coefficient $\mu_{\mathcal{O}} < 0$ lowers the energy of every graph containing a copy of $\mathcal{O}$, so it is attractive, and a positive one is repulsive. We write $\mathcal{H}(S) = f(S)$ when $f$ is viewed as a Hamiltonian.
 
 \subsection{The ERGM Degeneracy Paradox and Variational Convexity}
 Traditional Exponential Random Graph Models (ERGMs) parametrized by local motif counts notoriously suffer from structural degeneracy. When positive parameters are assigned to dense motifs (such as triangles or stars) without proper constraints, the model undergoes a catastrophic bimodal phase transition: the system abruptly collapses into either an almost empty graph or a nearly complete clique ($K_n$), rendering MCMC sampling an ergodic failure and destroying structural realism.
@@ -223,7 +236,7 @@ This group action preserves the metric and combinatorial geometry of graphs. Und
 \subsection{Targeted Control via Orbit-Resolved M\"obius Parameters}
 By anchoring the M\"obius support to $G_{\text{induced}}$, we achieve a powerful balance between expressive power and parameter parsimony:
 \begin{enumerate}
-    \item \textbf{Parameter Dimensionality:} Instead of an unmanageable combinatorial explosion, the parameter space for $k=3$ is restricted to a compact vector of 5 orbit weights $\boldsymbol{\mu}_{\mathcal{O}} = (\mu_{K_3}, \mu_{K_{1,3}}, \mu_{P_4}, \mu_{\text{wedge}+K_2}, \mu_{3K_2})$, scaling with polynomial efficiency rather than exponential hypergraph complexity.
+    \item \textbf{Parameter Dimensionality:} Instead of an unmanageable combinatorial explosion, the parameter space for $k=3$ is restricted to the $8$ orbit weights $(\mu_1, \mu_W, \mu_D, \mu_{K_3}, \mu_{K_{1,3}}, \mu_{P_4}, \mu_{\text{wedge}+K_2}, \mu_{3K_2})$ of~\eqref{eq:energy}, a number that does not depend on $n$.
     \item \textbf{Topological Sensitivity:} Each orbit channel acts as an independent structural control valve. Modulating $\mu_{K_3}$ directly tunes local clustering and transitivity, while $\mu_{K_{1,3}}$ regulates hub formation and degree centralization.
     \item \textbf{Invariance Compliance:} The resulting Gibbs measure strictly respects vertex relabeling, ensuring that macroscopic network properties remain independent of arbitrary node indexing while remaining fully sensitive to higher-order motif architecture.
 \end{enumerate}
@@ -237,9 +250,9 @@ For a current graph state $G = (V, E)$, consider a proposed transition to $G' = 
 \begin{equation}
 \alpha(G \to G') = \min \left( 1, \exp \left( -\Delta \mathcal{H}(e, G) \right) \right)
 \end{equation}
-where the energy increment decomposes cleanly across the orbit parameters:
+where, by~\eqref{eq:energy} with $\mathcal{H} = f$, the energy increment decomposes across the orbit parameters:
 \begin{equation}
-\Delta \mathcal{H}(e, G) = -\mu_1 \sigma_e - \sum_{\mathcal{O} \in \Omega_3} \mu_{\mathcal{O}} \Delta N_{\mathcal{O}}(e, G)
+\Delta \mathcal{H}(e, G) = \mu_1 \sigma_e + \sum_{\mathcal{O} \in \Omega_2 \cup \Omega_3} \mu_{\mathcal{O}} \Delta N_{\mathcal{O}}(e, G)
 \end{equation}
 with $\sigma_e = +1$ if edge $e$ is added ($-1$ if removed), and $\Delta N_{\mathcal{O}}(e, G)$ represents the exact change in motif count for orbit $\mathcal{O}$ upon toggling edge $e$.
 
