@@ -20,7 +20,7 @@
 
 \maketitle
 \begin{abstract}
-We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$, we define $k$-order random graphs. A general $k$-order model has $\Theta(n^{2k})$ parameters instead of $2^{\binom{n}{2}}-1$. Under vertex-permutation symmetry its parameters are indexed by the graphs with at most $k$ edges and no isolated vertices, a number that does not grow with $n$ ($3$ for $k=2$, $8$ for $k=3$), and under full edge-exchangeability only $k$ parameters remain. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, derive closed forms for the Shapley value of each edge, and map these structures directly to shifts in critical phase transitions and giant component emergence.
+We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$, we define $k$-order random graphs. A general $k$-order model has $\Theta(n^{2k})$ parameters instead of $2^{\binom{n}{2}}-1$. Under vertex-permutation symmetry its parameters are indexed by the graphs with at most $k$ edges and no isolated vertices, a number that does not grow with $n$ ($3$ for $k=2$, $8$ for $k=3$), and under full edge-exchangeability only $k$ parameters remain. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, derive closed forms for the Shapley value of each edge, and show that edge-exchangeable $k$-order random graphs are exact mixtures of classical $G(n,M)$ models, which determines their giant component, degree variance and density transitions.
 \end{abstract}
 
 \noindent \textbf{Keywords:} $k$-order dependent random graphs, Boolean lattices, M\"obius inversion, multilinear extension, Shapley value, phase transitions, admissible permutation subgroup.
@@ -40,7 +40,7 @@ Traditional attempts to model higher-order dependencies typically rely on vertex
 
 In this work, we present a conceptual and structural shift: moving the carrier space of higher-order interactions entirely onto the complete edge set $E^* = \binom{V}{2}$ of $K_n$. Leveraging lattice-theoretic set functions and bounded M\"obius support over the finite Boolean lattice $2^{E^*}$, we construct a rigorous algebraic framework in which a random graph is the Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ of a set function $f$, and classical independent-edge models emerge exactly as the $k=1$ case \cite{rossi2019}.
 
-Furthermore, we address the classical computational barrier of cooperative game theory—where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general—by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. Bounding the M\"obius support to order $k$ reduces the parameter count from $2^{\binom{n}{2}}-1$ to $\Theta(n^{2k})$, and vertex-permutation symmetry reduces it further to a number that does not depend on $n$, unlocking polynomial-time evaluation of Shapley values and exact analytical mapping of phase transition thresholds.
+Furthermore, we address the classical computational barrier of cooperative game theory—where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general—by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. Bounding the M\"obius support to order $k$ reduces the parameter count from $2^{\binom{n}{2}}-1$ to $\Theta(n^{2k})$, and vertex-permutation symmetry reduces it further to a number that does not depend on $n$, unlocking polynomial-time evaluation of Shapley values and an exact description of percolation in the edge-exchangeable case.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                      SUB  SECTION 1.1 : STRUCTURAL PARADIGM COMPARISON
@@ -436,60 +436,92 @@ This explicit spectral decomposition connects directly to the variational free e
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Phase Transitions and Percolation Mechanics}
 \label{sec:phase_transitions}
+This section treats the $k$-order random graph $\mathbb{P}_f$ of Definition~\ref{def:k_order_random_graph}. With full edge symmetry the model is exactly a mixture of classical random graphs, which settles its giant component and degree behaviour. Motif-specific effects require the vertex-induced symmetry of Section~\ref{sec:topological_blindness_sn}.
 
-\subsection{Modifying the Branching Process under $k$-Order Dependencies}
+\subsection{Edge-Exchangeable Models as Mixtures of $G(n,M)$}
 \label{sec:branching_process}
-In classical Erd\H{o}s--R\'enyi random graphs $G(n,p)$, the emergence of the giant component is governed by the branching parameter $\lambda = (n-1)p = 1$ \cite{bollobas2001}. In our $k$-order dependent framework over $2^{E^*}$, local edge activation is coupled across neighboring edge configurations through the gradient of the multilinear extension (Section~\ref{sec:gradient_mechanics}), systematically modifying the global percolation threshold.
 
-\begin{proposition}[Shifted Critical Percolation Threshold]
-\label{prop:shifted_percolation}
-Let $\tilde{p}_e(p) = p \cdot \frac{\partial F}{\partial x_e}(p \mathbf{1})$ be the effective edge activation probability along the main hypercube diagonal. The critical background density $p_c$ for giant component emergence shifts from the classical $p_c = \frac{1}{n}$ baseline to the root of the modified branching condition:
-\[(n-1) \cdot \tilde{p}_e(p_c) = 1\]
-For $k=2$ under $S_{E^*}$ edge-exchangeable symmetry with pairwise M\"obius coefficient $\mu_2$ and baseline $\mu_1 = 1$, the effective activation probability simplifies to $\tilde{p}_e(p) = p \left(1 + \mu_2 (m-1)\right)$, yielding the explicit critical threshold:
-\[p_c = \frac{1}{(n-1) \left(1 + \mu_2 \left(\binom{n}{2}-1\right)\right)}\]
-Under density scaling $\mu_2 = \frac{\hat{\mu}_2}{m}$, this critical boundary simplifies asymptotically to $p_c \approx \frac{1}{n(1 + \hat{\mu}_2)}$.
-\end{proposition}
-
-\begin{proof}
-In a branching process approximation for the local neighborhood exploration of a given vertex $v \in V$, the expected number of newly activated incident edges per step is given by $(n-1) \tilde{p}_e(p)$, where $n-1$ represents the candidate degree and $\tilde{p}_e(p) = p \cdot \frac{\partial F}{\partial x_e}(p \mathbf{1})$ is the effective marginal edge probability. Setting this expected offspring count to $1$ isolates the critical phase transition:
-\[(n-1) \tilde{p}_e(p_c) = (n-1) \, p_c \sum_{j=1}^{k} \mu_j \binom{m-1}{j-1} p_c^{j-1} = 1\]
-For $k=2$ with $\mu_1 = 1$ and pairwise M\"obius coefficient $\mu_2$, evaluating the interaction expansion yields $\tilde{p}_e(p) = p(1 + \mu_2(m-1)p) \approx p(1 + \mu_2(m-1))$. Substituting this into $(n-1)\tilde{p}_e(p_c) = 1$ and solving for $p_c$ gives $p_c = \left[(n-1)(1 + \mu_2(m-1))\right]^{-1}$. Applying the density scaling $\mu_2 = \hat{\mu}_2 / m$ gives $\mu_2 (m-1) = \hat{\mu}_2 \frac{m-1}{m} \to \hat{\mu}_2$ as $n \to \infty$, leading to $p_c \approx \frac{1}{n(1 + \hat{\mu}_2)}$.
-\end{proof}
-
-\subsection{Local Motif Acceleration: Catalytic Wedge Mechanics}
-\label{sec:wedge_catalysis}
-Beyond shifting global component percolation, higher-order M\"obius terms act as geometric catalysts that accelerate local clique and motif formation over the Boolean lattice $2^{E^*}$.
-
-\begin{theorem}[Triangle Catalysis Multiplier]
-\label{thm:triangle_catalysis}
-Let $T_3 = \{e_1, e_2, e_3\}$ be a triangle formed by three mutually intersecting edges in $K_n$. Under $k=2$ interaction fields with pairwise coefficient $\mu_2 > 0$, the conditional probability that a closing edge $e_3$ is present given an active two-edge wedge $\{e_1, e_2\}$ satisfies:
-\[\mathbb{P}(e_3 \in S \mid e_1, e_2 \in S) = p \cdot \left( \frac{p^2 + 3\mu_2}{p^2 + \mu_2} \right)\]
-Consequently, active wedges lower the energetic barrier for triangle closure, accelerating $K_3$ ubiquity relative to the uncoupled $G(n,p)$ baseline of Section~\ref{sec:degenerate_baseline}.
+\begin{theorem}[Mixture Representation]
+\label{thm:gnm_mixture}
+Let $f$ be a normalized $S_{E^*}$-invariant set function of order at most $k$ with coefficients $\mu_1, \dots, \mu_k$, and let $S \sim \mathbb{P}_f$. Then the edge count $|S|$ has law
+\[
+w(s) = \mathbb{P}_f(|S| = s) = \frac{1}{Z_f} \binom{m}{s} \exp\Big(-\sum_{j=1}^{k} \mu_j \binom{s}{j}\Big), \qquad s = 0, 1, \dots, m,
+\]
+and, conditional on $|S| = s$, the graph $S$ is uniformly distributed over the $\binom{m}{s}$ subgraphs of $K_n$ with $s$ edges. In other words, $\mathbb{P}_f$ is the mixture of the Erd\H{o}s--R\'enyi models $G(n,M)$ with mixing law $w$.
 \end{theorem}
 
 \begin{proof}
-Along the symmetric main diagonal $\mathbf{x} = p\mathbf{1}$, the joint valuation of three edges forming a triangle $K_3$ under $k=2$ M\"obius expansion is $\mathbb{P}(e_1, e_2, e_3 \in S) = p^3 + 3\mu_2 p$, as $K_3$ contains $\binom{3}{2} = 3$ pairwise edge subsets. Similarly, the joint valuation of an active two-edge wedge is $\mathbb{P}(e_1, e_2 \in S) = p^2 + \mu_2$. Taking the conditional ratio yields:
-\[\mathbb{P}(e_3 \in S \mid e_1, e_2 \in S) = \frac{\mathbb{P}(e_1, e_2, e_3 \in S)}{\mathbb{P}(e_1, e_2 \in S)} = \frac{p^3 + 3\mu_2 p}{p^2 + \mu_2} = p \left( \frac{p^2 + 3\mu_2}{p^2 + \mu_2} \right)\]
-For any attractive M\"obius coupling $\mu_2 > 0$, the catalysis factor exceeds unity, i.e., $\frac{p^2 + 3\mu_2}{p^2 + \mu_2} > 1$, establishing that the presence of an open wedge strictly increases the effective activation probability of the completing edge. Under the density normalization $\mu_2 = \hat{\mu}_2 / m = \mathcal{O}(n^{-2})$, summing expected triangles yields:
-\[\mathbb{E}[N_{K_3}] = \binom{n}{3}(p^3 + 3\mu_2 p) \approx \frac{n^3}{6}p^3 + n \hat{\mu}_2 p\]
-In contrast to the uncoupled $G(n,p)$ baseline ($\mu_2 = 0$), where triangle emergence requires $p = \Omega(n^{-1})$ to overcome the cubic scaling $\frac{n^3 p^3}{6}$, the linear term $n \hat{\mu}_2 p$ dominates in sparse regimes ($p \ll n^{-1}$), strictly lowering the activation threshold for $K_3$ motif emergence.
+By Theorem~\ref{thm:topological_blindness}, $f(S) = \sum_{j=1}^{k} \mu_j \binom{|S|}{j}$, so $\mathbb{P}_f(S)$ depends on $S$ only through $|S|$. Summing over the $\binom{m}{s}$ subgraphs with $s$ edges gives $w(s)$, and all of them are equally likely given $|S| = s$.
 \end{proof}
-\subsection{Asymptotic Degree Distributions and Variance Modulation}
-\label{sec:degree_variance}
-Coupling incident edges through $k$-order M\"obius interactions introduces over-dispersion or under-dispersion into the vertex degree distribution relative to classical Poisson approximations, breaking the independent binomial variance baseline.
 
-\begin{proposition}[Degree Variance Modulation]
-\label{prop:degree_variance}
-Let $d_v$ be the degree of vertex $v \in V$. The expected degree is $\mathbb{E}[d_v] = (n-1)\tilde{p}_e(p)$. Under pairwise $k=2$ M\"obius coupling, the degree variance exhibits explicit quadratic modulation:
-\[\text{Var}(d_v) = (n-1)\tilde{p}_e(p)(1 - \tilde{p}_e(p)) + (n-1)(n-2) \mu_2 \cdot p(1-p)\]
-Positive M\"obius interaction terms ($\mu_2 > 0$) induce over-dispersion (clustering), while negative terms ($\mu_2 < 0$) induce under-dispersion.
+\begin{corollary}[Giant Component]
+\label{prop:shifted_percolation}
+In the setting of Theorem~\ref{thm:gnm_mixture}, suppose the mean degree $2|S|/n$ converges in probability to a constant $c \ge 0$ as $n \to \infty$. Then the largest component $C_{\max}$ satisfies $|C_{\max}|/n \to \beta(c)$ in probability, where $\beta(c)$ is the largest solution of $\beta = 1 - e^{-c\beta}$. In particular a giant component exists if and only if $c > 1$, exactly as for $G(n,p)$.
+\end{corollary}
+
+\begin{proof}
+Conditional on $|S| = s$, the graph is $G(n,s)$, for which $|C_{\max}|/n \to \beta(c)$ whenever $2s/n \to c$ \cite{erdos1959,bollobas2001}. Since $|C_{\max}|$ is monotone in the edge set, $G(n,s)$ can be coupled between $G(n, s_-)$ and $G(n, s_+)$ with $2 s_\pm / n \to c \pm \varepsilon$; letting $\varepsilon \to 0$ and using continuity of $\beta$ gives the claim.
+\end{proof}
+
+Thus, under full edge-exchangeability, M\"obius coupling cannot move the percolation threshold expressed in the mean degree. It acts only through the law of the edge count, that is, through the relation between the coefficients $\mu_j$ and the edge density. For $k=2$ this relation is explicit.
+
+\begin{proposition}[Edge Density]
+\label{prop:edge_density}
+Let $k=2$, let $\mu_1 \in \mathbb{R}$ be fixed, and let $\mu_2 = \hat{\mu}_2 / m$ with $\hat{\mu}_2 > -4$. Write $\eta(\rho) = -\rho\log\rho - (1-\rho)\log(1-\rho)$ and $\ell(t) = (1+e^{-t})^{-1}$. Then $|S|/m \to \rho^*$ in probability, where $\rho^* \in (0,1)$ is the unique solution of
+\[
+\rho = \ell\big(-\mu_1 - \hat{\mu}_2 \rho\big).
+\]
+This is the mean-field equation $\rho = \ell\big(-\frac{\partial F}{\partial x_e}(\rho\mathbf{1})\big)$ of Section~\ref{sec:ergm_degeneracy_avoidance}, up to a factor $(m-1)/m$ in the coupling.
 \end{proposition}
 
 \begin{proof}
-Expressing the degree as $d_v = \sum_{u \neq v} X_{\{v,u\}}$, where $X_e = \mathbf{1}_{e \in S}$ is the edge indicator variable, the variance expands as:
-\[\text{Var}(d_v) = \sum_{u \neq v} \text{Var}(X_{\{v,u\}}) + \sum_{u \neq v} \sum_{w \neq v, w \neq u} \text{Cov}(X_{\{v,u\}}, X_{\{v,w\}})\]
-The single-edge variance is $\text{Var}(X_e) = \tilde{p}_e(p)(1 - \tilde{p}_e(p))$. For two distinct edges $e_1 = \{v,u\}$ and $e_2 = \{v,w\}$ sharing vertex $v$, their joint expectation along the main diagonal under $k=2$ M\"obius expansion is $\mathbb{E}[X_{e_1} X_{e_2}] = p^2 + \mu_2$. Subtracting $\mathbb{E}[X_{e_1}]\mathbb{E}[X_{e_2}] = p^2$ yields the pairwise covariance $\text{Cov}(X_{e_1}, X_{e_2}) = \mu_2 p(1-p)$ to first order .Since there are $\binom{n-1}{2}$ unordered pairs of distinct incident edges (wedges) at vertex $v$, multiplying by 2 for symmetry completes the proof.
+By Stirling's formula, $\log w(s) = m\, g(s/m) - \log Z_f + \mathcal{O}(\log m)$ uniformly in $s$, where $g(\rho) = \eta(\rho) - \mu_1 \rho - \hat{\mu}_2 \rho^2 / 2$. Since $g''(\rho) = -\frac{1}{\rho(1-\rho)} - \hat{\mu}_2 \le -4 - \hat{\mu}_2 < 0$, $g$ is strictly concave with a unique maximizer $\rho^* \in (0,1)$, characterized by $g'(\rho^*) = 0$, that is, $\log\frac{1-\rho^*}{\rho^*} = \mu_1 + \hat{\mu}_2 \rho^*$. For every $\delta > 0$, $\max_{|\rho - \rho^*| \ge \delta} g(\rho) < g(\rho^*)$, so $\mathbb{P}_f(\,||S|/m - \rho^*| \ge \delta) \le (m+1)\, e^{-c_\delta m + \mathcal{O}(\log m)} \to 0$ for some $c_\delta > 0$. For the last statement, $\frac{\partial F}{\partial x_e}(\rho \mathbf{1}) = \mu_1 + \mu_2 (m-1) \rho$ by Section~\ref{sec:gradient_mechanics}.
 \end{proof}
+
+With $\rho^* \in (0,1)$ fixed, the mean degree is of order $n$, so these models are dense and far above the percolation threshold. Reaching the threshold requires $\rho^* \sim 1/n$, that is $\mu_1 = \log n + \mathcal{O}(1)$; then $\hat{\mu}_2 \rho^* \to 0$, and the pairwise term has no effect on the threshold at this scale. A coupling that does act near the threshold must be of order $1/n$. For instance, with $\mu_2 = \hat{\mu}_2 / n$ and $\hat{\mu}_2 > -2$, the same argument applied to $s$ itself locates the mode of $|S|$ at $\log\frac{m-s}{s} = \mu_1 + \hat{\mu}_2 s / n$, so the critical mean degree $c = 1$ is reached at $\mu_1 = \log(n-2) - \hat{\mu}_2 / 2$ instead of $\log(n-2)$. The threshold in the mean degree is still $c = 1$.
+
+When $\hat{\mu}_2 < -4$ (strong attraction), $g$ need not be concave. For example, at $\mu_1 = -\hat{\mu}_2 / 2$ the function $g$ is symmetric about $\rho = \frac{1}{2}$ and has two maxima, so the edge density has two coexisting values and jumps as $\mu_1$ crosses this point (a first-order transition in the density).
+
+\subsection{Local Motif Effects: Exact Conditional Odds}
+\label{sec:wedge_catalysis}
+Local motif formation is governed by the conditional law of one edge given all others, which the Gibbs form gives exactly.
+
+\begin{theorem}[Conditional Edge Odds and Triangle Catalysis]
+\label{thm:triangle_catalysis}
+For any normalized $f$, any edge $e$ and any $S \subseteq E^* \setminus \{e\}$,
+\[
+\frac{\mathbb{P}_f(e \in S' \mid S' \setminus \{e\} = S)}{\mathbb{P}_f(e \notin S' \mid S' \setminus \{e\} = S)} = \exp\big(-\Delta_e f(S)\big), \qquad \Delta_e f(S) = f(S \cup \{e\}) - f(S) = \sum_{R \subseteq S} \mu(R \cup \{e\}).
+\]
+If $f$ is $G_{\text{induced}}$-invariant of order at most $k$, then $\Delta_e f(S) = \sum_{j=1}^{k} \sum_{\mathcal{O} \in \Omega_j(S_n)} \mu_{\mathcal{O}}\, N_{\mathcal{O}}(e, S)$, where $N_{\mathcal{O}}(e,S)$ is the number of subgraphs $T \ni e$ in orbit $\mathcal{O}$ with $T \subseteq S \cup \{e\}$. In particular, for $k \ge 3$, holding the counts of the other orbits fixed, each triangle that $e$ closes multiplies the odds of $e$ by $\exp(-\mu_{K_3})$; an attractive triangle coefficient $\mu_{K_3} < 0$ raises the probability of triangle closure.
+\end{theorem}
+
+\begin{proof}
+The two conditional probabilities are proportional to $\exp(-f(S \cup \{e\}))$ and $\exp(-f(S))$, which gives the ratio. The M\"obius expansion gives $\Delta_e f(S) = \sum_{T \subseteq S \cup \{e\},\, e \in T} \mu(T)$, and grouping the subsets $T$ by orbit gives the second formula. The triangles $T \ni e$ contained in $S \cup \{e\}$ are exactly the triangles closed by $e$, so they enter through the term $\mu_{K_3} N_{K_3}(e,S)$.
+\end{proof}
+
+Under full edge-exchangeability, $\Delta_e f(S)$ depends only on $|S|$, and by Theorem~\ref{thm:gnm_mixture} the clustering of $\mathbb{P}_f$ at a given edge count is exactly that of $G(n,M)$. Triangle catalysis is therefore a property of the vertex-induced model only.
+
+\subsection{Degree Variance}
+\label{sec:degree_variance}
+
+\begin{proposition}[Degree Variance Modulation]
+\label{prop:degree_variance}
+In the setting of Theorem~\ref{thm:gnm_mixture}, let $\bar{p} = \mathbb{E}|S|/m$. For every vertex $v$, $\mathbb{E}[d_v] = (n-1)\bar{p}$ and
+\[
+\mathrm{Var}(d_v) = (n-1)\bar{p}(1-\bar{p}) + \frac{4}{n(n+1)} \Big( \mathrm{Var}|S| - m \bar{p}(1-\bar{p}) \Big).
+\]
+The degree is over-dispersed relative to the binomial law of $G(n,\bar{p})$ exactly when $|S|$ is over-dispersed relative to $\mathrm{Bin}(m, \bar{p})$.
+\end{proposition}
+
+\begin{proof}
+Given $|S| = s$, $d_v$ counts the edges at $v$ among $s$ edges drawn without replacement from $m$, of which $n-1$ are incident to $v$. It is hypergeometric with mean $(n-1)s/m = 2s/n$ and variance $s \cdot \frac{2}{n}(1 - \frac{2}{n}) \frac{m-s}{m-1}$. By the law of total variance, with $\mathbb{E}[s(m-s)] = m\,\mathbb{E}|S| - (\mathbb{E}|S|)^2 - \mathrm{Var}|S|$,
+\[
+\mathrm{Var}(d_v) = \frac{2(n-2)}{n^2 (m-1)} \Big( m^2 \bar{p}(1-\bar{p}) - \mathrm{Var}|S| \Big) + \frac{4}{n^2}\, \mathrm{Var}|S|.
+\]
+Using $m - 1 = (n-2)(n+1)/2$, the first coefficient is $\frac{4}{n^2(n+1)}$, and $\frac{4 m}{n^2(n+1)} = \frac{2(n-1)}{n(n+1)}$. Collecting terms gives $(n-1)\bar{p}(1-\bar{p}) + \big(\frac{4}{n^2} - \frac{4}{n^2(n+1)}\big)\big(\mathrm{Var}|S| - m\bar{p}(1-\bar{p})\big)$, and $\frac{4}{n^2} - \frac{4}{n^2(n+1)} = \frac{4}{n(n+1)}$.
+\end{proof}
+
+Under the scaling of Proposition~\ref{prop:edge_density}, the Laplace approximation gives $\mathrm{Var}|S| \approx m\rho^*(1-\rho^*) / \big(1 + \hat{\mu}_2 \rho^*(1-\rho^*)\big)$. Attractive coupling ($\hat{\mu}_2 < 0$) therefore over-disperses the degrees and repulsive coupling ($\hat{\mu}_2 > 0$) under-disperses them.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -636,7 +668,7 @@ Our analysis highlights a crucial distinction within the symmetry hierarchy:
     \item \textbf{Full Edge-Exchangeability ($S_{E^*}$):} Serves as an isotropic mean-field baseline. While computationally minimal, it is topologically blind, assigning identical energy weights to star graphs, collections of disjoint edges, and cycles of matching size.
     \item \textbf{Vertex-Induced Subgroup ($G_{\text{induced}} \cong S_n$):} Restores geometric sensitivity by partitioning cardinality classes into topological isomorphism orbits (such as wedges, disjoint edge pairs, and triangles).
 \end{enumerate}
-This structural refinement reveals that higher-order M\"obius coupling explicitly shifts critical percolation boundaries to $p_c \approx \frac{1}{n(1 + \hat{\mu}_2)}$ and modulates vertex degree variance. In particular, positive pairwise terms ($\mu_2 > 0$) act as catalytic multipliers that accelerate local triangle formation ($K_3$) without triggering global density instabilities.
+Under full edge-exchangeability the model is an exact mixture of $G(n,M)$ models (Theorem~\ref{thm:gnm_mixture}): M\"obius coupling leaves the percolation threshold in the mean degree at $c = 1$, changes the relation between the coefficients and the edge density, and modulates the degree variance through the variance of the edge count. Motif-specific effects such as triangle catalysis (Theorem~\ref{thm:triangle_catalysis}) require the vertex-induced symmetry, where an attractive triangle coefficient $\mu_{K_3} < 0$ multiplies the odds of each triangle-closing edge by $e^{|\mu_{K_3}|}$.
 
 \subsection{Future Research Horizons}
 Several promising directions emerge from this foundational framework:
