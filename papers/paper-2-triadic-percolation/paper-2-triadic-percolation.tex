@@ -299,26 +299,27 @@ where, by~\eqref{eq:energy} with $\mathcal{H} = f$, the energy increment decompo
 \end{equation}
 with $\sigma_e = +1$ if edge $e$ is added ($-1$ if removed), and $\Delta N_{\mathcal{O}}(e, G)$ represents the exact change in motif count for orbit $\mathcal{O}$ upon toggling edge $e$.
 
-\subsection{Local Neighborhood Tracking and Exact Orbit Increments ($\Delta N_{\mathcal{O}}$)}
-Re-evaluating the full graph motif counts $N_{\mathcal{O}}(G)$ at every MCMC step is computationally prohibitive. By exploiting the local geometry of the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$, we express $\Delta N_{\mathcal{O}}(e, G)$ strictly in terms of the local neighborhoods $N(u)$ and $N(v)$ of the endpoints of $e$:
-\begin{itemize}
-    \item \textbf{Triangle Orbit ($\mathcal{O}_{K_3}$):} The change in triangle count when toggling edge $e = (u,v)$ equals the number of common neighbors shared by $u$ and $v$:
-    \begin{equation}
-    \Delta N_{K_3}(e, G) = \sigma_e \cdot |N(u) \cap N(v)|.
-    \end{equation}
-    \item \textbf{3-Star Orbit ($\mathcal{O}_{K_{1,3}}$):} The change in 3-star configurations when toggling edge $e = (u,v)$ depends on the degrees of $u$ and $v$ and their shared and unshared neighbors:
-    \begin{equation}
-    \begin{aligned}
-      \Delta N_{K_{1,3}}(e, G) = \sigma_e \bigg[ &\binom{d(u)-1}{2} + \binom{d(v)-1}{2} + \\
-      &\sum_{w \in N(u) \setminus \{v\}} (d(w) - 2) + \sum_{w' \in N(v) \setminus \{u\}} (d(w') - 2) \bigg]
-    \end{aligned}
-    \end{equation}
-    where $\sigma_e = +1$ for edge addition and $-1$ for deletion, capturing all structural triad and star redistributions in local polynomial time.
-    \item \textbf{Higher Orbits ($\mathcal{O}_{P_4}, \mathcal{O}_{\text{wedge}+K_2}, \mathcal{O}_{3K_2}$):} Increments for paths of length 3, wedges plus disjoint edges, and 3-disjoint edges are computed in $\mathcal{O}(\text{deg}(u) + \text{deg}(v))$ time via localized 2-hop and 3-hop boundary intersections, avoiding global matrix recalculations entirely.
-\end{itemize}
+\subsection{Exact Orbit Increments ($\Delta N_{\mathcal{O}}$)}
+\label{sec:increments}
+Re-evaluating all orbit counts at every step is unnecessary. Let $e = \{u,v\}$, let $S' = S \setminus \{e\}$ be the current graph with $e$ removed, $s = |S'|$, let $N(x)$ and $d_x$ denote neighbourhoods and degrees in $S'$, and let $c = |N(u) \cap N(v)|$. Write $I_{\mathcal{O}}(e, S') = N_{\mathcal{O}}(S' \cup \{e\}) - N_{\mathcal{O}}(S')$ for the number of copies of $\mathcal{O}$ created by adding $e$. Then $\Delta N_{\mathcal{O}}(e, G) = \sigma_e\, I_{\mathcal{O}}(e, S')$, and for the connected orbits and the pair orbits, classifying the copies by the position of $e$ gives
+\begin{align}
+I_W &= d_u + d_v, & I_D &= s - d_u - d_v, \\
+I_{K_3} &= c, & I_{K_{1,3}} &= \tbinom{d_u}{2} + \tbinom{d_v}{2},
+\end{align}
+\begin{equation}
+I_{P_4} = d_u d_v - 3c + \sum_{w \in N(u)} (d_w - 1) + \sum_{w \in N(v)} (d_w - 1).
+\end{equation}
+Here a new 3-star is centred at $u$ or $v$; a new path $P_4$ has $e$ either as its middle edge ($d_u d_v - c$ choices) or as an end edge ($\sum_{w \in N(u)} (d_w - 1) - c$ choices on the side of $u$, and symmetrically for $v$).
 
-\subsection{Algorithmic Complexity and Convergence Validation}
-By maintaining a dynamic adjacency structure and updating local orbit increments in $\mathcal{O}(\Delta)$ time (where $\Delta$ is the maximum vertex degree), each MCMC proposal executes in polynomial time. This local neighborhood tracking guarantees rapid mixing and eliminates the computational bottlenecks traditionally associated with higher-order graph sampling.
+The two disconnected triplet orbits are not local, since their other edges can lie anywhere in the graph. Their increments follow exactly from the count identities of Section~\ref{sec:macro}, which hold for every graph:
+\begin{align}
+N_{\text{wedge}+K_2} &= (s-2) N_W - 3N_{K_3} - 3N_{K_{1,3}} - 2N_{P_4}, \\
+3N_{3K_2} &= (s-2) N_D - N_{P_4} - 2N_{\text{wedge}+K_2}.
+\end{align}
+Maintaining the global counts $s$, $N_W$, $N_D$, $N_{K_3}$, $N_{K_{1,3}}$, $N_{P_4}$ and updating them with the increments above, these identities give $N_{\text{wedge}+K_2}$ and $N_{3K_2}$, and hence their increments, after every step. All of these formulas were checked against brute-force recounts of all seven orbits on $600$ random graphs with $6$ to $13$ vertices.
+
+\subsection{Cost per Step and Mixing}
+With adjacency sets and an array of degrees, $c$ costs $\mathcal{O}(\min(d_u, d_v))$ expected time and the two sums in $I_{P_4}$ cost $\mathcal{O}(d_u + d_v)$, so each proposal costs $\mathcal{O}(\Delta)$ time, where $\Delta$ is the maximum degree, plus $\mathcal{O}(1)$ to update the global counts. This bounds the cost of a step, not the number of steps needed. The mixing time of the chain depends on the parameters: for attractive coefficients in dense scaling it is $\Theta(n^2 \log n)$ in the high-temperature regime and $\exp(\Omega(n))$ in the low-temperature regime \cite{bhamidi2011}, and with unscaled attractive coefficients the chain can remain in metastable states (Section~\ref{sec:scaling_dilemma}).
 
 \section{Concluding Remarks}
 
