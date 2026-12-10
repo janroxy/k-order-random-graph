@@ -100,32 +100,50 @@ f(S) = \mu_1 |S| + \sum_{\mathcal{O} \in \Omega_2 \cup \Omega_3} \mu_{\mathcal{O
 \end{equation}
 where $N_{\mathcal{O}}(S)$ is the number of edge subsets of $S$ that lie in $\mathcal{O}$. Its $1 + 2 + 5 = 8$ parameters $\mu_1, \mu_W, \mu_D, \mu_{K_3}, \mu_{K_{1,3}}, \mu_{P_4}, \mu_{\text{wedge}+K_2}, \mu_{3K_2}$ are free and uniquely determined by $f$ \cite[Corollary~3.7]{rossi2026k-order}.
 
-\subsection{Orbit-Wise Submodularity Saturation Bounds}
-To characterize the global qualitative mechanics of these 3-order interaction fields over the Boolean lattice $2^{E^*}$, we establish the algebraic conditions under which $f$ exhibits diminishing marginal returns. A set function $f: 2^{E^*} \to \mathbb{R}$ is submodular if for all edge subsets $S \subseteq T \subset E^*$ and any edge $e \notin T$:
+\subsection{Orbit-Wise Submodularity}
+\label{sec:submodularity}
+We now characterize exactly when an $S_n$-invariant energy of order at most $3$ exhibits diminishing marginal returns. A set function $f: 2^{E^*} \to \mathbb{R}$ is submodular if for all edge subsets $S \subseteq T \subset E^*$ and any edge $e \notin T$:
 \begin{equation}
 f(S \cup \{e\}) - f(S) \ge f(T \cup \{e\}) - f(T).
 \end{equation}
 
-Generalizing the M\"obius submodularity characterization to account for orbit-specific weights at order $k=3$, the set function $f$ is submodular if and only if the orbit-specific M\"obius parameters satisfy the following saturation bounds across all valid edge-neighborhood configurations:
+\begin{proposition}[Orbit-Wise Submodularity Criterion]
+\label{prop:submodularity}
+Let $n \ge 6$ and let $f$ be given by~\eqref{eq:energy}. Write $x^+ = \max(x, 0)$. Then $f$ is submodular if and only if
 \begin{align}
-\mu_{K_3} + 2\mu_{K_{1,3}} &\le 0 \label{eq:sat_k3_k13} \\
-\mu_{P_4} + \mu_{\text{wedge}+K_2} &\le 0 \\
-\mu_{3K_2} &\le 0 \label{eq:sat_3k2}
+\mu_W + \mu_{K_3}^+ + (n-3)\,\mu_{K_{1,3}}^+ + 2(n-3)\,\mu_{P_4}^+ + \tbinom{n-3}{2}\,\mu_{\text{wedge}+K_2}^+ &\le 0, \label{eq:sub_wedge} \\
+\mu_D + 4\,\mu_{P_4}^+ + 4(n-4)\,\mu_{\text{wedge}+K_2}^+ + \tbinom{n-4}{2}\,\mu_{3K_2}^+ &\le 0. \label{eq:sub_disjoint}
 \end{align}
+In particular, if $\mu_W = \mu_D = 0$, then $f$ is submodular if and only if all five triplet coefficients $\mu_{K_3}, \mu_{K_{1,3}}, \mu_{P_4}, \mu_{\text{wedge}+K_2}, \mu_{3K_2}$ are non-positive. For any $\mu_W, \mu_D$, it is sufficient that all seven pair and triplet coefficients are non-positive.
+\end{proposition}
 
-These inequalities ensure that cumulative marginal synergies remain non-positive as edge clusters expand, providing rigorous control over local motif formation.
+\begin{proof}
+A set function on a Boolean lattice is submodular if and only if its second differences are non-positive: $f(S \cup \{e,e'\}) - f(S \cup \{e\}) - f(S \cup \{e'\}) + f(S) \le 0$ for all distinct $e, e'$ and all $S \subseteq E^* \setminus \{e,e'\}$. By the M\"obius expansion, this second difference equals $\sum_{R \subseteq S} \mu(R \cup \{e,e'\})$, and since $f$ has order at most $3$ it reduces to
+\[
+\mu(\{e,e'\}) + \sum_{g \in S} \mu(\{e,e',g\}).
+\]
+As $S$ ranges over all subsets of $E^* \setminus \{e,e'\}$, the largest value is attained by taking $S$ to be the set of third edges $g$ with $\mu(\{e,e',g\}) > 0$, which gives $\mu(\{e,e'\}) + \sum_{g} \mu(\{e,e',g\})^+$. By symmetry it suffices to evaluate this for one pair in each of the two pair orbits, classifying the third edges $g$ by the orbit of $\{e,e',g\}$.
+
+If $\{e,e'\} = \{uv, uw\}$ is a wedge, then $g = vw$ closes a triangle ($1$ choice); $g = uz$ with $z \notin \{u,v,w\}$ gives a 3-star ($n-3$ choices); $g = vz$ or $wz$ gives a path $P_4$ ($2(n-3)$ choices); and $g$ disjoint from $\{u,v,w\}$ gives a wedge plus a disjoint edge ($\binom{n-3}{2}$ choices). This is~\eqref{eq:sub_wedge}.
+
+If $\{e,e'\} = \{ab, cd\}$ is a disjoint pair, then $g$ joining $\{a,b\}$ to $\{c,d\}$ gives a path $P_4$ ($4$ choices); $g$ joining one of $a,b,c,d$ to a vertex outside them gives a wedge plus a disjoint edge ($4(n-4)$ choices); and $g$ disjoint from $\{a,b,c,d\}$ gives three disjoint edges ($\binom{n-4}{2}$ choices). This is~\eqref{eq:sub_disjoint}.
+
+For $n \ge 6$ every multiplicity above is positive, so when $\mu_W = \mu_D = 0$ both inequalities hold exactly when all five positive parts vanish. The sufficient condition follows directly from~\eqref{eq:sub_wedge} and~\eqref{eq:sub_disjoint}.
+\end{proof}
+
+The criterion involves the pair coefficients $\mu_W, \mu_D$ and positive parts with $n$-dependent multiplicities; it is not a set of linear inequalities among the triplet coefficients alone. For example, $\mu_{K_3} = 1$, $\mu_{K_{1,3}} = -1$ and all other coefficients zero violates~\eqref{eq:sub_wedge}, while $\mu_W = -5$, $\mu_{K_3} = \tfrac{1}{2}$ and all other coefficients zero satisfies both inequalities for $n = 6$.
 
 \subsection{FKG Lattice Correlation Bounds}
-Building upon the structural submodularity conditions, we extend the lattice correlation framework:
+Submodularity of the energy is exactly the FKG lattice condition for its Gibbs measure \cite[Theorem~3.5]{rossi2026k-order}:
 
 \begin{thm}[FKG Positive Association for Order-3 Orbits]
-Let $f: 2^{E^*} \to \mathbb{R}$ be an orbit-submodular set function for $k=3$. The induced Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ satisfies the Fortuin--Kasteleyn--Ginibre (FKG) lattice inequality \cite{fkg1971}. Consequently, for any pair of monotonically increasing graph properties $\mathcal{A}, \mathcal{B} \subseteq 2^{E^*}$ (e.g., global connectivity and triangle density):
+Let $f$ be given by~\eqref{eq:energy} and satisfy the conditions of Proposition~\ref{prop:submodularity}. The induced Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ satisfies the Fortuin--Kasteleyn--Ginibre (FKG) lattice inequality \cite{fkg1971}. Consequently, for any pair of monotonically increasing graph properties $\mathcal{A}, \mathcal{B} \subseteq 2^{E^*}$ (e.g., connectivity, or the event that the number of triangles is at least $t$):
 \begin{equation}
 \mathbb{P}(\mathcal{A} \cap \mathcal{B}) \ge \mathbb{P}(\mathcal{A}) \cdot \mathbb{P}(\mathcal{B}).
 \end{equation}
 \end{thm}
 
-Negative M\"obius interaction potentials of $f$ across these orbit channels yield positive potentials for $-f$, inducing attractive edge correlations in $\mathbb{P}(S)$ and bounding macro-scale percolation thresholds strictly below independence baselines.
+Because $f$ is an energy, submodularity of $f$ means that $\log \mathbb{P}$ is supermodular: diminishing returns in the energy are increasing returns in probability. Each edge present raises the conditional odds of further edges \cite[Theorem~6.4]{rossi2026k-order}, and when $\mu_W = \mu_D = 0$ submodularity holds exactly when every triplet interaction is attractive. This is the ferromagnetic (monotone) regime of exponential random graph models \cite{bhamidi2011,chatterjee2013}, which is also the regime in which they can degenerate. Submodularity therefore gives positive association, but it does not by itself prevent degeneracy; Section~\ref{sec:degeneracy} returns to this point.
 
 \section{Maximum Entropy and ERGM Degeneracy Avoidance}
 
@@ -137,6 +155,7 @@ To rigorously construct the probability distribution over the edge-space Boolean
 that is, the $3$-order random graph of \cite[Definition~3.1]{rossi2026k-order}. As in \cite{rossi2026k-order}, $f$ plays the role of an energy: a negative coefficient $\mu_{\mathcal{O}} < 0$ lowers the energy of every graph containing a copy of $\mathcal{O}$, so it is attractive, and a positive one is repulsive. We write $\mathcal{H}(S) = f(S)$ when $f$ is viewed as a Hamiltonian.
 
 \subsection{The ERGM Degeneracy Paradox and Variational Convexity}
+\label{sec:degeneracy}
 Traditional Exponential Random Graph Models (ERGMs) parametrized by local motif counts notoriously suffer from structural degeneracy. When positive parameters are assigned to dense motifs (such as triangles or stars) without proper constraints, the model undergoes a catastrophic bimodal phase transition: the system abruptly collapses into either an almost empty graph or a nearly complete clique ($K_n$), rendering MCMC sampling an ergodic failure and destroying structural realism.
 
 In our lattice-theoretic framework, this degeneracy corresponds to the loss of log-concavity in the partition function $Z(\boldsymbol{\mu})$, equivalent to the breakdown of positive semi-definiteness in the covariance matrix of sufficient statistics (the Hessian of the log-partition function):
@@ -369,8 +388,14 @@ The author gratefully acknowledges the AI collaborator for its invaluable assist
 
 \begin{thebibliography}{9}
 
+\bibitem{bhamidi2011}
+S.~Bhamidi, G.~Bresler, and A.~Sly, \emph{Mixing time of exponential random graphs}, Ann. Appl. Probab., \textbf{21} (2011), no.~6, 2146--2170.
+
 \bibitem{bollobas2001random}
 B.~Bollob{\'a}s, \emph{Random Graphs}, 2nd~ed., Cambridge Studies in Advanced Mathematics, Cambridge University Press, Cambridge, 2001.
+
+\bibitem{chatterjee2013}
+S.~Chatterjee and P.~Diaconis, \emph{Estimating and understanding exponential random graph models}, Ann. Statist., \textbf{41} (2013), no.~5, 2428--2461.
 
 \bibitem{fkg1971}
 C.~M.~Fortuin, P.~W.~Kasteleyn, and J.~Ginibre, \emph{Correlation inequalities on lattice with applications to classical Ising ferromagnets}, Comm. Math. Phys., \textbf{22} (1971), no.~2, 89--103.
