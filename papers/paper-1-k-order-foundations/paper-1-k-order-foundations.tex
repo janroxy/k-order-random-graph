@@ -761,91 +761,55 @@ Several promising directions emerge from this foundational framework:
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \appendix
-\section{Appendix: Open Structural Conjectures}
+\section{Appendix: Spectral Structure and Open Questions}
 \label{sec:appendix_conjectures}
 
-To guide future structural research on cooperative interaction fields over Boolean hypercube lattices $2^{E^*}$, we formalize and expand upon three open conjectures arising from our multilinear extension framework. For each conjecture, we detail the underlying combinatorial mechanics, present heuristic derivations, and highlight the technical obstacles required for a complete proof.
+This appendix records an exact spectral result for vertex-invariant models and two open questions that the results of Sections~\ref{sec:phase_transitions} and~\ref{sec:computational_mechanics} leave.
 
-\subsection{Conjecture A.1: Spectral Gap Tightness under $S_n$-Orbits}
+\subsection{A.1: The Hessian Spectrum under Vertex Symmetry}
 
-\begin{conjecture}[Spectral Gap Tightness]
+\begin{proposition}[Hessian Spectrum under $G_{\text{induced}}$]
 \label{conj:spectral_tightness}
-Let $F: [0,1]^m \to \mathbb{R}$ be a multilinear extension with M\"obius support restricted to $G_{\text{induced}} \cong S_n$ topological orbits up to interaction order $k$. Along the main hypercube diagonal $\mathbf{x} = p\mathbf{1}$, the maximum eigenvalue of the multilinear Hessian matrix $H_F(p\mathbf{1}) \in \mathbb{R}^{m \times m}$ satisfies:
+Let $n \ge 4$ and let $f$ be $G_{\text{induced}}$-invariant of order at most $k$. For $p \in [0,1]$, let
 \[
-\sigma_{\max}(H_F(p\mathbf{1})) = \Theta(n^{k-1})
+a(p) = \sum_{T \supseteq \{e, e'\}} \mu(T)\, p^{|T|-2} \quad (e, e' \text{ sharing a vertex}),
 \]
-and the spectral bound derived in Section~\ref{sec:hessian_curvature} is sharp up to a multiplicative constant determined strictly by the orbit multiplicity vector $\mathbf{w} = (| \mathcal{O}_1 |, \dots, | \mathcal{O}_{|\Omega_k|} |)^T$.
-\end{conjecture}
-
-\subsubsection*{Mathematical Mechanics \& Heuristic Derivation}
-Due to the vertex-induced automorphism symmetry $G_{\text{induced}} \cong S_n$, the uniform diagonal vector $\mathbf{1}_m = (1, 1, \dots, 1)^T \in \mathbb{R}^m$ is an exact Perron-Frobenius eigenvector of $H_F(p\mathbf{1})$. Consequently, the maximum eigenvalue coincides with the row sum of the Hessian:
 \[
-\sigma_{\max}(H_F(p\mathbf{1})) = \lambda_{\max}(H_F(p\mathbf{1})) = \sum_{e' \in E^*} \frac{\partial^2 F}{\partial x_e \partial x_{e'}}(p\mathbf{1})
+b(p) = \sum_{T \supseteq \{e, e''\}} \mu(T)\, p^{|T|-2} \quad (e, e'' \text{ disjoint}),
 \]
-For a fixed edge $e = \{u,v\}$, the off-diagonal entry $\frac{\partial^2 F}{\partial x_e \partial x_{e'}}(p\mathbf{1})$ counts the weighted sum over all $r$-edge subgraphs ($2 \le r \le k$) containing both $e$ and $e'$. 
+which do not depend on the choice of the pairs. Then $H_F(p\mathbf{1}) = a(p)\, A + b(p)\, (\mathbf{J} - \mathbf{I} - A)$, where $A$ is the adjacency matrix of the line graph of $K_n$, and its eigenvalues are
+\begin{align*}
+\lambda_1 &= 2(n-2)\, a(p) + \tbinom{n-2}{2}\, b(p) && \text{(multiplicity } 1\text{, eigenvector } \mathbf{1}), \\
+\lambda_2 &= (n-4)\, a(p) - (n-3)\, b(p) && \text{(multiplicity } n-1), \\
+\lambda_3 &= -2\, a(p) + b(p) && \text{(multiplicity } n(n-3)/2).
+\end{align*}
+\end{proposition}
 
-To evaluate this sum across the lattice, we split the $m-1$ candidate edges $e'$ according to their vertex intersection with $e$:
-\begin{enumerate}
-    \item \textbf{Adjacent Edges ($e \cap e' \neq \emptyset$):} There are $2(n-2)$ edges sharing exactly one vertex with $e$. The number of $k$-edge orbit configurations containing an adjacent pair $(e, e')$ scales as $\binom{n-3}{k-2} = \Theta(n^{k-2})$.
-    \item \textbf{Disjoint Edges ($e \cap e' = \emptyset$):} There are $\binom{n-2}{2} = \Theta(n^2)$ edges vertex-disjoint from $e$. The number of $k$-edge orbit configurations containing a disjoint pair $(e, e')$ scales as $\binom{n-4}{k-2} = \Theta(n^{k-2})$.
-\end{enumerate}
+\begin{proof}
+By $G_{\text{induced}}$-invariance, $H_{e,e'}(p\mathbf{1}) = \sum_{T \supseteq \{e,e'\}} \mu(T) p^{|T|-2}$ depends only on the orbit of the pair $\{e, e'\}$, and $S_n$ has exactly two orbits on pairs of distinct edges: pairs sharing a vertex and disjoint pairs. The diagonal vanishes because $F$ is multilinear. The line graph of $K_n$ is strongly regular with eigenvalues $2(n-2)$, $n-4$ and $-2$, of multiplicities $1$, $n-1$ and $n(n-3)/2$, the first with eigenvector $\mathbf{1}$ \cite{bollobas2001}. On $\mathbf{1}$, $\mathbf{J} - \mathbf{I} - A$ acts as $m - 1 - 2(n-2) = \binom{n-2}{2}$; on the other two eigenspaces, $\mathbf{J}$ vanishes and $\mathbf{J} - \mathbf{I} - A$ acts as $-1 - \theta$ for the eigenvalue $\theta$ of $A$.
+\end{proof}
 
-Summing the unscaled combinatorial contributions yields:
-\[
-\sum_{e' \neq e} N_k(e, e') = 2(n-2) \cdot \Theta(n^{k-2}) + \binom{n-2}{2} \cdot \Theta(n^{k-2}) = \Theta(n^k)
-\]
-When normalized by the edge-space dimension $m = \binom{n}{2} = \Theta(n^2)$, the effective spectral scale per edge degree reduces to $\Theta(n^{k-1})$. Proving sharpness requires showing that vector perturbations orthogonal to $\mathbf{1}_m$ cannot produce larger Rayleigh quotients $\frac{\mathbf{v}^T H_F \mathbf{v}}{\mathbf{v}^T \mathbf{v}}$, which reduces to establishing the positive semi-definiteness of the orbit Laplacian block matrices.
+Under full edge-exchangeability $a = b = h$, and the proposition reduces to Theorem~\ref{thm:spectral_curvature}: $\lambda_1 = (m-1)h$ and $\lambda_2 = \lambda_3 = -h$. The spectral norm $\sigma_{\max}(H_F(p\mathbf{1})) = \max_i |\lambda_i|$ is therefore known exactly. Under the normalization of Theorem~\ref{thm:mean_field_convexity} it is $\mathcal{O}(1)$. With orbit coefficients fixed independently of $n$, a pair sharing a vertex spans $3$ vertices and a disjoint pair spans $4$, so an orbit whose graph has $v$ vertices contributes at most order $n^{v-3}$ to $a$ and $n^{v-4}$ to $b$, so $\lambda_1 = \mathcal{O}(n^{v-2})$ for the largest such $v$ (at most $2k$), and this order is attained when, for example, that orbit graph is a matching and no contributions cancel.
 
-\subsection{Conjecture A.2: Unbounded Order Computational Hardness Barrier}
+\subsection{A.2: Complexity of the Partition Function}
+Under either symmetry the Shapley value is the closed form $f(E^*)/m$ (Corollary~\ref{cor:shapley_symmetric}), so its computation poses no complexity question. For edge-exchangeable models the partition function is also easy: $Z_f$ is a single sum of $m+1$ terms (Theorem~\ref{thm:gnm_mixture}). The open problem is the vertex-invariant case.
 
-\begin{conjecture}[Computational Complexity Threshold]
+\begin{conjecture}[Partition Function of Vertex-Invariant Models]
 \label{conj:computational_barrier}
-Let $k(n)$ be a growing interaction order function of the vertex count $n$. Evaluating the Owen multilinear Shapley value $\phi_e(f)$ over the Boolean lattice $2^{E^*}$ remains in the complexity class $\mathbf{P}$ if and only if:
-\[
-k(n) = \mathcal{O}\left( \frac{\log n}{\log \log n} \right)
-\]
-If $k(n) = \omega\left( \frac{\log n}{\log \log n} \right)$, exact evaluation transitions to being $\mathbf{\#P}$-hard under polynomial-time Turing reductions.
+For fixed $k \ge 3$, computing $Z_f$, or the edge marginal $\mathbb{P}_f(e \in S)$, exactly for $G_{\text{induced}}$-invariant $k$-order random graphs with rational coefficients is $\#\mathrm{P}$-hard. In the weak-coupling regime of Theorem~\ref{thm:mean_field_convexity}, both admit fully polynomial randomized approximation schemes.
 \end{conjecture}
 
-\subsubsection*{Mathematical Mechanics \& Structural Intuition}
-The computational complexity of evaluating $\phi_e(f) = \int_0^1 \frac{\partial F}{\partial x_e}(t\mathbf{1}) \, dt$ is governed by the growth rate of the number of non-isomorphic $k$-edge graph orbits $|\Omega_{k(n)}|$.
+A natural route to the first part is a reduction from subgraph counting, since $Z_f$ is a generating function for the joint counts of all graphs with at most $k$ edges. The second part is suggested by rapid mixing of Glauber dynamics for weakly coupled exponential random graph models \cite{bhamidi2011}.
 
-Under $G_{\text{induced}} \cong S_n$, the total number of unlabelled graphs with $k$ edges bounds the dimension of the M\"obius coefficient space. The canonical labeling and orbit embedding count for a single $k$-edge graph $H$ on $V(H)$ vertices requires $k! \approx k^k$ operations using standard partition refinement algorithms.
+\subsection{A.3: Discontinuous Percolation}
+For edge-exchangeable models the question of an explosive giant component is settled. By Corollary~\ref{prop:shifted_percolation}, whenever the mean degree concentrates, $|C_{\max}|/n$ is the continuous function $\beta(c)$. The only discontinuity is the density jump of Proposition~\ref{prop:edge_density} for $\hat{\mu}_2 < -4$, which occurs between dense states that both contain a giant component of size $(1 - o(1))n$. A sparse attractive coupling of order $1/n$ is degenerate (Section~\ref{sec:branching_process}). This is consistent with the theorem that Achlioptas-type explosive percolation processes have a continuous transition \cite{riordan2011}.
 
-\begin{enumerate}
-    \item \textbf{Polynomial Regime:} For $k(n) \le C \frac{\log n}{\log \log n}$, expanding $k!$ via Stirling's approximation yields:
-    \[
-    k! \le \left( C \frac{\log n}{\log \log n} \right)^{C \frac{\log n}{\log \log n}} \implies \log(k!) \le C \log n
-    \]
-    Thus, $k! = \mathcal{O}(n^C) = \text{poly}(n)$. In this regime, the total number of distinct isomorphism orbits $|\Omega_{k(n)}| \le 2^{k^2}$ remains polynomially bounded, and the embedding counts $N_{\mathcal{O}}(e, S)$ can be enumerated in polynomial time via local neighborhood subgraph checks.
-    \item \textbf{$\mathbf{\#P}$-Hard Regime:} When $k(n) = \omega\left( \frac{\log n}{\log \log n} \right)$, the orbit space size $|\Omega_{k(n)}|$ grows super-polynomially ($n^{\omega(1)}$). Computing the marginal contribution $\frac{\partial F}{\partial x_e}$ requires counting subgraphs of unbounded size, which directly embeds the $\mathbf{\#P}$-complete problem of counting subgraphs of arbitrary isomorphism type in general graphs.
-\end{enumerate}
-
-\subsection{Conjecture A.3: Discontinuous Percolation Boundary under Negative Curvature}
-
-\begin{conjecture}[First-Order Explosive Transition]
+\begin{conjecture}[Continuity of the Giant Component]
 \label{conj:explosive_percolation}
-Consider a sequence of $k=2$ M\"obius interaction fields over $K_n$ with negative pairwise interaction coefficient $\mu_2 < 0$. If the negative spectral curvature of the multilinear Hessian exceeds the critical scaling boundary:
-\[
-\mu_2 < -\frac{C}{n^2}
-\]
-for a universal constant $C > 0$, the emergence of the giant component undergoes a phase transition from a continuous (second-order) transition to a discontinuous (first-order) explosive percolation jump.
+Let $f_{n,t}$, $t \in I$ an interval, be $G_{\text{induced}}$-invariant $k$-order set functions whose coefficients depend continuously on $t$, and suppose that under $\mathbb{P}_{f_{n,t}}$ the mean degree and the density of each orbit graph converge in probability, as $n \to \infty$, to limits that are continuous in $t$. Then $|C_{\max}|/n$ converges in probability to a limit that is continuous in $t$.
 \end{conjecture}
 
-\subsubsection*{Mathematical Mechanics \& Thermodynamic Instability}
-In the canonical Erd\H{o}s--R\'enyi model ($\mu_2 = 0$), the order parameter $S_{\max}(\rho) = \frac{|C_{\max}|}{n}$ satisfies the continuous order transition equation $S_{\max} = 1 - e^{-\rho n S_{\max}}$ near $p_c = 1/n$, yielding $S_{\max} \sim 2(p - p_c)$ for $p > p_c$.
-
-When $\mu_2 < 0$, the effective marginal edge probability along the diagonal takes the non-monotonic form:
-\[
-\tilde{p}_e(p) = p \left(1 - |\mu_2| (m-1) p \right)
-\]
-This negative feedback mechanism introduces a competitive suppression effect analogous to Achlioptas-type explosive percolation:
-
-\begin{itemize}
-    \item \textbf{Microscopic Suppression:} For small $p$, active edges suppress the formation of adjacent links (wedges), forcing components to remain small, fragmented, and uniformly distributed in size.
-    \item \textbf{Spinodal Decomposition:} As background probability $p$ increases, the system stores latent connectivity: tiny component sizes remain bounded even as $p$ passes the classical threshold $1/n$.
-    \item \textbf{Macroscopic Instability:} When $p$ reaches a threshold where the suppression field can no longer prevent component mergers, the free energy landscape $\Phi(\rho)$ develops a double-well potential with a negative second derivative $\frac{d^2 \Phi}{d\rho^2} < 0$. The local minimum corresponding to the fragmented phase vanishes, forcing a discontinuous jump in $S_{\max}$ from $\mathcal{O}\left(\frac{\log n}{n}\right)$ to $\mathcal{O}(1)$ via a single edge addition.
-\end{itemize}
+The metastable sparse states of the triangle model in Section~\ref{sec:computational_mechanics} show that such sequences need not exist for every choice of coefficients; the conjecture concerns those that do.
 
 
 \section*{Acknowledgments}
