@@ -40,7 +40,7 @@ Traditional attempts to model higher-order dependencies typically rely on vertex
 
 In this work, we present a conceptual and structural shift: moving the carrier space of higher-order interactions entirely onto the complete edge set $E^* = \binom{V}{2}$ of $K_n$. Leveraging lattice-theoretic set functions and bounded M\"obius support over the finite Boolean lattice $2^{E^*}$, we construct a rigorous algebraic framework in which a random graph is the Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ of a set function $f$, and classical independent-edge models emerge exactly as the $k=1$ case \cite{rossi2019}.
 
-Furthermore, we address the classical computational barrier of cooperative game theory—where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general—by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. Bounding the M\"obius support to order $k$ reduces the parameter count from $2^{\binom{n}{2}}-1$ to $\Theta(n^{2k})$, and vertex-permutation symmetry reduces it further to a number that does not depend on $n$, unlocking polynomial-time evaluation of Shapley values and an exact description of percolation in the edge-exchangeable case.
+Furthermore, we address the classical computational barrier of cooperative game theory, where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general, by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. Bounding the M\"obius support to order $k$ reduces the parameter count from $2^{\binom{n}{2}}-1$ to $\Theta(n^{2k})$, and vertex-permutation symmetry reduces it further to a number that does not depend on $n$, unlocking polynomial-time evaluation of Shapley values and an exact description of percolation in the edge-exchangeable case.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                      SUB  SECTION 1.1 : STRUCTURAL PARADIGM COMPARISON
@@ -63,7 +63,7 @@ To situate $k$-order dependent random graphs within the broader landscape of hig
 \hline
 Erd\H{o}s--R\'enyi $G(n,p)$ & $2^{E^*}$ & $1$ & Degenerate ($k=1$) & $\mathcal{O}(1)$ \\
 Simplicial Complexes & $2^V$ & $\mathcal{O}(n^k)$ & Rigid Geometry & --- \\
-ERGMs & Graph Features & $\mathcal{O}(\text{motifs})$ & Sample-Biased & --- \\
+ERGMs & Graph Features & $\mathcal{O}(\text{statistics})$ & Statistic-Dependent & --- \\
 \textbf{$k$-Order Model} & $2^{E^*}$ & $\mathcal{O}_k(1)$ & $S_n$-Orbit Resolved & $\mathcal{O}(m^{k-1})$\,/\,$\mathcal{O}(1)$ \\
 \hline
 \end{tabular}
@@ -72,6 +72,8 @@ ERGMs & Graph Features & $\mathcal{O}(\text{motifs})$ & Sample-Biased & --- \\
 For the $k$-order model the parameter dimension is that of the $S_n$-invariant model (Corollary~\ref{cor:basis_dim}): it depends on $k$ but not on $n$, and equals $3$, $8$ and $19$ for $k = 2, 3, 4$. Without any symmetry a $k$-order model has $\Theta(n^{2k})$ parameters. The Shapley cost of the $k$-order model is $\mathcal{O}(m^{k-1})$ per edge in general and $\mathcal{O}(1)$ under symmetry, for fixed $k$ (Section~\ref{sec:shapley_computation}).
 
 While simplicial complexes constrain interactions to downward-closed vertex subsets and ERGMs frequently face computational sampling degeneracy in partition functions, restricting the M\"obius support over $2^{E^*}$ yields a direct linear coordinate system. This ensures higher-order interactions are captured without sacrificing exact, polynomial-time game-theoretic evaluations along the main diagonal of the hypercube.
+
+The $k$-order model is closely related to ERGMs. Under vertex symmetry, a $k$-order random graph is an ERGM whose sufficient statistics are the counts of all graphs with at most $k$ edges, as in the Markov graphs of Frank and Strauss \cite{frank1986} and their later specifications \cite{snijders2006}. What the M\"obius formulation adds is a canonical, complete and linearly independent basis for this family, ordered by the number of edges, together with the exact structural results of Sections~\ref{sec:phase_transitions} and~\ref{sec:topological_blindness_sn}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %        SECTION     2     : BOOLEAN LATTICES AND SET FUNCTIONS ON EDGE SPACES
@@ -159,6 +161,10 @@ By Proposition~\ref{prop:er_baseline}, the $1$-order random graphs are exactly t
 Let $f: 2^{E^*} \to \mathbb{R}$ be a cooperative set function over the edge Boolean lattice defined on $m = \binom{n}{2}$ edges. If $f$ is invariant under the full symmetric group of edge permutations $S_{E^*}$, then its M\"obius inversion $\mu(T)$ depends solely on the cardinality $|T|$ for all subsets $T \subseteq E^*$.
 \end{lemma}
 
+\begin{proof}
+For $\sigma \in S_{E^*}$, the inversion formula of Section~\ref{sec:mobius_inversion} and the substitution $R = \sigma(R')$ give $\mu(\sigma T) = \sum_{R' \subseteq T} (-1)^{|T \setminus R'|} f(\sigma R') = \mu(T)$. Since $S_{E^*}$ acts transitively on the subsets of each cardinality, $\mu(T)$ depends only on $|T|$.
+\end{proof}
+
 \noindent\textbf{Remark on Symmetry and Dimensionality:} Because $f$ is invariant under $S_{E^*}$, any two edge subsets $T, T' \in 2^{E^*}$ of identical cardinality ($|T| = |T'| = j$) share the exact same M\"obius inversion value under group action. Consequently, the subset-dependent mapping $\mu(T)$ collapses strictly to a cardinality-dependent scalar $\mu_j$. Furthermore, if the model is restricted to $k$-order dependencies such that $\mu(T) = 0$ for all $|T| > k$, a normalized $S_{E^*}$-invariant model has exactly $k$ parameters $\mu_1, \dots, \mu_k$.
 
 For comparison, a $k$-order set function with no symmetry assumption has one free coefficient per non-empty subset of size at most $k$:
@@ -183,17 +189,17 @@ Let $f: 2^{E^*} \to \mathbb{R}$ be a $k$-order dependent set function with M\"ob
 \[
 \sum_{j=2}^{k} \mu_j \binom{|S|}{j-2} \le 0 \quad \forall S \subseteq E^*
 \]
-A sufficient condition for strict submodularity is that $\mu_j \le 0$ for all $2 \le j \le k$.
+A sufficient condition for submodularity is that $\mu_j \le 0$ for all $2 \le j \le k$.
 \end{proposition}
 
-While $k$-truncation imposes a strict cardinality bound on interaction order ($|R| > k$), submodularity governs the sign structure on $2^{E^*}$, ensuring that cumulative marginal synergies $\sum_{R \subseteq T \setminus S} \mu_f(R \cup \{e\})$ remain non-positive as edge clusters expand.
+Whereas the order bound limits which subsets carry interactions ($\mu_f(R) = 0$ for $|R| > k$), submodularity constrains their signs: it requires the cumulative marginal synergies $f(T \cup \{e\}) - f(T) - f(S \cup \{e\}) + f(S) = \sum_{R \subseteq T,\, R \not\subseteq S} \mu_f(R \cup \{e\})$ to be non-positive for all $S \subseteq T$ and $e \notin T$.
 
 \begin{theorem}[FKG Monotone Correlation Bounds]
 Let $f: 2^{E^*} \to \mathbb{R}$ be a submodular set function. The induced Gibbs probability measure $\mathbb{P}(S) \propto \exp(-f(S))$ satisfies the FKG (Fortuin--Kasteleyn--Ginibre) lattice inequality \cite{fortuin1971}. Consequently, for any two monotonically increasing graph properties $\mathcal{A}, \mathcal{B} \subseteq 2^{E^*}$ (i.e., monotone families of edge subsets, such as connectivity or giant component emergence):
 \[
 \mathbb{P}(\mathcal{A} \cap \mathcal{B}) \ge \mathbb{P}(\mathcal{A}) \cdot \mathbb{P}(\mathcal{B})
 \]
-Negative M\"obius interaction potentials of $f$ ($\mu_f(R) \le 0$ for $|R| \ge 2$) yield positive potentials for $-f$, inducing attractive edge correlations in $\mathbb{P}(S)$ and bounding macro-scale percolation thresholds strictly below independence baselines (such as the uncoupled $G(n,p)$ regime of Section~\ref{sec:degenerate_baseline}).
+Negative M\"obius interaction potentials of $f$ ($\mu_f(R) \le 0$ for $|R| \ge 2$) yield positive potentials for $-f$, inducing attractive edge correlations in $\mathbb{P}(S)$.
 \end{theorem}
 \begin{proof}
 Consider the finite Boolean distributive lattice $L = (2^{E^*}, \subseteq, \cap, \cup)$. The induced Gibbs probability measure $\mathbb{P}(S) = Z^{-1} \exp(-f(S))$ satisfies the FKG lattice condition if and only if for all edge subsets $A, B \subseteq E^*$:
@@ -336,16 +342,17 @@ F(\mathbf{x}) = \sum_{T \subseteq E^*} \mu(T) \prod_{e \in T} x_e
 \]
 The multilinear extension is a mean-field and game-theoretic tool. $F(\mathbf{x})$ is the expected energy $\mathbb{E}[f(S)]$ when edges are drawn independently with probabilities $\mathbf{x}$; it is not the law of the $k$-order random graph $\mathbb{P}_f$, and $\mathbf{x}$ is not in general the vector of edge marginals of $\mathbb{P}_f$.
 
-\subsection{Gradient Mechanics and Effective Activation Probabilities}
+\subsection{Gradient Mechanics and the Multilinear Marginal Index}
 \label{sec:gradient_mechanics}
 The first partial derivatives of $F(\mathbf{x})$ govern local marginal contributions across the edge space.
 
-\begin{definition}[Effective Edge Activation Probability]
-For any edge $e \in E^*$, the effective edge activation probability $\tilde{p}_e$ along the symmetric main diagonal of the hypercube $\mathbf{x} = p \mathbf{1} = (p, p, \dots, p)$ is the $e$-th entry of the gradient $\nabla F(p \mathbf{1})$:
+\begin{definition}[Multilinear Marginal Index]
+For any edge $e \in E^*$, the multilinear marginal index $\mathcal{M}_e$ along the symmetric main diagonal of the hypercube $\mathbf{x} = p \mathbf{1} = (p, p, \dots, p)$ is the $e$-th entry of the gradient $\nabla F(p \mathbf{1})$:
 \[
-\tilde{p}_e(p) = \frac{\partial F}{\partial x_e}(p \mathbf{1}) = \sum_{T \subseteq E^* : e \in T} \mu(T) p^{|T|-1}
+\mathcal{M}_e(p) = \frac{\partial F}{\partial x_e}(p \mathbf{1}) = \sum_{T \subseteq E^* : e \in T} \mu(T) p^{|T|-1}
 \]
 \end{definition}
+It is the expected energy change $\mathbb{E}[f(S \cup \{e\}) - f(S \setminus \{e\})]$ when the other edges are independent with probability $p$. It is not a probability; it enters the edge density through the mean-field equation of Proposition~\ref{prop:edge_density}.
 
 Under the edge-exchangeable symmetry $S_{E^*}$ formalized in Section~\ref{sec:support_collapse}, $\mu(T)$ simplifies to the cardinality-dependent parameter $\mu_j$ for $j = |T|$, reducing the gradient along the diagonal to:
 \[
@@ -404,11 +411,11 @@ H_{e, e'}(p \mathbf{1}) = \frac{\partial^2 F}{\partial x_e \partial x_{e'}} (p \
 \label{thm:spectral_curvature}
 Under edge-exchangeable symmetry $S_{E^*}$, the Hessian $H(p \mathbf{1})$ is a symmetric matrix with zero diagonal and constant off-diagonal entries $h(p)$. The spectrum of $H(p \mathbf{1})$ consists of exactly two distinct eigenvalues:
 \begin{enumerate}
-    \item \textbf{Principal Eigenvalue (Uniform Direction):} 
+    \item \textbf{Uniform-Direction Eigenvalue:} 
     \[
-    \lambda_{\max} = (m-1) h(p) = \left( \binom{n}{2} - 1 \right) \sum_{j=2}^{k} \mu_j \binom{m-2}{j-2} p^{j-2}
+    \lambda_{1} = (m-1) h(p) = \left( \binom{n}{2} - 1 \right) \sum_{j=2}^{k} \mu_j \binom{m-2}{j-2} p^{j-2}
     \]
-    associated with the uniform eigenvector $\mathbf{1} = (1, 1, \dots, 1)^T$.
+    associated with the uniform eigenvector $\mathbf{1} = (1, 1, \dots, 1)^T$. It is the largest eigenvalue when $h(p) \ge 0$ and the smallest when $h(p) < 0$.
     \item \textbf{Degenerate Subspace Eigenvalue:} 
     \[
     \lambda_{\text{orth}} = -h(p)
@@ -422,14 +429,14 @@ Let $H = h(p) (\mathbf{J}_m - \mathbf{I}_m)$, where $\mathbf{J}_m$ is the $m \ti
 \[
 H \mathbf{1} = h(p) (\mathbf{J}_m \mathbf{1} - \mathbf{I}_m \mathbf{1}) = h(p) (m \mathbf{1} - \mathbf{1}) = (m-1) h(p) \mathbf{1}
 \]
-which proves that $\lambda_{\max} = (m-1)h(p)$. For any vector $\mathbf{v} \in \mathbf{1}^\perp$, $\mathbf{J}_m \mathbf{v} = \mathbf{0}$. Thus:
+which proves that $\lambda_{1} = (m-1)h(p)$. For any vector $\mathbf{v} \in \mathbf{1}^\perp$, $\mathbf{J}_m \mathbf{v} = \mathbf{0}$. Thus:
 \[
 H \mathbf{v} = h(p) (\mathbf{J}_m \mathbf{v} - \mathbf{I}_m \mathbf{v}) = h(p) (\mathbf{0} - \mathbf{v}) = -h(p) \mathbf{v}
 \]
 which establishes $\lambda_{\text{orth}} = -h(p)$ with multiplicity $\dim(\mathbf{1}^\perp) = m-1$.
 \end{proof}
 
-This explicit spectral decomposition connects directly to the variational free energy curvature analyzed in Section~\ref{sec:ergm_degeneracy_avoidance}: under the density scaling $|\mu_j| \le C / n^{2(j-1)}$, the principal eigenvalue remains bounded as $\lambda_{\max} = (m-1)h(p) = \mathcal{O}(n^2) \cdot \mathcal{O}(n^{-2}) = \mathcal{O}(1)$, confirming that entropic regularizers control the global spectrum.
+This explicit spectral decomposition connects directly to the variational free energy curvature analyzed in Section~\ref{sec:ergm_degeneracy_avoidance}: under the density scaling $|\mu_j| \le C / n^{2(j-1)}$, the uniform-direction eigenvalue remains bounded as $\lambda_{1} = (m-1)h(p) = \mathcal{O}(n^2) \cdot \mathcal{O}(n^{-2}) = \mathcal{O}(1)$, confirming that entropic regularizers control the global spectrum.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     SECTION    6    PHASE TRANSITIONS
@@ -553,7 +560,7 @@ The evaluation depends solely on the scalar size $s = |S|$. Consequently, for an
 To restore topological sensitivity while maintaining tractable combinatorial structures, the permutation symmetry must be refined from abstract edge permutations to permutations induced by vertex bijections.
 
 \begin{definition}[Admissible Edge Permutation Subgroup]
-Let $S_n$ be the symmetric group acting on vertex set $V = \{1, \dots, n\}$. The induced group homomorphism $\rho: S_n \to S_{E^*}$ maps each vertex permutation $\sigma \in S_n$ to an edge permutation $\tilde{\sigma} \in S_{E^*}$ defined by $\tilde{\sigma}(\{u,v\}) = \{\sigma(u), \sigma(v)\}$. The image $G_{\text{induced}} = \text{Im}(\rho) \cong S_n$ defines the admissible edge permutation subgroup of cardinality $|G_{\text{induced}}| = n!$.
+Let $S_n$ be the symmetric group acting on vertex set $V = \{1, \dots, n\}$. The induced group homomorphism $\rho: S_n \to S_{E^*}$ maps each vertex permutation $\sigma \in S_n$ to an edge permutation $\tilde{\sigma} \in S_{E^*}$ defined by $\tilde{\sigma}(\{u,v\}) = \{\sigma(u), \sigma(v)\}$. For $n \ge 3$ the homomorphism $\rho$ is injective, so the image $G_{\text{induced}} = \text{Im}(\rho) \cong S_n$, the admissible edge permutation subgroup, has cardinality $|G_{\text{induced}}| = n!$. (For $n = 2$ there is a single edge and $G_{\text{induced}}$ is trivial.)
 \end{definition}
 
 Restricting M\"obius invariance to $G_{\text{induced}}$ reduces the symmetry group order from $m! = \left(\binom{n}{2}\right)!$ down to $n!$. Non-zero M\"obius coefficients $\mu(T)$ are no longer uniform across cardinality classes $|T|$, but are uniform across the topological orbits $\Omega(G_{\text{induced}})$ of subgraphs under vertex isomorphism.
@@ -739,7 +746,7 @@ On the question of ERGM degeneracy, we proved that normalizing the M\"obius inte
 \subsection{Game-Theoretic Allocation and Higher-Order Edge Centrality}
 From the perspective of cooperative network games, restricting interaction fields to order $k$ removes the exponential cost of the Shapley value, which in general sums over $m!$ orderings or $2^{m-1}$ coalitions of edges. For a $k$-order game it costs $\mathcal{O}(m^{k-1})$ per edge, and under symmetry it reduces to the closed form $f(E^*)/m$.
 
-Furthermore, the continuous gradient of the multilinear extension yields the \emph{Multilinear Marginal Index} $\mathcal{M}_e(p) = \frac{\partial F}{\partial x_e}(p \mathbf{1})$. Unlike static lower-order metrics such as degree or shortest-path betweenness, $\mathcal{M}_e(p)$ captures an edge's dynamic operational leverage in catalyzing global structural percolation across the hypercube at background activation density $p$. Under vertex-induced $G_{\text{induced}} \cong S_n$ symmetry, this marginal index decomposes into explicit orbit weights—such as local wedge counts $d_{\text{wedge}}(e) = 2(n-2)$—directly linking game-theoretic cost sharing to local motif geometry.
+The gradient of the multilinear extension defines the multilinear marginal index $\mathcal{M}_e(p) = \frac{\partial F}{\partial x_e}(p \mathbf{1})$, the expected energy change from adding $e$ when the other edges are independent with probability $p$. Under either symmetry it takes the same value on every edge. For non-symmetric $k$-order models it becomes an edge-level centrality that decomposes into contributions of the motifs containing $e$, linking game-theoretic cost sharing to local motif geometry.
 
 \subsection{Symmetry Hierarchy and Physical Phase Boundaries}
 Our analysis highlights a crucial distinction within the symmetry hierarchy:
@@ -747,12 +754,12 @@ Our analysis highlights a crucial distinction within the symmetry hierarchy:
     \item \textbf{Full Edge-Exchangeability ($S_{E^*}$):} Serves as an isotropic mean-field baseline. While computationally minimal, it is topologically blind, assigning identical energy weights to star graphs, collections of disjoint edges, and cycles of matching size.
     \item \textbf{Vertex-Induced Subgroup ($G_{\text{induced}} \cong S_n$):} Restores geometric sensitivity by partitioning cardinality classes into topological isomorphism orbits (such as wedges, disjoint edge pairs, and triangles).
 \end{enumerate}
-Under full edge-exchangeability the model is an exact mixture of $G(n,M)$ models (Theorem~\ref{thm:gnm_mixture}): M\"obius coupling leaves the percolation threshold in the mean degree at $c = 1$, changes the relation between the coefficients and the edge density, and modulates the degree variance through the variance of the edge count. Motif-specific effects such as triangle catalysis (Theorem~\ref{thm:triangle_catalysis}) require the vertex-induced symmetry, where an attractive triangle coefficient $\mu_{K_3} < 0$ multiplies the odds of each triangle-closing edge by $e^{|\mu_{K_3}|}$.
+Under full edge-exchangeability the model is an exact mixture of $G(n,M)$ models (Theorem~\ref{thm:gnm_mixture}): M\"obius coupling leaves the percolation threshold in the mean degree at $c = 1$, changes the relation between the coefficients and the edge density, and modulates the degree variance through the variance of the edge count. Motif-specific effects such as triangle catalysis (Theorem~\ref{thm:triangle_catalysis}) require the vertex-induced symmetry, where an attractive triangle coefficient $\mu_{K_3} < 0$ multiplies the odds of each triangle-closing edge by $e^{|\mu_{K_3}|}$. The experiments of Section~\ref{sec:computational_mechanics} add a caution: with unscaled triangle coefficients the sparse, clustered states are only metastable, so motif effects at sparse densities depend on how the coefficients are scaled with $n$.
 
 \subsection{Future Research Horizons}
 Several promising directions emerge from this foundational framework:
 \begin{itemize}
-    \item \textbf{Extension to Hypergraphs and Simplicial Complexes:} Generalizing $k$-order M\"obius expansions from graph edge spaces $2^{E^*}$ to higher-dimensional hyperedges and simplicial complexes to model multi-body interactions in biological and physical systems.
+    \item \textbf{Extension to Hypergraphs and Simplicial Complexes:} Generalizing $k$-order M\"obius expansions from the edge space of a graph to hyperedges and simplicial complexes, to model multi-body interactions in biological and physical systems.
     \item \textbf{Inhomogeneous and Community-Structured Coupling:} Relaxing global $S_n$-orbit invariance to localized or block-structured symmetry groups ($S_{n_1} \times S_{n_2}$), enabling the analysis of community-structured, spatial, or directed network games.
     \item \textbf{Rigorous MCMC Mixing Bounds:} Establishing explicit spectral gap lower bounds and rapid mixing times for single-edge flip Metropolis-Hastings chains operating within the strictly convex free energy regime $\nabla^2 \Phi(\mathbf{x}) \succ 0$.
 \end{itemize}
@@ -813,7 +820,7 @@ The metastable sparse states of the triangle model in Section~\ref{sec:computati
 
 
 \section*{Acknowledgments}
-The author acknowledges collaborative dialogue with Gemini (Google AI) during the conceptual refinement, LaTeX formatting, and computational validation of this manuscript
+The author acknowledges collaborative dialogue with Gemini (Google AI) during the conceptual refinement, LaTeX formatting, and computational validation of this manuscript.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %    THE BIBLIOGRAPHY
