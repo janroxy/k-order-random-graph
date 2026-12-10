@@ -282,11 +282,12 @@ Solving for $P(S)$ gives $P^*(S) = \exp(-1 - \lambda_0) \exp\left( -\sum_{T \sub
 \label{sec:ergm_degeneracy_avoidance}
 A central limitation in classical Exponential Random Graph Models (ERGMs) is \emph{model degeneracy}, wherein parameter choices trigger discontinuous phase transitions that collapse MCMC sampling onto trivial full ($K_n$) or empty ($\bar{K}_n$) graphs \cite{chatterjee2013, handcock2003}. In a mean-field variational framework over the edge hypercube $[0,1]^m$, degeneracy manifests as non-convexity in the variational free energy $\Phi(\mathbf{x}) = F(\mathbf{x}) + S(\mathbf{x})$ of the Gibbs edge measure $\mathbb{P}_f \propto \exp(-f)$ (minimizing $\Phi$ over product measures gives the mean-field approximation of $\mathbb{P}_f$), where $F(\mathbf{x})$ is the multilinear extension of $f(S)$ and $S(\mathbf{x}) = \sum_{e \in E^*} [x_e \log x_e + (1-x_e)\log(1-x_e)]$ represents the edge-wise entropy.
 
-\begin{theorem}[Strict Convexity and Degeneracy Avoidance]
-Let $F: [0,1]^{m} \to \mathbb{R}$ be the continuous multilinear extension of a $k$-order set function $f$ on $m = \binom{n}{2}$ edges. If the M\"obius interaction coefficients satisfy the orbit-wise density normalization bound $|\mu(T)| \le \frac{C}{n^{2(|T|-1)}}$ for all $|T| \le k$ and a constant $C > 0$, then:
+\begin{theorem}[Strict Convexity of the Mean-Field Free Energy]
+\label{thm:mean_field_convexity}
+Let $F: [0,1]^{m} \to \mathbb{R}$ be the continuous multilinear extension of a $k$-order set function $f$ on $m = \binom{n}{2}$ edges. Suppose the M\"obius interaction coefficients satisfy the density normalization bound $|\mu(T)| \le \frac{C}{n^{2(|T|-1)}}$ for all $2 \le |T| \le k$, with a constant $C > 0$. Then:
 \begin{enumerate}
-    \item The spectral norm of the energy Hessian $H_F(\mathbf{x}) = \nabla^2 F(\mathbf{x})$ is bounded uniformly across the hypercube: $\sigma_{\max}(H_F(\mathbf{x})) \le C'$.
-    \item The mean-field free energy $\Phi(\mathbf{x})$ possesses a strictly positive-definite Hessian $\nabla^2 \Phi(\mathbf{x}) \succ 0$ throughout the interior $(0,1)^m$, eliminating bimodal phase transitions and preventing MCMC sampling collapse.
+    \item The spectral norm of the energy Hessian $H_F(\mathbf{x}) = \nabla^2 F(\mathbf{x})$ is bounded uniformly across the hypercube: $\sigma_{\max}(H_F(\mathbf{x})) \le C' := \frac{\sqrt{e}}{2}\, C$, for every $n$ and every $k$.
+    \item If $C < 4$, the mean-field free energy $\Phi(\mathbf{x})$ has a strictly positive-definite Hessian $\nabla^2 \Phi(\mathbf{x}) \succeq (4 - C')\,\mathbf{I} \succ 0$ throughout the interior $(0,1)^m$. Hence $\Phi$ is strictly convex and the mean-field approximation of $\mathbb{P}_f$ has a unique minimizer: it shows no coexisting phases.
 \end{enumerate}
 \end{theorem}
 
@@ -299,16 +300,17 @@ The second partial derivatives for distinct edges $e_1 \neq e_2$ are given by:
 \[
 \frac{\partial^2 F}{\partial x_{e_1} \partial x_{e_2}} = \sum_{T \supseteq \{e_1, e_2\}, |T| \le k} \mu(T) \prod_{e \in T \setminus \{e_1, e_2\}} x_e
 \]
-For fixed cardinality $|T| = j \in \{2, \dots, k\}$, the number of edge subsets $T \subseteq E^*$ containing both $e_1$ and $e_2$ is $\binom{m-2}{j-2} = \mathcal{O}(m^{j-2}) = \mathcal{O}(n^{2j-4})$. Under the density normalization $|\mu(T)| \le C / n^{2(j-1)}$, the contribution of order-$j$ terms to an off-diagonal entry of $H_F$ is bounded by:
-\[
-\mathcal{O}(n^{2j-4}) \cdot \mathcal{O}(n^{-2j+2}) = \mathcal{O}(n^{-2})
-\]
-Applying Gershgorin's Circle Theorem~\cite{gershgorin1931}, the maximum eigenvalue of $H_F(\mathbf{x})$ is bounded by the maximum row sum over the $m-1 = \mathcal{O}(n^2)$ distinct edges $e_2 \neq e_1$:
-\[
-\lambda_{\max}(H_F) \le \max_{e_1} \sum_{e_2 \neq e_1} \left| \frac{\partial^2 F}{\partial x_{e_1} \partial x_{e_2}} \right| = \mathcal{O}(n^2) \cdot \mathcal{O}(n^{-2}) = \mathcal{O}(1)
-\]
-Because $\lambda_{\max}(H_F)$ is bounded by an absolute constant $C'$, the Hessian of the total free energy $\nabla^2 \Phi(\mathbf{x}) = H_F(\mathbf{x}) + \mathbf{D}(\mathbf{x})$, where $\mathbf{D}(\mathbf{x}) = \text{diag}\left(\frac{1}{x_e(1-x_e)}\right)$, is dominated by the entropic diagonal terms $\frac{1}{x_e(1-x_e)} \ge 4$. For sufficiently small coupling constants $C < 4$, $\nabla^2 \Phi(\mathbf{x})$ remains strictly positive definite everywhere in $(0,1)^m$. This rules out multiple local minima in the mean-field potential landscape, guaranteeing MCMC convergence and complete absence of ERGM model degeneracy.
+Since every $x_e \in [0,1]$, each product above is at most $1$ in absolute value. For fixed cardinality $|T| = j \in \{2, \dots, k\}$, the number of edge subsets $T \subseteq E^*$ containing both $e_1$ and $e_2$ is $\binom{m-2}{j-2}$. The diagonal of $H_F$ vanishes because $F$ is multilinear, so by Gershgorin's Circle Theorem~\cite{gershgorin1931} every eigenvalue of the symmetric matrix $H_F(\mathbf{x})$ lies in $[-R, R]$, where $R$ is the largest absolute row sum. Using $(m-1)\binom{m-2}{j-2} \le m^{j-1}/(j-2)!$ and $m \le n^2/2$:
+\begin{align*}
+R &\le \max_{e_1} \sum_{e_2 \neq e_1} \left| \frac{\partial^2 F}{\partial x_{e_1} \partial x_{e_2}} \right|
+\le \sum_{j=2}^{k} (m-1)\binom{m-2}{j-2} \frac{C}{n^{2(j-1)}} \\
+&\le C \sum_{j=2}^{k} \frac{2^{-(j-1)}}{(j-2)!}
+\le \frac{C}{2} \sum_{i \ge 0} \frac{2^{-i}}{i!} = \frac{\sqrt{e}}{2}\, C = C'.
+\end{align*}
+This proves item 1. The Hessian of the free energy is $\nabla^2 \Phi(\mathbf{x}) = H_F(\mathbf{x}) + \mathbf{D}(\mathbf{x})$, where $\mathbf{D}(\mathbf{x}) = \text{diag}\left(\frac{1}{x_e(1-x_e)}\right) \succeq 4\mathbf{I}$. Hence $\nabla^2 \Phi(\mathbf{x}) \succeq (4 - C')\mathbf{I}$, which is positive definite when $C < 4$, since then $C' < 4$. A strictly convex function on the open convex set $(0,1)^m$ has at most one critical point, and $\Phi$ attains its minimum in the interior because $\partial \Phi / \partial x_e \to \mp\infty$ as $x_e \to 0$ or $1$. This proves item 2.
 \end{proof}
+
+Theorem~\ref{thm:mean_field_convexity} is a statement about the mean-field approximation, not about $\mathbb{P}_f$ itself: it does not by itself show that $\mathbb{P}_f$ is non-degenerate or that Markov chain samplers mix rapidly. The normalization places the model in the weak-coupling (high-temperature) regime of dense exponential random graph models, where Bhamidi, Bresler and Sly proved rapid mixing of Glauber dynamics for a related class of subgraph-count models \cite{bhamidi2011}, and where the degenerate behaviour analysed by Chatterjee and Diaconis \cite{chatterjee2013} does not occur. Extending such results to general $k$-order random graphs is left open (Section~\ref{sec:discussion_conclusion}).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     SECTION    5  MLE AND SHAPLEY
@@ -600,7 +602,7 @@ Across 1,000 independent MCMC trajectories initialized from empty graph configur
 
 \subsection{ERGM Degeneracy Avoidance}
 \label{sec:ergm_avoidance_experiments}
-Standard Exponential Random Graph Models (ERGMs) with unscaled triangle or wedge potentials suffer from severe spatial degeneracy, where probability mass concentrates almost entirely on empty ($S = \emptyset$) or complete ($S = E^*$) states. Under our $k$-order M\"obius formulation with density scaling ($\mu_j = \Theta(n^{-j})$), the energy landscape maintains bounded variance:
+Standard Exponential Random Graph Models (ERGMs) with unscaled triangle or wedge potentials suffer from severe spatial degeneracy, where probability mass concentrates almost entirely on empty ($S = \emptyset$) or complete ($S = E^*$) states. Under our $k$-order M\"obius formulation with density scaling ($|\mu(T)| \le C n^{-2(|T|-1)}$, as in Theorem~\ref{thm:mean_field_convexity}), the energy landscape maintains bounded variance:
 \[
 \mathrm{Var}_{P}(f(S)) = \mathcal{O}(n)
 \]
@@ -621,7 +623,7 @@ For $n=500$ at fixed density $\rho = 0.02$, increasing $\hat{\mu}_2$ from $0.0$ 
 \subsection{Synthesis of Main Contributions}
 This work has established a unified mathematical framework bridging statistical mechanics over Boolean hypercubes $2^{E^*}$, variational mean-field theory, and polynomial-time cooperative game theory on edge networks $(E^*, f)$. By applying Jaynes' Maximum Entropy principle under $k$-order M\"obius interaction constraints, we constructed the canonical, least-biased Gibbs distribution over graph configurations without imposing ad-hoc structural dependencies.
 
-A core theoretical achievement of this framework is the rigorous resolution of the Classical ERGM Degeneracy Paradox. We proved that normalizing the M\"obius interaction coefficients according to the density scale $|\mu_T| \le C / n^{2(|T|-1)}$ strictly bounds the spectral norm of the energy Hessian as $\lambda_{\max}(H_F) = \mathcal{O}(1)$. This guarantees the uniform strict convexity of the variational free energy $\nabla^2 \Phi(\mathbf{x}) \succ 0$, effectively suppressing bimodal phase space collapse and MCMC sampling hysteresis.
+On the question of ERGM degeneracy, we proved that normalizing the M\"obius interaction coefficients according to the density scale $|\mu(T)| \le C / n^{2(|T|-1)}$ bounds the spectral norm of the energy Hessian by $\frac{\sqrt{e}}{2} C$, uniformly in $n$. For $C < 4$ this makes the mean-field free energy strictly convex, so the mean-field approximation has a single phase. Turning this into statements about the exact Gibbs measure and its samplers, as known for weakly coupled ERGMs \cite{bhamidi2011}, remains to be done.
 
 \subsection{Game-Theoretic Allocation and Higher-Order Edge Centrality}
 From the perspective of cooperative network games, restricting interaction fields to order $k$ removes the exponential cost of the Shapley value, which in general sums over $m!$ orderings or $2^{m-1}$ coalitions of edges. For a $k$-order game it costs $\mathcal{O}(m^{k-1})$ per edge, and under symmetry it reduces to the closed form $f(E^*)/m$.
