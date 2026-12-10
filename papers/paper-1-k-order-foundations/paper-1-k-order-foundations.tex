@@ -20,7 +20,7 @@
 
 \maketitle
 \begin{abstract}
-We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$ under edge-exchangeable symmetry, we define $k$-order dependent random graphs and prove that their effective parameter space collapses from $2^{\binom{n}{2}}$ to $\mathcal{O}(n^{2k})$. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, establish polynomial-time tractability for the uniform Shapley value, and map these structures directly to shifts in critical phase transitions and giant component emergence.
+We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$, we define $k$-order random graphs. A general $k$-order model has $\Theta(n^{2k})$ parameters instead of $2^{\binom{n}{2}}-1$. Under vertex-permutation symmetry its parameters are indexed by the graphs with at most $k$ edges and no isolated vertices, a number that does not grow with $n$ ($3$ for $k=2$, $8$ for $k=3$), and under full edge-exchangeability only $k$ parameters remain. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, establish polynomial-time tractability for the uniform Shapley value, and map these structures directly to shifts in critical phase transitions and giant component emergence.
 \end{abstract}
 
 \noindent \textbf{Keywords:} $k$-order dependent random graphs, Boolean lattices, M\"obius inversion, multilinear extension, uniform Shapley value, phase transitions, admissible permutation subgroup.
@@ -40,7 +40,7 @@ Traditional attempts to model higher-order dependencies typically rely on vertex
 
 In this work, we present a conceptual and structural shift: moving the carrier space of higher-order interactions entirely onto the complete edge set $E^* = \binom{V}{2}$ of $K_n$. Leveraging lattice-theoretic set functions and bounded M\"obius support over the finite Boolean lattice $2^{E^*}$, we construct a rigorous algebraic framework in which a random graph is the Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ of a set function $f$, and classical independent-edge models emerge exactly as the $k=1$ case \cite{rossi2019}.
 
-Furthermore, we address the classical computational barrier of cooperative game theory—where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general—by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. By enforcing edge-exchangeable symmetry, we prove that bounding the M\"obius support to order $k$ collapses the effective parameter space down to $\mathcal{O}(n^{2k})$, unlocking polynomial-time evaluation of uniform Shapley values and exact analytical mapping of phase transition thresholds.
+Furthermore, we address the classical computational barrier of cooperative game theory—where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general—by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. Bounding the M\"obius support to order $k$ reduces the parameter count from $2^{\binom{n}{2}}-1$ to $\Theta(n^{2k})$, and vertex-permutation symmetry reduces it further to a number that does not depend on $n$, unlocking polynomial-time evaluation of uniform Shapley values and exact analytical mapping of phase transition thresholds.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                      SUB  SECTION 1.1 : STRUCTURAL PARADIGM COMPARISON
@@ -61,13 +61,15 @@ To situate $k$-order dependent random graphs within the broader landscape of hig
 \hline
 \textbf{Paradigm} & \textbf{Carrier Space} & \textbf{Param. Dim.} & \textbf{Local Topology} & \textbf{Shapley Cost} \\
 \hline
-Erd\H{o}s--R\'enyi $G(n,p)$ & $2^{E^*}$ & $\mathcal{O}(1)$ & Degenerate ($k=1$) & $\mathcal{O}(1)$ \\
+Erd\H{o}s--R\'enyi $G(n,p)$ & $2^{E^*}$ & $1$ & Degenerate ($k=1$) & $\mathcal{O}(1)$ \\
 Simplicial Complexes & $2^V$ & $\mathcal{O}(n^k)$ & Rigid Geometry & $\mathrm{NP}$-hard \\
 ERGMs & Graph Features & $\mathcal{O}(\text{motifs})$ & Sample-Biased & MCMC \\
-\textbf{$k$-Order Model} & $2^{E^*}$ & $\mathcal{O}(n^{2k})$ & $S_n$-Orbit Resolved & Exact $\mathcal{O}(n^{2k})$ \\
+\textbf{$k$-Order Model} & $2^{E^*}$ & $\mathcal{O}_k(1)$ & $S_n$-Orbit Resolved & Exact $\mathcal{O}(n^{2k})$ \\
 \hline
 \end{tabular}
 \end{table}
+
+For the $k$-order model the parameter dimension is that of the $S_n$-invariant model (Corollary~\ref{cor:basis_dim}): it depends on $k$ but not on $n$, and equals $3$, $8$ and $19$ for $k = 2, 3, 4$. Without any symmetry a $k$-order model has $\Theta(n^{2k})$ parameters.
 
 While simplicial complexes constrain interactions to downward-closed vertex subsets and ERGMs frequently face computational sampling degeneracy in partition functions, restricting the M\"obius support over $2^{E^*}$ yields a direct linear coordinate system. This ensures higher-order interactions are captured without sacrificing exact, polynomial-time game-theoretic evaluations along the main diagonal of the hypercube.
 
@@ -157,11 +159,13 @@ By Proposition~\ref{prop:er_baseline}, the $1$-order random graphs are exactly t
 Let $f: 2^{E^*} \to \mathbb{R}$ be a cooperative set function over the edge Boolean lattice defined on $m = \binom{n}{2}$ edges. If $f$ is invariant under the full symmetric group of edge permutations $S_{E^*}$, then its M\"obius inversion $\mu(T)$ depends solely on the cardinality $|T|$ for all subsets $T \subseteq E^*$.
 \end{lemma}
 
-\noindent\textbf{Remark on Symmetry and Dimensionality:} Because $f$ is invariant under $S_{E^*}$, any two edge subsets $T, T' \in 2^{E^*}$ of identical cardinality ($|T| = |T'| = j$) share the exact same M\"obius inversion value under group action. Consequently, the subset-dependent mapping $\mu(T)$ collapses strictly to a cardinality-dependent scalar $\mu_j$. Furthermore, if the model is restricted to $k$-order dependencies such that $\mu(T) = 0$ for all $|T| > k$, the effective parameter space collapses from $2^{\binom{n}{2}}$ down to:
+\noindent\textbf{Remark on Symmetry and Dimensionality:} Because $f$ is invariant under $S_{E^*}$, any two edge subsets $T, T' \in 2^{E^*}$ of identical cardinality ($|T| = |T'| = j$) share the exact same M\"obius inversion value under group action. Consequently, the subset-dependent mapping $\mu(T)$ collapses strictly to a cardinality-dependent scalar $\mu_j$. Furthermore, if the model is restricted to $k$-order dependencies such that $\mu(T) = 0$ for all $|T| > k$, a normalized $S_{E^*}$-invariant model has exactly $k$ parameters $\mu_1, \dots, \mu_k$.
+
+For comparison, a $k$-order set function with no symmetry assumption has one free coefficient per non-empty subset of size at most $k$:
 \[
-\sum_{j=0}^{k} \binom{m}{j} = \mathcal{O}(n^{2k})
+\sum_{j=1}^{k} \binom{m}{j} = \Theta(n^{2k}) \quad (k \text{ fixed}),
 \]
-This tractability directly formalizes the parameter complexity and exact Shapley cost reductions summarized in Table~\ref{tab:paradigm_comparison} of Section~\ref{sec:paradigm_comparison}.
+against $2^{m} - 1$ for an unrestricted normalized set function. The intermediate case of vertex-permutation symmetry is treated in Corollary~\ref{cor:basis_dim}.
 
 \subsection{Submodularity and FKG Lattice Correlation Bounds}
 \label{sec:submodularity_fkg}
@@ -226,12 +230,17 @@ By standard M\"obius inversion on finite Boolean lattices \cite{rota1964}, any n
 \end{proof}
 
 \begin{corollary}[Basis Dimensionality]
-The vector space $\mathcal V_k$ of $S_n$-invariant $k$-order set functions on $2^{E^*}$ has exact dimension equal to the total number of non-isomorphic unlabeled graphs on at most $k$ edges without isolated vertices:
+\label{cor:basis_dim}
+The vector space $\mathcal V_k$ of $S_n$-invariant normalized $k$-order set functions on $2^{E^*}$ has dimension
 \[
-\dim(\mathcal{V}_k) = \sum_{j=1}^{k} |\Omega_j(S_n)| = \mathcal{O}(n^{2k})
+\dim(\mathcal{V}_k) = \sum_{j=1}^{k} |\Omega_j(S_n)|,
 \]
-This geometric dimension confirms the overall coordinate parameter bounds established in Table~\ref{tab:paradigm_comparison}.
+where $|\Omega_j(S_n)|$ is the number of non-isomorphic graphs with $j$ edges, no isolated vertices and at most $n$ vertices. For $n \ge 2k$ every such graph fits on $n$ vertices, so $|\Omega_j(S_n)| = g_j$, the number of non-isomorphic graphs with $j$ edges and no isolated vertices, and $\dim(\mathcal{V}_k)$ does not depend on $n$. With $g_1, g_2, g_3, g_4 = 1, 2, 5, 11$, this gives $\dim(\mathcal{V}_k) = 1, 3, 8, 19$ for $k = 1, 2, 3, 4$.
 \end{corollary}
+
+\begin{proof}
+By the theorem above, the orbit coefficients $\mu_{\mathcal{O}}$, $\mathcal{O} \in \Omega_j(S_n)$, $1 \le j \le k$, are free and determine $f$ uniquely. Two $j$-edge subsets lie in the same $S_n$-orbit exactly when the graphs they span (discarding isolated vertices) are isomorphic, so $\Omega_j(S_n)$ is in bijection with the isomorphism classes of graphs with $j$ edges, no isolated vertices and at most $n$ vertices. Such a graph has at most $2j \le 2k$ vertices, which gives the last statement.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %       SECTION    4
@@ -537,7 +546,7 @@ On $n=6$ vertices, substituting these yields $20 + 60 + 180 + 180 + 15 = 455 = \
 
 \subsection{Two-Tier Symmetry Hierarchy}
 \label{sec:two_tier_hierarchy}
-The full edge-exchangeable formulation $S_{E^*}$ serves as an isotropic mean-field baseline for macro-scale phase boundaries and continuous gradient bounds (Section~\ref{sec:phase_transitions}). Restricting M\"obius support to $G_{\text{induced}} \cong S_n$ orbits introduces local geometric sensitivity, allowing the model to explicitly weight structural features (such as triangles and star motifs) while controlling parameter growth at polynomial complexity $\mathcal{O}(n^k)$.
+The full edge-exchangeable formulation $S_{E^*}$ serves as an isotropic mean-field baseline for macro-scale phase boundaries and continuous gradient bounds (Section~\ref{sec:phase_transitions}). Restricting M\"obius support to $G_{\text{induced}} \cong S_n$ orbits introduces local geometric sensitivity, allowing the model to explicitly weight structural features (such as triangles and star motifs) with a parameter count that does not grow with $n$ (Corollary~\ref{cor:basis_dim}).
 
 
 %		SECTION 8
