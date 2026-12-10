@@ -82,8 +82,8 @@ This truncation confines the interaction field to single edges ($|T|=1$), pairs 
 \label{sec:orbits}
 To capture structured 3-body interactions without falling into full combinatorial explosion, we restrict the granularity of the edge-space dependency to order $k=3$. Under the vertex-induced symmetry group $G_{\text{induced}} \cong S_n$ ($n \ge 6$), the $m$ single edges form one orbit, and the $\binom{m}{2}$ edge pairs decompose into 2 orbits \cite[Proposition~7.3]{rossi2026k-order}:
 \begin{itemize}
-    \item \textbf{Wedge Orbit ($\mathcal{O}_{W}$):} Two edges sharing a vertex (a 2-star). Exact count: $n \binom{n-1}{2} = \frac{1}{2} n(n-1)(n-2)$.
-    \item \textbf{Disjoint Pair Orbit ($\mathcal{O}_{D}$):} Two vertex-disjoint edges. Exact count: $3 \binom{n}{4} = \frac{1}{8} n(n-1)(n-2)(n-3)$.
+    \item \textbf{Wedge Orbit ($\mathcal{O}_{W}$):} Two edges sharing a vertex (a 2-star). Exact count: $n \binom{n-1}{2}$, that is, $\frac{1}{2} n(n-1)(n-2)$.
+    \item \textbf{Disjoint Pair Orbit ($\mathcal{O}_{D}$):} Two vertex-disjoint edges. Exact count: $3 \binom{n}{4}$, that is, $\frac{1}{8} n(n-1)(n-2)(n-3)$.
 \end{itemize}
 The $\binom{m}{3}$ edge triplets decompose into exactly 5 distinct non-isomorphic graph isomorphism orbits:
 \begin{itemize}
@@ -145,7 +145,7 @@ Let $f$ be given by~\eqref{eq:energy} and satisfy the conditions of Proposition~
 
 Because $f$ is an energy, submodularity of $f$ means that $\log \mathbb{P}$ is supermodular: diminishing returns in the energy are increasing returns in probability. Each edge present raises the conditional odds of further edges \cite[Theorem~6.4]{rossi2026k-order}, and when $\mu_W = \mu_D = 0$ submodularity holds exactly when every triplet interaction is attractive. This is the ferromagnetic (monotone) regime of exponential random graph models \cite{bhamidi2011,chatterjee2013}, which is also the regime in which they can degenerate. Submodularity therefore gives positive association, but it does not by itself prevent degeneracy; Section~\ref{sec:degeneracy} returns to this point.
 
-\section{Maximum Entropy and ERGM Degeneracy Avoidance}
+\section{Maximum Entropy and ERGM Degeneracy}
 
 \subsection{Maximum Entropy Formulation over $2^{E^*}$}
 To rigorously construct the probability distribution over the edge-space Boolean lattice $2^{E^*}$, we invoke Jaynes' Maximum Entropy principle. Given macroscopic constraints on the expected edge count and the expected counts of the 7 orbits of Section~\ref{sec:orbits}, the least-biased probability measure maximizing the Gibbs-Shannon entropy $-\sum_{S} \mathbb{P}(S) \ln \mathbb{P}(S)$ is the Gibbs edge measure of an energy of the form~\eqref{eq:energy} \cite[Theorem~4.1]{rossi2026k-order}:
@@ -158,31 +158,55 @@ that is, the $3$-order random graph of \cite[Definition~3.1]{rossi2026k-order}. 
 \label{sec:degeneracy}
 Traditional Exponential Random Graph Models (ERGMs) parametrized by local motif counts notoriously suffer from structural degeneracy. When positive parameters are assigned to dense motifs (such as triangles or stars) without proper constraints, the model undergoes a catastrophic bimodal phase transition: the system abruptly collapses into either an almost empty graph or a nearly complete clique ($K_n$), rendering MCMC sampling an ergodic failure and destroying structural realism.
 
-In our lattice-theoretic framework, this degeneracy corresponds to the loss of log-concavity in the partition function $Z(\boldsymbol{\mu})$, equivalent to the breakdown of positive semi-definiteness in the covariance matrix of sufficient statistics (the Hessian of the log-partition function):
+Degeneracy is not a failure of convexity of the log-partition function. Viewing $\ln Z$ as a function of the parameter vector $\boldsymbol{\mu}$, its Hessian is the covariance matrix of the sufficient statistics $\mathbf{N} = (|S|, N_{\mathcal{O}})_{\mathcal{O} \in \Omega_2 \cup \Omega_3}$,
 \begin{equation}
-\nabla^2 \ln Z(\boldsymbol{\mu}) = \text{Cov}_{\boldsymbol{\mu}}(\mathbf{N}).
+\nabla^2 \ln Z(\boldsymbol{\mu}) = \text{Cov}_{\boldsymbol{\mu}}(\mathbf{N}),
 \end{equation}
-When unconstrained, the combinatorial explosion of the orbit counts $N_{\mathcal{O}}(G)$ as $n \to \infty$ causes fluctuations to scale super-extensively, driving the Hessian eigenvalues to diverge.
+which is always positive semi-definite, so $\ln Z$ is always convex. It is in fact strictly convex here, because the statistics are affinely independent \cite[Corollary~3.7]{rossi2026k-order}. Degeneracy shows up instead in the shape of $\mathbb{P}_{\boldsymbol{\mu}}$: the law of the edge density concentrates near two or more separated values (for example near the empty graph and near $K_n$), and for large $n$ small changes in $\boldsymbol{\mu}$ move the mass from one to the other. The size of $\text{Cov}_{\boldsymbol{\mu}}(\mathbf{N})$ alone does not detect this: already for independent edges ($\boldsymbol{\mu}$ with only $\mu_1 \neq 0$) the variance of $N_{\mathcal{O}}$ grows like $n^{2v_{\mathcal{O}} - 2}$, where $v_{\mathcal{O}}$ is the number of vertices of the orbit graph.
 
-\subsection{Density-Scaling Norms and Hessian Spectral Bounding}
-To prevent macroscopic phase separation and guarantee strict convexity of the variational free energy, we enforce rigorous scaling bounds on the M\"obius parameters. 
-
-\begin{thm}[Asymptotic Hessian Bounding for $k=3$]
-Let the orbit-specific M\"obius parameters $\mu_{\mathcal{O}}$ for $\mathcal{O} \in \Omega_3$ satisfy the asymptotic density-scaling norm:
+\subsection{Mean-Field Stability under Density Scaling}
+Paper~1 gives a stability result at the level of the mean-field approximation \cite[Theorem~4.2]{rossi2026k-order}. If every coefficient of order $|T| \ge 2$ satisfies
 \begin{equation}
-|\mu_{\mathcal{O}}| \le \frac{C}{n^{2(|\mathcal{O}|-1)}}
+\label{eq:density_scaling}
+|\mu(T)| \le \frac{C}{n^{2(|T|-1)}},
 \end{equation}
-for a universal constant $C > 0$, where $|\mathcal{O}|$ denotes the edge cardinality of the motif. Under this scaling, combined with the orbit-wise submodularity saturation bounds ($\mu_{K_3} + 2\mu_{K_{1,3}} \le 0$, etc.), the maximum eigenvalue of the covariance matrix $\text{Cov}_{\boldsymbol{\mu}}(\mathbf{N})$ remains bounded by $\mathcal{O}(n^2)$, ensuring strict log-concavity of $Z(\boldsymbol{\mu})$ and completely eliminating ERGM bimodal degeneracy.
-\end{thm}
+that is $|\mu_W|, |\mu_D| \le C/n^2$ and $|\mu_{\mathcal{O}}| \le C/n^4$ for $\mathcal{O} \in \Omega_3$, then the Hessian of the multilinear extension has spectral norm at most $\frac{\sqrt{e}}{2}\, C$, and for $C < 4$ the mean-field free energy is strictly convex, so the mean-field approximation has a single phase. This is a statement about the mean-field approximation only. It does not by itself show that $\mathbb{P}_{\boldsymbol{\mu}}$ is non-degenerate or that the sampler of Section~\ref{sec:mcmc} mixes rapidly.
 
-This scaling ensures that higher-order cooperative interactions provide smooth, extensive thermodynamic corrections rather than explosive mean-field feedback loops, preserving the sparse geometric structure required for realistic network generation.
+\subsection{The Scaling Dilemma}
+\label{sec:scaling_dilemma}
+How strongly an orbit can act on a single edge is governed by the conditional odds of that edge given the rest of the graph \cite[Theorem~6.4]{rossi2026k-order}: adding $e$ to $S$ changes the energy by $\Delta_e f(S) = \mu_1 + \sum_{\mathcal{O}} \mu_{\mathcal{O}} N_{\mathcal{O}}(e, S)$, where $N_{\mathcal{O}}(e,S)$ counts the copies of $\mathcal{O}$ that contain $e$ and lie in $S \cup \{e\}$. This count is at most the number $c_{\mathcal{O}}(n)$ of copies of $\mathcal{O}$ through a fixed edge of $K_n$, which grows like $n^{v_{\mathcal{O}} - 2}$:
+
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\hline
+Orbit & $v_{\mathcal{O}}$ & $c_{\mathcal{O}}(n)$ & $c_{\mathcal{O}}(100)$ \\
+\hline
+$K_3$ & 3 & $n-2$ & 98 \\
+$K_{1,3}$ & 4 & $(n-2)(n-3)$ & 9{,}506 \\
+$P_4$ & 4 & $3(n-2)(n-3)$ & 28{,}518 \\
+$\text{wedge}+K_2$ & 5 & $3(n-2)\binom{n-3}{2}$ & 1{,}368{,}864 \\
+$3K_2$ & 6 & $3\binom{n-2}{4}$ & 10{,}836{,}840 \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent This leaves three regimes, none of which gives stable, tunable clustering at sparse density.
+
+\begin{enumerate}
+    \item \textbf{Density scaling~\eqref{eq:density_scaling}.} The triangle term changes the log-odds of any edge by at most $C(n-2)/n^4 < C/n^3$; for $n = 100$ and $C = 1$ this is below $10^{-6}$. The star and path terms are similarly negligible, and only the disconnected orbits, whose counts are close to functions of the edge count, retain an effect of order one. Under this scaling the model cannot tune clustering.
+    \item \textbf{Unscaled coefficients.} With $\mu_{K_3}$ of order one, triangle closure is strongly catalysed, but attractive triangle terms make the complete graph the dominant state. For the edge--triangle model on $n = 100$ vertices with edge density $0.05$ at $\mu_{K_3} = 0$, every $\mu_{K_3} \le -0.1$ puts the global minimum of the mean-field free energy near $K_n$; Markov chains started from the empty graph reach sparse clustered states that are only metastable, and at $\mu_{K_3} = -0.75$ they collapse to $K_n$ \cite[Section~8, Table~4]{rossi2026k-order}.
+    \item \textbf{Dense scaling $\mu_{\mathcal{O}} \sim n^{-(v_{\mathcal{O}} - 2)}$.} This is the scaling under which every orbit acts on each edge with strength of order one, and it is the standard one for dense exponential random graph models. For attractive coefficients, Chatterjee and Diaconis \cite{chatterjee2013} show that the model is asymptotically indistinguishable from an Erd\H{o}s--R\'enyi graph $G(n, u^*)$, or from a mixture of finitely many such graphs, so clustering again cannot be tuned beyond that of $G(n,u^*)$. Bhamidi, Bresler and Sly \cite{bhamidi2011} show that single-edge dynamics mix in $\Theta(n^2 \log n)$ steps when a scalar fixed-point equation has a unique stable solution, and take $\exp(\Omega(n))$ steps when it has two or more.
+\end{enumerate}
+
+\noindent In the attractive (submodular) regime of Proposition~\ref{prop:submodularity}, third-order Möbius potentials therefore either have no effect, create only metastable clustering, or reduce to Erd\H{o}s--R\'enyi behaviour. Tunable clustering requires leaving this regime, for example by combining attractive triangle terms with repulsive pair or triplet terms, which breaks the FKG property.
 
 \subsection{Log-Normalizer Derivatives and Expected Motif Counts}
-The expected value of any topological orbit statistic $N_{\mathcal{O}}(G)$ under the maximum entropy Gibbs measure is generated directly by the partial derivatives of the log-normalizer:
+The expected value of any orbit statistic $N_{\mathcal{O}}(S)$ under the maximum entropy Gibbs measure is given by the partial derivatives of the log-normalizer; with the energy convention $\mathbb{P}_{\boldsymbol{\mu}} \propto \exp(-f)$,
 \begin{equation}
-\mathbb{E}_{\boldsymbol{\mu}}[N_{\mathcal{O}}] = \frac{\partial \ln Z(\boldsymbol{\mu})}{\partial \mu_{\mathcal{O}}}.
+\mathbb{E}_{\boldsymbol{\mu}}[N_{\mathcal{O}}] = -\frac{\partial \ln Z(\boldsymbol{\mu})}{\partial \mu_{\mathcal{O}}}.
 \end{equation}
-To achieve a targeted expected global clustering coefficient $C_{\text{target}} \approx \frac{3 \mathbb{E}[N_{K_3}]}{\mathbb{E}[N_{\wedge}]}$, we tune the triangle potential $\mu_{K_3}$ relative to the wedge-forming parameters ($\mu_{K_{1,3}}, \mu_{P_4}$) while respecting the submodularity saturation bounds.
+The global clustering coefficient compares triangles with wedges, $C_3 = 3N_{K_3}/N_W$, so a target value $C_{\text{target}} \approx 3\,\mathbb{E}[N_{K_3}]/\mathbb{E}[N_W]$ is approached by tuning the triangle coefficient $\mu_{K_3}$ together with the wedge coefficient $\mu_W$. At finite $n$, any target vector of expected counts in the interior of the marginal polytope is attained by a unique $\boldsymbol{\mu}$ \cite[Theorem~4.1]{rossi2026k-order}, but by Section~\ref{sec:scaling_dilemma} that $\boldsymbol{\mu}$ may lie in a near-degenerate region.
 
 \section{Multilinear Extensions and Polynomial-Time Shapley Computation}
 
@@ -255,12 +279,13 @@ This group action preserves the metric and combinatorial geometry of graphs. Und
 \subsection{Targeted Control via Orbit-Resolved M\"obius Parameters}
 By anchoring the M\"obius support to $G_{\text{induced}}$, we achieve a powerful balance between expressive power and parameter parsimony:
 \begin{enumerate}
-    \item \textbf{Parameter Dimensionality:} Instead of an unmanageable combinatorial explosion, the parameter space for $k=3$ is restricted to the $8$ orbit weights $(\mu_1, \mu_W, \mu_D, \mu_{K_3}, \mu_{K_{1,3}}, \mu_{P_4}, \mu_{\text{wedge}+K_2}, \mu_{3K_2})$ of~\eqref{eq:energy}, a number that does not depend on $n$.
+    \item \textbf{Parameter Dimensionality:} Instead of an unmanageable combinatorial explosion, the parameter space for $k=3$ is restricted to the $8$ orbit weights $\mu_1$, $\mu_W$, $\mu_D$, $\mu_{K_3}$, $\mu_{K_{1,3}}$, $\mu_{P_4}$, $\mu_{\text{wedge}+K_2}$, $\mu_{3K_2}$ of~\eqref{eq:energy}, a number that does not depend on $n$.
     \item \textbf{Topological Sensitivity:} Each orbit channel acts as an independent structural control valve. Modulating $\mu_{K_3}$ directly tunes local clustering and transitivity, while $\mu_{K_{1,3}}$ regulates hub formation and degree centralization.
     \item \textbf{Invariance Compliance:} The resulting Gibbs measure strictly respects vertex relabeling, ensuring that macroscopic network properties remain independent of arbitrary node indexing while remaining fully sensitive to higher-order motif architecture.
 \end{enumerate}
 
 \section{MCMC Dynamics and Orbit Sampling}
+\label{sec:mcmc}
 
 \subsection{Single-Edge Metropolis-Hastings Proposals and Local Energy Changes}
 To sample efficiently from the maximum entropy Gibbs measure $\mathbb{P}_{\boldsymbol{\mu}}(G)$ over the Boolean edge lattice $2^{E^*}$, we implement a Metropolis--Hastings Markov Chain Monte Carlo (MCMC) algorithm based on single-edge flip proposals. 
