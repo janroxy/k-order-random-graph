@@ -12,7 +12,7 @@
 \newtheorem{corollary}[definition]{Corollary}
 \newtheorem{conjecture}[definition]{Conjecture}
 
-\title{$k$-Order Interdependencies in Random Graphs: Algebraic Foundations and Polynomial-Time Uniform Shapley Evaluation for Phase Transition Analysis}
+\title{$k$-Order Interdependencies in Random Graphs: Algebraic Foundations and Polynomial-Time Shapley Evaluation for Phase Transition Analysis}
 \author{Giovanni Rossi\\ Independent researcher, Italy\\ \texttt{roxyjean@gmail.com}}
 \date{\today}
 
@@ -20,10 +20,10 @@
 
 \maketitle
 \begin{abstract}
-We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$, we define $k$-order random graphs. A general $k$-order model has $\Theta(n^{2k})$ parameters instead of $2^{\binom{n}{2}}-1$. Under vertex-permutation symmetry its parameters are indexed by the graphs with at most $k$ edges and no isolated vertices, a number that does not grow with $n$ ($3$ for $k=2$, $8$ for $k=3$), and under full edge-exchangeability only $k$ parameters remain. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, establish polynomial-time tractability for the uniform Shapley value, and map these structures directly to shifts in critical phase transitions and giant component emergence.
+We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$, we define $k$-order random graphs. A general $k$-order model has $\Theta(n^{2k})$ parameters instead of $2^{\binom{n}{2}}-1$. Under vertex-permutation symmetry its parameters are indexed by the graphs with at most $k$ edges and no isolated vertices, a number that does not grow with $n$ ($3$ for $k=2$, $8$ for $k=3$), and under full edge-exchangeability only $k$ parameters remain. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, derive closed forms for the Shapley value of each edge, and map these structures directly to shifts in critical phase transitions and giant component emergence.
 \end{abstract}
 
-\noindent \textbf{Keywords:} $k$-order dependent random graphs, Boolean lattices, M\"obius inversion, multilinear extension, uniform Shapley value, phase transitions, admissible permutation subgroup.
+\noindent \textbf{Keywords:} $k$-order dependent random graphs, Boolean lattices, M\"obius inversion, multilinear extension, Shapley value, phase transitions, admissible permutation subgroup.
 
 \vspace{0.5em}
 \noindent \textbf{MSC (2020):} Primary 05C80; Secondary 06A07, 91A12, 05E25.
@@ -40,7 +40,7 @@ Traditional attempts to model higher-order dependencies typically rely on vertex
 
 In this work, we present a conceptual and structural shift: moving the carrier space of higher-order interactions entirely onto the complete edge set $E^* = \binom{V}{2}$ of $K_n$. Leveraging lattice-theoretic set functions and bounded M\"obius support over the finite Boolean lattice $2^{E^*}$, we construct a rigorous algebraic framework in which a random graph is the Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ of a set function $f$, and classical independent-edge models emerge exactly as the $k=1$ case \cite{rossi2019}.
 
-Furthermore, we address the classical computational barrier of cooperative game theory—where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general—by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. Bounding the M\"obius support to order $k$ reduces the parameter count from $2^{\binom{n}{2}}-1$ to $\Theta(n^{2k})$, and vertex-permutation symmetry reduces it further to a number that does not depend on $n$, unlocking polynomial-time evaluation of uniform Shapley values and exact analytical mapping of phase transition thresholds.
+Furthermore, we address the classical computational barrier of cooperative game theory—where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general—by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. Bounding the M\"obius support to order $k$ reduces the parameter count from $2^{\binom{n}{2}}-1$ to $\Theta(n^{2k})$, and vertex-permutation symmetry reduces it further to a number that does not depend on $n$, unlocking polynomial-time evaluation of Shapley values and exact analytical mapping of phase transition thresholds.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                      SUB  SECTION 1.1 : STRUCTURAL PARADIGM COMPARISON
@@ -62,14 +62,14 @@ To situate $k$-order dependent random graphs within the broader landscape of hig
 \textbf{Paradigm} & \textbf{Carrier Space} & \textbf{Param. Dim.} & \textbf{Local Topology} & \textbf{Shapley Cost} \\
 \hline
 Erd\H{o}s--R\'enyi $G(n,p)$ & $2^{E^*}$ & $1$ & Degenerate ($k=1$) & $\mathcal{O}(1)$ \\
-Simplicial Complexes & $2^V$ & $\mathcal{O}(n^k)$ & Rigid Geometry & $\mathrm{NP}$-hard \\
-ERGMs & Graph Features & $\mathcal{O}(\text{motifs})$ & Sample-Biased & MCMC \\
-\textbf{$k$-Order Model} & $2^{E^*}$ & $\mathcal{O}_k(1)$ & $S_n$-Orbit Resolved & Exact $\mathcal{O}(n^{2k})$ \\
+Simplicial Complexes & $2^V$ & $\mathcal{O}(n^k)$ & Rigid Geometry & --- \\
+ERGMs & Graph Features & $\mathcal{O}(\text{motifs})$ & Sample-Biased & --- \\
+\textbf{$k$-Order Model} & $2^{E^*}$ & $\mathcal{O}_k(1)$ & $S_n$-Orbit Resolved & $\mathcal{O}(m^{k-1})$\,/\,$\mathcal{O}(1)$ \\
 \hline
 \end{tabular}
 \end{table}
 
-For the $k$-order model the parameter dimension is that of the $S_n$-invariant model (Corollary~\ref{cor:basis_dim}): it depends on $k$ but not on $n$, and equals $3$, $8$ and $19$ for $k = 2, 3, 4$. Without any symmetry a $k$-order model has $\Theta(n^{2k})$ parameters.
+For the $k$-order model the parameter dimension is that of the $S_n$-invariant model (Corollary~\ref{cor:basis_dim}): it depends on $k$ but not on $n$, and equals $3$, $8$ and $19$ for $k = 2, 3, 4$. Without any symmetry a $k$-order model has $\Theta(n^{2k})$ parameters. The Shapley cost of the $k$-order model is $\mathcal{O}(m^{k-1})$ per edge in general and $\mathcal{O}(1)$ under symmetry, for fixed $k$ (Section~\ref{sec:shapley_computation}).
 
 While simplicial complexes constrain interactions to downward-closed vertex subsets and ERGMs frequently face computational sampling degeneracy in partition functions, restricting the M\"obius support over $2^{E^*}$ yields a direct linear coordinate system. This ensures higher-order interactions are captured without sacrificing exact, polynomial-time game-theoretic evaluations along the main diagonal of the hypercube.
 
@@ -218,6 +218,7 @@ which proves the positive association of monotone edge events under bounded M\"o
 To establish $k$-order M\"obius support as a canonical coordinate system rather than an ad hoc modeling choice, we prove that any edge-space set function respecting vertex-induced topological symmetry admits a unique linear basis decomposition.
 
 \begin{theorem}[Canonical $k$-Order Orbit Representation]
+\label{thm:canonical_orbit}
 Let $f: 2^{E^*} \to \mathbb{R}$ be a set function on the Boolean lattice $2^{E^*}$ with $f(\emptyset)=0$, invariant under the vertex-induced symmetric group action $G_{\text{induced}} \cong S_n \le S_{E^*}$. If the M\"obius support of $f$ is bounded by order $k$, then $f$ admits a unique representation in the unanimity basis:
 \[
 f(S) = \sum_{j=1}^{k} \sum_{\mathcal{O} \in \Omega_j(S_n)} \mu_{\mathcal{O}} \cdot |\{ T \in \mathcal{O} : T \subseteq S \}|
@@ -349,28 +350,42 @@ Under the edge-exchangeable symmetry $S_{E^*}$ formalized in Section~\ref{sec:su
 \frac{\partial F}{\partial x_e}(p \mathbf{1}) = \sum_{j=1}^{k} \mu_j \binom{m-1}{j-1} p^{j-1}
 \]
 
-\subsection{Polynomial-Time Uniform Shapley Evaluation}
+\subsection{Polynomial-Time Shapley Evaluation}
 \label{sec:shapley_computation}
+We regard $(E^*, f)$ as a cooperative game whose players are the edges of $K_n$. Since $f(\emptyset) = 0$, its Shapley value \cite{shapley1953} is defined, and the M\"obius coefficients $\mu(T)$ are the Harsanyi dividends of the game \cite{harsanyi1963}. Set functions with M\"obius support of order at most $k$ are the $k$-additive games of Grabisch \cite{grabisch1997}.
 
 \begin{theorem}[Polynomial-Time Shapley Computation]
-Consider an edge-exchangeable set function $f: 2^{E^*} \to \mathbb{R}$, restricted to $k$-order interactions such that $\mu(T) = 0$ for all $|T| > k$. For any edge $e \in E^*$, the uniform Shapley value $\phi_e(f)$ can be evaluated exactly in $\mathcal{O}(n^{2k})$ time.
+\label{thm:shapley}
+Let $f: 2^{E^*} \to \mathbb{R}$ be a normalized set function of order at most $k$. For every edge $e \in E^*$, the Shapley value is
+\[
+\phi_e(f) = \sum_{T \ni e,\ |T| \le k} \frac{\mu(T)}{|T|},
+\]
+which can be evaluated exactly with $\mathcal{O}(m^{k-1}) = \mathcal{O}(n^{2k-2})$ operations for fixed $k$, and with one operation per non-zero coefficient $\mu(T)$, $T \ni e$, when the support is given explicitly.
 \end{theorem}
 
 \begin{proof}
-By Owen's multilinear extension formulation for cooperative games \cite{owen1972}, the Shapley value \cite{shapley1953} of player (edge) $e$ is given by integrating the partial derivative of $F(\mathbf{x})$ along the uniform main diagonal path from $\mathbf{0}$ to $\mathbf{1}$:
-\[
-\phi_e(f) = \int_{0}^{1} \frac{\partial F}{\partial x_e}(p, p, \dots, p) \, dp
-\]
-Substituting the gradient expansion for $k$-order M\"obius support under edge-exchangeable symmetry:
-\[
-\phi_e(f) = \int_{0}^{1} \left( \sum_{j=1}^{k} \mu_j \binom{m-1}{j-1} p^{j-1} \right) dp = \sum_{j=1}^{k} \mu_j \binom{m-1}{j-1} \int_{0}^{1} p^{j-1} \, dp
-\]
-Evaluating the definite integral yields the exact closed-form expression:
-\[
-\phi_e(f) = \sum_{j=1}^{k} \frac{\mu_j}{j} \binom{m-1}{j-1}
-\]
-Because the summation contains at most $k$ terms and $m = \binom{n}{2} = \mathcal{O}(n^2)$, computing each binomial coefficient $\binom{m-1}{j-1}$ requires $\mathcal{O}(j)$ operations. Summing up to $j = k$ yields an overall computational complexity of $\mathcal{O}(k^2) = \mathcal{O}(1)$ relative to $n$, given fixed $k$. When incorporating the initial $S_n$-orbit parameter aggregation over edge subgraphs (Section~\ref{sec:representation_theorem}), the total preprocessing and evaluation time scales strictly as $\mathcal{O}(n^{2k})$, bypassing the exponential $2^m = 2^{\binom{n}{2}}$ baseline as stated in Table~\ref{tab:paradigm_comparison}.
+The Shapley value is linear in the game, and $f = \sum_{T \neq \emptyset} \mu(T)\, u_T$ with unanimity games $u_T(S) = \mathbf{1}_{T \subseteq S}$. In $u_T$ the players of $T$ are symmetric, players outside $T$ are null, and $u_T(E^*) = 1$, so $\phi_e(u_T) = \mathbf{1}_{e \in T} / |T|$. Summing gives the formula. The number of subsets $T \ni e$ with $|T| \le k$ is $\sum_{j=1}^{k} \binom{m-1}{j-1} = \mathcal{O}(m^{k-1})$.
 \end{proof}
+
+\begin{corollary}[Shapley Value under Symmetry]
+\label{cor:shapley_symmetric}
+If $f$ is invariant under $S_{E^*}$, or under the vertex-induced group $G_{\text{induced}} \cong S_n$ of Section~\ref{sec:admissible_subgroup}, then every edge receives the same value $\phi_e(f) = f(E^*)/m$. Explicitly,
+\[
+\phi_e(f) = \sum_{j=1}^{k} \frac{\mu_j}{j} \binom{m-1}{j-1} \quad \text{under } S_{E^*},
+\]
+\[
+\phi_e(f) = \frac{1}{m} \sum_{j=1}^{k} \sum_{\mathcal{O} \in \Omega_j(S_n)} \mu_{\mathcal{O}}\, |\mathcal{O}| \quad \text{under } S_n,
+\]
+where $|\mathcal{O}| = n! / \big((n - v_{\mathcal{O}})!\, |\mathrm{Aut}(H_{\mathcal{O}})|\big)$ for the graph $H_{\mathcal{O}}$ with $v_{\mathcal{O}}$ vertices that represents the orbit. For fixed $k$ both expressions cost $\mathcal{O}(1)$ arithmetic operations in $n$.
+\end{corollary}
+
+\begin{proof}
+Both groups act transitively on $E^*$, so all edges are symmetric players of an invariant game, and the symmetry and efficiency axioms give $\phi_e(f) = f(E^*)/m$. Under $S_{E^*}$, $f(E^*) = \sum_j \mu_j \binom{m}{j}$ and $\binom{m}{j}/m = \binom{m-1}{j-1}/j$. Under $S_n$, $f(E^*) = \sum_{\mathcal{O}} \mu_{\mathcal{O}} |\mathcal{O}|$ by Theorem~\ref{thm:canonical_orbit}, and $|\mathcal{O}|$ counts the labelled copies of $H_{\mathcal{O}}$ in $K_n$.
+\end{proof}
+
+The same closed form follows from Owen's multilinear extension \cite{owen1972}: $\phi_e(f) = \int_0^1 \frac{\partial F}{\partial x_e}(p\mathbf{1})\, dp$, and under $S_{E^*}$ the gradient of Section~\ref{sec:gradient_mechanics} gives $\int_0^1 \sum_{j} \mu_j \binom{m-1}{j-1} p^{j-1} dp = \sum_j \frac{\mu_j}{j}\binom{m-1}{j-1}$.
+
+Under either symmetry the Shapley value cannot distinguish one edge from another, so it carries information only about the total $f(E^*)$. It becomes informative for non-symmetric $k$-order games, for example block-structured coupling (Section~\ref{sec:discussion_conclusion}), where Theorem~\ref{thm:shapley} still gives polynomial-time evaluation.
 
 \subsection{The Multilinear Hessian and Spectral Curvature}
 \label{sec:hessian_curvature}
@@ -609,7 +624,7 @@ This work has established a unified mathematical framework bridging statistical 
 A core theoretical achievement of this framework is the rigorous resolution of the Classical ERGM Degeneracy Paradox. We proved that normalizing the M\"obius interaction coefficients according to the density scale $|\mu_T| \le C / n^{2(|T|-1)}$ strictly bounds the spectral norm of the energy Hessian as $\lambda_{\max}(H_F) = \mathcal{O}(1)$. This guarantees the uniform strict convexity of the variational free energy $\nabla^2 \Phi(\mathbf{x}) \succ 0$, effectively suppressing bimodal phase space collapse and MCMC sampling hysteresis.
 
 \subsection{Game-Theoretic Allocation and Higher-Order Edge Centrality}
-From the perspective of cooperative network games, our framework addresses the exponential complexity barrier inherent in Owen's multilinear Shapley value. By restricting interaction fields to order $k$, the $2^{\binom{n}{2}}$ summation over permutations collapses to an exact closed-form integration requiring only $\mathcal{O}(n^{2k})$ preprocessing and $\mathcal{O}(1)$ evaluation time.
+From the perspective of cooperative network games, restricting interaction fields to order $k$ removes the exponential cost of the Shapley value, which in general sums over $m!$ orderings or $2^{m-1}$ coalitions of edges. For a $k$-order game it costs $\mathcal{O}(m^{k-1})$ per edge, and under symmetry it reduces to the closed form $f(E^*)/m$.
 
 Furthermore, the continuous gradient of the multilinear extension yields the \emph{Multilinear Marginal Index} $\mathcal{M}_e(p) = \frac{\partial F}{\partial x_e}(p \mathbf{1})$. Unlike static lower-order metrics such as degree or shortest-path betweenness, $\mathcal{M}_e(p)$ captures an edge's dynamic operational leverage in catalyzing global structural percolation across the hypercube at background activation density $p$. Under vertex-induced $G_{\text{induced}} \cong S_n$ symmetry, this marginal index decomposes into explicit orbit weights—such as local wedge counts $d_{\text{wedge}}(e) = 2(n-2)$—directly linking game-theoretic cost sharing to local motif geometry.
 
