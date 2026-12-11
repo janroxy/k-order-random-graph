@@ -386,7 +386,7 @@ which proves the positive association of monotone edge events under bounded M\"o
 %       SECTION    4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Maximum Entropy and ERGM Degeneracy Avoidance}
+\section{Maximum Entropy and the Mean-Field Free Energy}
 \label{sec:max_entropy_degeneracy}
 
 \subsection{Maximum Entropy Derivation over the Edge Hypercube}
@@ -417,7 +417,7 @@ Exchanging the order of summation in the constraint term yields $\sum_{T \in X^*
 Solving for $P(S)$ gives $P^*(S) = \exp(-1 - \lambda_0) \exp\left( -\sum_{T \subseteq S, T \in X^*} \mu(T) \right)$. Absorbing the constant $\exp(1 + \lambda_0)$ into the normalizing term $Z$ and setting $f(S) = \sum_{T \subseteq S, T \in X^*} \mu(T)$ completes the proof. Uniqueness follows from the strict concavity of Gibbs-Shannon entropy on the convex constraint set. When a strictly positive feasible distribution exists, the maximizer is strictly positive, so the stationarity condition above applies.
 \end{proof}
 
-\subsection{Absence of ERGM Model Degeneracy via Free Energy Curvature}
+\subsection{Curvature of the Mean-Field Free Energy}
 \label{sec:ergm_degeneracy_avoidance}
 A central limitation in classical Exponential Random Graph Models (ERGMs) is \emph{model degeneracy}, wherein parameter choices trigger discontinuous phase transitions that collapse MCMC sampling onto trivial full ($K_n$) or empty ($\bar{K}_n$) graphs \cite{chatterjee2013, handcock2003}. In a mean-field variational framework over the edge hypercube $[0,1]^m$, degeneracy manifests as non-convexity in the variational free energy $\Phi(\mathbf{x}) = F(\mathbf{x}) + S(\mathbf{x})$ of the Gibbs edge measure $\mathbb{P}_f \propto \exp(-f)$ (minimizing $\Phi$ over product measures gives the mean-field approximation of $\mathbb{P}_f$), where $F(\mathbf{x})$ is the multilinear extension of $f(S)$ and $S(\mathbf{x}) = \sum_{e \in E^*} [x_e \log x_e + (1-x_e)\log(1-x_e)]$ represents the edge-wise entropy.
 
@@ -449,7 +449,7 @@ R &\le \max_{e_1} \sum_{e_2 \neq e_1} \left| \frac{\partial^2 F}{\partial x_{e_1
 This proves item 1. The Hessian of the free energy is $\nabla^2 \Phi(\mathbf{x}) = H_F(\mathbf{x}) + \mathbf{D}(\mathbf{x})$, where $\mathbf{D}(\mathbf{x}) = \text{diag}\left(\frac{1}{x_e(1-x_e)}\right) \succeq 4\mathbf{I}$. Hence $\nabla^2 \Phi(\mathbf{x}) \succeq (4 - C')\mathbf{I}$, which is positive definite when $C < 4$, since then $C' < 4$. A strictly convex function on the open convex set $(0,1)^m$ has at most one critical point, and $\Phi$ attains its minimum in the interior because $\partial \Phi / \partial x_e \to \mp\infty$ as $x_e \to 0$ or $1$. This proves item 2.
 \end{proof}
 
-Theorem~\ref{thm:mean_field_convexity} is a statement about the mean-field approximation, not about $\mathbb{P}_f$ itself: it does not by itself show that $\mathbb{P}_f$ is non-degenerate or that Markov chain samplers mix rapidly. The normalization places the model in the weak-coupling (high-temperature) regime of dense exponential random graph models, where Bhamidi, Bresler and Sly proved rapid mixing of Glauber dynamics for a related class of subgraph-count models \cite{bhamidi2011}, and where the degenerate behaviour analysed by Chatterjee and Diaconis \cite{chatterjee2013} does not occur. Extending such results to general $k$-order random graphs is left open (Section~\ref{sec:discussion_conclusion}).
+Theorem~\ref{thm:mean_field_convexity} is a statement about the mean-field approximation, not about $\mathbb{P}_f$ itself: it does not by itself show that $\mathbb{P}_f$ is non-degenerate or that Markov chain samplers mix rapidly. The normalization places the model in the weak-coupling (high-temperature) regime of dense exponential random graph models, where Bhamidi, Bresler and Sly proved rapid mixing of Glauber dynamics for a related class of subgraph-count models \cite{bhamidi2011}, and where the degenerate behaviour analysed by Chatterjee and Diaconis \cite{chatterjee2013} does not occur. Extending such results to general $k$-order random graphs is left open (Section~\ref{sec:discussion_conclusion}). For edge-exchangeable models, Section~\ref{sec:phase_transitions} settles the question exactly: under the same scaling the edge density of $\mathbb{P}_f$ itself obeys the mean-field equation (Theorem~\ref{thm:lln}). Beyond the range $C < 4$ the picture can change: in the third-order example of Figure~\ref{fig:mixture_k3}, where $|\mu_3| = 12/m^2$ corresponds to $C \approx 48$, a sparse and a near-complete phase coexist.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     SECTION    5  MLE AND SHAPLEY
@@ -963,7 +963,7 @@ For $\mu_{K_3} \in \{0, -0.05\}$ both starts give the same sparse state. From $\
 \subsection{Synthesis of Main Contributions}
 This work has established a unified mathematical framework bridging statistical mechanics over Boolean hypercubes $2^{E^*}$, variational mean-field theory, and polynomial-time cooperative game theory on edge networks $(E^*, f)$. By applying Jaynes' Maximum Entropy principle under $k$-order M\"obius interaction constraints, we constructed the canonical, least-biased Gibbs distribution over graph configurations without imposing ad-hoc structural dependencies.
 
-On the question of ERGM degeneracy, we proved that normalizing the M\"obius interaction coefficients according to the density scale $|\mu(T)| \le C / n^{2(|T|-1)}$ bounds the spectral norm of the energy Hessian by $\frac{\sqrt{e}}{2} C$, uniformly in $n$. For $C < 4$ this makes the mean-field free energy strictly convex, so the mean-field approximation has a single phase. Turning this into statements about the exact Gibbs measure and its samplers, as known for weakly coupled ERGMs \cite{bhamidi2011}, remains to be done.
+On the question of ERGM degeneracy, we proved that normalizing the M\"obius interaction coefficients according to the density scale $|\mu(T)| \le C / n^{2(|T|-1)}$ bounds the spectral norm of the energy Hessian by $\frac{\sqrt{e}}{2} C$, uniformly in $n$. For $C < 4$ this makes the mean-field free energy strictly convex, so the mean-field approximation has a single phase. For edge-exchangeable models the exact theory of Section~\ref{sec:phase_transitions} confirms this picture for $\mathbb{P}_f$ itself. For general $k$-order random graphs, turning it into statements about the exact Gibbs measure and its samplers, as known for weakly coupled ERGMs \cite{bhamidi2011}, remains to be done.
 
 \subsection{Game-Theoretic Allocation and Higher-Order Edge Centrality}
 From the perspective of cooperative network games, restricting interaction fields to order $k$ removes the exponential cost of the Shapley value, which in general sums over $m!$ orderings or $2^{m-1}$ coalitions of edges. For a $k$-order game it costs $\mathcal{O}(m^{k-1})$ per edge, and under symmetry it reduces to the closed form $f(E^*)/m$.
