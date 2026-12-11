@@ -14,19 +14,22 @@
 
 \title{$k$-Order Random Graphs: Interactions among Edge Subsets via M\"obius Inversion and Symmetry Orbits}
 \author{Giovanni Rossi\\ Independent researcher, Italy\thanks{Email: \texttt{roxyjean@gmail.com}. ORCID: \texttt{0000-0001-5215-4325}.}}
-\date{\today}
+\date{Version 1, December 2026}
 
 \begin{document}
 
 \maketitle
 \begin{abstract}
-We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$, we define $k$-order random graphs. A general $k$-order model has $\Theta(n^{2k})$ parameters instead of $2^{\binom{n}{2}}-1$. Under vertex-permutation symmetry its parameters are indexed by the graphs with at most $k$ edges and no isolated vertices, a number that does not grow with $n$ ($3$ for $k=2$, $8$ for $k=3$), and under full edge-exchangeability only $k$ parameters remain. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, derive closed forms for the Shapley value of each edge, and show that edge-exchangeable $k$-order random graphs are exact mixtures of classical $G(n,M)$ models, which determines their giant component, degree variance and density transitions.
+We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$, we define $k$-order random graphs. A general $k$-order model has $\Theta(n^{2k})$ parameters instead of $2^{\binom{n}{2}}-1$. Under vertex-permutation symmetry its parameters are indexed by the graphs with at most $k$ edges and no isolated vertices, a number that does not grow with $n$ ($3$ for $k=2$, $8$ for $k=3$), and under full edge-exchangeability only $k$ parameters remain. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, derive closed forms for the Shapley value of each edge, and show that edge-exchangeable $k$-order random graphs are exact mixtures of classical $G(n,M)$ models, which determines their giant component, degree variance and density transitions. The exact finite results are formally verified in the Lean proof assistant, and the computations are certified by exact-arithmetic scripts; both are archived with a DOI.
 \end{abstract}
 
-\noindent \textbf{Keywords:} $k$-order dependent random graphs, Boolean lattices, M\"obius inversion, multilinear extension, Shapley value, phase transitions, admissible permutation subgroup.
+\noindent \textbf{Keywords:} $k$-order random graphs, Gibbs measures, Boolean lattice, M\"obius inversion, symmetry orbits, Shapley value, mixtures of $G(n,M)$, FKG inequality, formal verification.
 
 \vspace{0.5em}
 \noindent \textbf{MSC (2020):} Primary 05C80; Secondary 06A07, 91A12, 05E25.
+
+\vspace{0.5em}
+\noindent \copyright\ 2026 Giovanni Rossi. This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                              SECTION 1 : INTRODUCTION AND MOTIVATION
@@ -1066,8 +1069,14 @@ Let $f_{n,t}$, $t \in I$ an interval, be $G_{\text{induced}}$-invariant $k$-orde
 The metastable sparse states of the triangle model in Section~\ref{sec:computational_mechanics} show that such sequences need not exist for every choice of coefficients; the conjecture concerns those that do.
 
 
-\section*{Acknowledgments}
-The author acknowledges collaborative dialogue with Gemini (Google AI) during the conceptual refinement, LaTeX formatting, and computational validation of this manuscript.
+\section*{Code and Data Availability}
+{\sloppy All scripts, their outputs and the Lean formalization are archived on Zenodo (DOI \texttt{10.5281/zenodo.XXXXXXX}). They are also available on GitHub: the scripts in \texttt{github.com/\allowbreak janroxy/\allowbreak k-order-\allowbreak random-\allowbreak graph} (folder \texttt{code/paper-1}) and the Lean development in \texttt{github.com/\allowbreak janroxy/\allowbreak k-order-\allowbreak random-\allowbreak graphs-\allowbreak lean}. The paper is licensed under CC BY 4.0, and the code and Lean files under the Apache License 2.0.\par}
+
+\section*{Acknowledgments and AI-use declaration}
+{\sloppy Claude (Anthropic) is gratefully acknowledged for its role as a mathematical interlocutor throughout the investigation, and for assistance in mathematical exploration, the development and critical examination of candidate proofs, the Lean formalization of the exact finite results (Section~\ref{sec:certified}), computation and writing. The author originated the research idea, directed the investigation, critically assessed its successive developments and determined which investigative paths to pursue. The author retains full responsibility for the scientific content of the work and for any remaining errors. The Lean proofs are checked mechanically against statements approved by the author; neither this verification nor internal proof audits constitute independent human peer review.\par}
+
+The investigation and preparation of this manuscript used substantial generative AI assistance, including AI-generated draft text, mathematical derivations, proof auditing, formal proofs and bibliographical searches. No AI system is listed as an author.
+% AI-assistance declaration approved by the author. Publish the Zenodo dataset before public dissemination of this manuscript.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %    THE BIBLIOGRAPHY
