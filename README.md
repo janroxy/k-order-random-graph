@@ -7,7 +7,7 @@ dependent random graphs and higher-order percolation, by Giovanni Rossi.
 
 | # | Title | Folder |
 |---|-------|--------|
-| 1 | $k$-Order Random Graphs: Interaction in Edge Subsets via Möbius Inversion and Orbit Multiplicities | [`papers/paper-1-k-order-foundations`](papers/paper-1-k-order-foundations) |
+| 1 | $k$-Order Random Graphs: Interactions among Edge Subsets via Möbius Inversion and Symmetry Orbits | [`papers/paper-1-k-order-foundations`](papers/paper-1-k-order-foundations) |
 | 2 | Triadic Higher-Order Percolation: Submodular Möbius Bounds and FKG Association | [`papers/paper-2-triadic-percolation`](papers/paper-2-triadic-percolation) |
 | 3 | Quasi-Native 2-Connectedness in Higher-Order Percolation | [`papers/paper-3-k4-biconnectivity`](papers/paper-3-k4-biconnectivity) |
 | 4 | The Strange Logic of Higher Orders: Zero-One Laws via Möbius Irrational Exponents | [`papers/paper-4-strange-logic`](papers/paper-4-strange-logic) |
