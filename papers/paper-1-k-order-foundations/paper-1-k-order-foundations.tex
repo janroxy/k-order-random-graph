@@ -719,7 +719,7 @@ When $\hat{\mu}_2 < -4$ (strong attraction), $g$ need not be concave. For exampl
 \begin{figure}[h!]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_mixture_k3.pdf}
-\caption{An edge-exchangeable model with $k = 3$, $\mu_2 = 0$ and $\mu_3 = -12/m^2$. Left: exact law of $|S|/m$ for $n = 100$ near the point where the sparse and dense phases carry equal mass. Right: exact mean density $\mathbb{E}|S|/m$ for $n = 30, 100, 300$ and the limit $\rho^*(\mu_1)$ of Theorem~\ref{thm:lln}; the vertical line marks $\mu_1^c$.}
+\caption{An edge-exchangeable model with $k = 3$, $\mu_2 = 0$ and $\mu_3 = -12/m^2$. (a) and (b): exact law of $|S|/m$ for $n = 100$, zoomed on the sparse and the dense mode, for the three values of $\mu_1$ at which the dense phase ($|S| \ge m/2$) carries probability $0.9$, $0.5$ and $0.1$. A change of $\mu_1$ by about $10^{-3}$ moves most of the mass from one mode to the other. (c): exact mean density $\mathbb{E}|S|/m$ for $n = 30, 100, 300$ near $\mu_1^c \approx 1.8686$, and the limit $\rho^*(\mu_1)$ of Theorem~\ref{thm:lln}, which jumps at $\mu_1^c$.}
 \label{fig:mixture_k3}
 \end{figure}
 
@@ -956,6 +956,60 @@ For $\mu_{K_3} \in \{0, -0.05\}$ both starts give the same sparse state. From $\
 
 %    SECTION 9
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Certified Results}
+\label{sec:certified}
+
+The finite results of this paper are checked at two levels beyond the written proofs. Sixteen statements are formally verified in the proof assistant Lean~4, and the orbit counts and several exact identities are certified by exhaustive computation in exact arithmetic. This section lists what is covered and what is not. The Lean development and the scripts are archived together on Zenodo (DOI \texttt{10.5281/zenodo.XXXXXXX}; to be added on release).
+
+\subsection{Formal Verification in Lean}
+\label{sec:lean}
+
+The Lean development is available at \texttt{github.com/\allowbreak janroxy/\allowbreak k-order-\allowbreak random-\allowbreak graphs-\allowbreak lean}. It uses Lean and Mathlib in version \texttt{v4.35.0-rc2}. It follows the layout of the Palomar registry. The file \texttt{Challenge.lean} contains the definitions and the statements only, so that a reader can audit them without reading any proof. The file \texttt{Solution.lean} restates them and proves them. The tool Comparator checks that every proved statement is exactly the corresponding statement of \texttt{Challenge.lean} and that the proofs use only the three standard axioms of Lean (propositional extensionality, the axiom of choice and quotient soundness).
+
+All statements are proved for an arbitrary finite ground set $E$ in place of the edge set of $K_n$. This includes the setting of the paper, with $E$ the edges of $K_n$ and $S_n$ acting through its induced permutations. The energy convention is the one of Definition~\ref{def:gibbs}, $P_f(S) = e^{-f(S)}/Z_f$. Table~\ref{tab:lean} lists the correspondence.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{0.52\textwidth}l@{}}
+\hline
+Result in the paper & Lean declaration \\
+\hline
+M\"obius inversion and uniqueness (Section~\ref{sec:mobius_inversion}) & \texttt{mobius\_inversion}, \texttt{mobius\_unique} \\
+Gibbs representation of full-support laws (Section~\ref{sec:gibbs_definition}) & \texttt{gibbs\_representation} \\
+Order one is edge independence (Proposition~\ref{prop:er_baseline}) & \texttt{hasOrderAtMost\_one\_iff\_independent} \\
+Invariance of M\"obius coefficients (Lemma~\ref{lem:mobius_invariance}) & \texttt{isInvariant\_iff\_mobius} \\
+Edge-exchangeable support collapse (Lemma~\ref{lem:support_collapse}) & \texttt{edgeExchangeable\_collapse} \\
+Topological blindness (Theorem~\ref{thm:topological_blindness}) & \texttt{isInvariant\_top\_iff} \\
+Symmetric submodularity criterion (Proposition~\ref{prop:submodular_symmetric}) & \texttt{isSubmodular\_symmetric\_iff} \\
+FKG lattice condition and positive association (Theorem~\ref{thm:fkg}) & \texttt{isSubmodular\_iff\_fkgLattice}, \\
+ & \texttt{fkg\_positive\_association} \\
+Shapley value from M\"obius coefficients (Theorem~\ref{thm:shapley}) & \texttt{shapley\_eq\_sum\_mobius} \\
+Mixtures of $G(n,M)$ (Theorem~\ref{thm:gnm_mixture}) & \texttt{mixture\_representation} \\
+Forward differences and polynomial order (Theorem~\ref{thm:gnm_converse}) & \texttt{mobius\_ofCard}, \\
+ & \texttt{hasOrderAtMost\_ofCard\_iff} \\
+Pair covariance identity (Proposition~\ref{prop:exact_computation}) & \texttt{edge\_covariance} \\
+Conditional edge odds (Theorem~\ref{thm:triangle_catalysis}) & \texttt{conditional\_odds} \\
+\hline
+\end{tabular}
+\caption{Results of the paper verified in Lean, with the name of the Lean declaration (namespace \texttt{KOrderRandomGraphs}).}
+\label{tab:lean}
+\end{table}
+
+\subsection{Exact Computational Certificates}
+\label{sec:scripts}
+
+The scripts in \texttt{code/paper-1} of the paper's repository certify the following by exhaustive computation.
+\begin{itemize}
+\item \texttt{orbit\_dimensions.py} enumerates every $j$-edge subset of $K_n$ for $n \le 8$ and $j \le 4$ and reduces it to a canonical form up to isomorphism. It produces the orbit counts of Table~\ref{tab:dims_small_n} and the orbit sizes of Table~\ref{tab:orbits_k3}.
+\item \texttt{exact\_checks.py} enumerates every graph on $n \le 5$ labelled vertices and checks, in exact rational arithmetic, the mixture representation and its converse, the edge marginals and covariance identity of Proposition~\ref{prop:exact_computation}, the degree-variance identity of Proposition~\ref{prop:degree_variance}, the conditional odds of Theorem~\ref{thm:triangle_catalysis} for a triangle model, and the FKG lattice condition for an attractive model. It also compares the symmetric submodularity criterion with a brute-force test of submodularity on $300$ random models with $|E| = 6$.
+\end{itemize}
+These checks cover particular instances, so they complement the proofs but do not replace them. The curves of Figure~\ref{fig:mixture_k3} are computed exactly from the weights $w$ by \texttt{exact\_mixture.py}, and the experiments of Section~\ref{sec:percolation_validation} are numerical illustrations, not certificates.
+
+\subsection{Results Not Formally Verified}
+
+The asymptotic results of Section~\ref{sec:phase_transitions} (Theorems~\ref{thm:lln}, \ref{thm:clt} and~\ref{thm:transfer} with their corollaries, and the sparse scaling of Section~\ref{sec:branching_process}), the mean-field analysis of Section~\ref{sec:max_entropy_degeneracy}, the multilinear Hessian results of Section~\ref{sec:hessian_curvature}, and the subgraph-count representation of Theorem~\ref{thm:canonical_orbit} with its dimension count rely on the proofs written in this paper only. Formalizing them would require a theory of graphs up to isomorphism and of limit theorems that goes beyond the present development.
 
 \section{Discussion and Conclusion}
 \label{sec:discussion_conclusion}

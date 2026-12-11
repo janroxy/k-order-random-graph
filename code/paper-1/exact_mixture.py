@@ -51,13 +51,16 @@ def coexistence_mu1():
     return brentq(gap, 1.5, 2.5, xtol=1e-10)
 
 
+def dense_mass(n, mu1):
+    """Probability that |S| >= m/2 (the dense phase) for this n and mu1."""
+    m, c = mus(n, mu1)
+    w = np.exp(K.log_edge_count_weights(m, c))
+    return w[m // 2:].sum()
+
+
 def finite_n_coexistence(n):
     """mu1 at which the dense and sparse phases carry equal mass for this n."""
-    def dense_mass(mu1):
-        m, c = mus(n, mu1)
-        w = np.exp(K.log_edge_count_weights(m, c))
-        return w[m // 2:].sum() - 0.5
-    return brentq(dense_mass, 1.0, 3.0, xtol=1e-10)
+    return brentq(lambda u: dense_mass(n, u) - 0.5, 1.0, 3.0, xtol=1e-10)
 
 
 def mus(n, mu1):
@@ -71,40 +74,58 @@ def main():
     modes = local_maxima(mu1c)
     print(f"coexistence at mu1 = {mu1c:.6f}, modes {[round(r, 4) for r, _ in modes]}")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.0, 3.3))
+    colors = ["#257de0", "#f47230", "#00b894"]  # colour plus line style: readable in print
+    fig = plt.figure(figsize=(9.6, 3.4))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.35], wspace=0.3)
+    axa = fig.add_subplot(gs[0])
+    axb = fig.add_subplot(gs[1], sharey=axa)
+    axc = fig.add_subplot(gs[2])
+
+    # (a), (b): exact law of |S|/m at n = 100, zoomed on each mode, for the
+    # three values of mu1 at which the dense phase carries mass 0.9, 0.5, 0.1.
     n = 100
     mu1n = finite_n_coexistence(n)
     print(f"equal-mass point for n = {n}: mu1 = {mu1n:.6f}")
-    for mu1, ls in zip([mu1n - 0.01, mu1n, mu1n + 0.01], [":", "-", "--"]):
+    for target, ls, col in zip([0.9, 0.5, 0.1], [":", "-", "--"], colors):
+        mu1 = brentq(lambda u: dense_mass(n, u) - target, 1.0, 3.0, xtol=1e-12)
         m, c = mus(n, mu1)
         w = np.exp(K.log_edge_count_weights(m, c))
-        ax1.plot(np.arange(m + 1) / m, w * m, ls, color="k", lw=1.1,
-                 label=fr"$\mu_1 = {mu1:.3f}$")
-    ax1.set_xlabel(r"edge density $|S|/m$")
-    ax1.set_ylabel(r"density of $|S|/m$")
-    ax1.set_title(r"$n = 100$, $\mu_2 = 0$, $\mu_3 = -12/m^2$")
-    ax1.legend(frameon=False, fontsize=8, loc="upper center")
+        for ax in (axa, axb):
+            ax.plot(np.arange(m + 1) / m, w * m, ls, color=col, lw=1.6,
+                    label=fr"$\mu_1 = {mu1:.4f}$, dense mass {target:.1f}")
+    axa.set_xlim(0.11, 0.19)
+    axb.set_xlim(0.965, 0.995)
+    for ax, title in ((axa, "(a) sparse mode"), (axb, "(b) dense mode")):
+        ax.set_title(title, fontsize=10)
+        ax.set_xlabel(r"edge density $|S|/m$")
+        ax.spines[["top", "right"]].set_visible(False)
+    axa.set_ylabel(r"density of $|S|/m$, $n = 100$")
+    axa.set_ylim(bottom=0)
+    axa.legend(frameon=False, fontsize=7, loc="upper right")
 
+    # (c): exact mean density near the jump, for n = 30, 100, 300, and its limit.
+    zoom = np.linspace(1.80, 1.92, 481)
+    for n_, ls, col in zip([30, 100, 300], [":", "--", "-."], colors):
+        means = [K.edge_count_moments(*mus(n_, x))[0] / mus(n_, x)[0] for x in zoom]
+        axc.plot(zoom, means, ls, color=col, lw=1.6, label=fr"$\mathbb{{E}}|S|/m$, $n = {n_}$")
+    axc.plot(zoom, [rho_star(x) for x in zoom], "-", color="0.55", lw=2.4, zorder=0,
+             label=r"limit $\rho^*(\mu_1)$")
+    axc.set_xlabel(r"$\mu_1$")
+    axc.set_ylabel("edge density")
+    axc.set_title(r"(c) mean density near $\mu_1^c$", fontsize=10)
+    axc.spines[["top", "right"]].set_visible(False)
+    axc.legend(frameon=False, fontsize=7, loc="lower left")
+    fig.savefig(os.path.join(FIGURES, "fig_mixture_k3.pdf"), bbox_inches="tight")
+    plt.close(fig)
+
+    # Table of exact mean densities on a wide grid (unchanged CSV output).
     grid = np.linspace(0.8, 3.0, 221)
     rows = []
-    for n, ls in zip([30, 100, 300], [":", "--", "-."]):
-        means = []
+    for n_ in [30, 100, 300]:
         for mu1 in grid:
-            m, c = mus(n, mu1)
+            m, c = mus(n_, mu1)
             mean, var = K.edge_count_moments(m, c)
-            means.append(mean / m)
-            rows.append((n, f"{mu1:.4f}", f"{mean / m:.6f}", f"{var / m:.6f}"))
-        ax2.plot(grid, means, ls, color="k", lw=1.0, label=fr"$\mathbb{{E}}|S|/m$, $n = {n}$")
-    ax2.plot(grid, [rho_star(x) for x in grid], "-", color="0.6", lw=2.0, zorder=0,
-             label=r"limit $\rho^*(\mu_1)$")
-    ax2.axvline(mu1c, color="0.75", lw=0.8)
-    ax2.set_xlabel(r"$\mu_1$")
-    ax2.set_ylabel("edge density")
-    ax2.set_title("mean density and its limit")
-    ax2.legend(frameon=False, fontsize=8, loc="center right")
-    fig.tight_layout()
-    fig.savefig(os.path.join(FIGURES, "fig_mixture_k3.pdf"))
-    plt.close(fig)
+            rows.append((n_, f"{mu1:.4f}", f"{mean / m:.6f}", f"{var / m:.6f}"))
 
     with open(os.path.join(RESULTS, "e5_mixture_k3.csv"), "w", newline="") as fh:
         wr = csv.writer(fh)
