@@ -46,8 +46,10 @@ pip install -r requirements.txt
 python run_experiments.py          # about 25 minutes; add --quick for a smoke test
 ```
 
-The script writes CSV tables to `code/paper-1/results/` and the figures to
-`papers/paper-1-k-order-foundations/figures/`.
+`run_experiments.py` writes CSV tables to `code/paper-1/results/` and the figures to
+`papers/paper-1-k-order-foundations/figures/`. In the same folder,
+`python orbit_dimensions.py` (about a minute) reproduces the exact orbit counts
+of Tables 2 and 3 of Paper 1.
 
 ## License
 

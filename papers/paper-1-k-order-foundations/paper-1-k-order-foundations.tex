@@ -73,7 +73,7 @@ For the $k$-order model the parameter dimension is that of the $S_n$-invariant m
 
 While simplicial complexes constrain interactions to downward-closed vertex subsets and ERGMs frequently face computational sampling degeneracy in partition functions, restricting the M\"obius support over $2^{E^*}$ yields a direct linear coordinate system. This ensures higher-order interactions are captured without sacrificing exact, polynomial-time game-theoretic evaluations along the main diagonal of the hypercube.
 
-The $k$-order model is closely related to ERGMs. Under vertex symmetry, a $k$-order random graph is an ERGM whose sufficient statistics are the counts of all graphs with at most $k$ edges, as in the Markov graphs of Frank and Strauss \cite{frank1986} and their later specifications \cite{snijders2006}. What the M\"obius formulation adds is a canonical, complete and linearly independent basis for this family, ordered by the number of edges, together with the exact structural results of Sections~\ref{sec:phase_transitions} and~\ref{sec:topological_blindness_sn}.
+The $k$-order model is closely related to ERGMs. Under vertex symmetry, a $k$-order random graph is an ERGM whose sufficient statistics are the counts of all graphs with at most $k$ edges, as in the Markov graphs of Frank and Strauss \cite{frank1986} and their later specifications \cite{snijders2006}. What the M\"obius formulation adds is a canonical, complete and linearly independent basis for this family, ordered by the number of edges, together with the exact structural results of Sections~\ref{sec:phase_transitions} and~\ref{sec:k_order}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %        SECTION     2     : BOOLEAN LATTICES AND SET FUNCTIONS ON EDGE SPACES
@@ -130,19 +130,20 @@ If $f(S) = \sum_{e \in S} \mu(\{e\})$, then $\exp(-f(S)) = \prod_{e \in S} e^{-\
 Thus $G(n,p)$ is the $k=1$ case: all M\"obius interaction terms of order two or more vanish.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%    SECTION    3  :  K-ORDER DEPENDENT SET FUNCTIONS AND SUPPORT COLLAPSE
+%    SECTION    3  :  K-ORDER RANDOM GRAPHS AND THEIR SYMMETRY CLASSES
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{$k$-Order Dependent Set Functions and Support Collapse}
+\section{$k$-Order Random Graphs and Their Symmetry Classes}
 \label{sec:k_order}
+This section defines $k$-order random graphs and organizes their parameterizations by symmetry. Three groups of edge permutations matter: the trivial group, the group $G_{\text{induced}} \cong S_n$ induced by relabelling vertices, and the full symmetric group $S_{E^*}$. They give three nested model classes, with $\Theta(n^{2k})$, $\mathcal{O}_k(1)$ and $k$ parameters respectively (Table~\ref{tab:symmetry_hierarchy}).
 
 \subsection{Definition of $k$-Order Support}
 \label{sec:k_support}
-To capture structured, multi-way interactions without falling into full combinatorial explosion, we restrict the granularity of the edge-space dependency. A set function $f: 2^{E^*} \to \mathbb{R}$ is said to be of \textbf{order $k$} if its M\"obius inversion $\mu$ \cite{rota1964} (as defined in Section~\ref{sec:mobius_inversion}) is supported exclusively on a subfamily $X^* \subseteq 2^{E^*}$ such that the cardinality of every interacting subset is at most $k$:
+A set function $f: 2^{E^*} \to \mathbb{R}$ is of \textbf{order $k$} if its M\"obius inversion $\mu$ \cite{rota1964} (Section~\ref{sec:mobius_inversion}) vanishes on every subset of more than $k$ edges:
 \[
-\max_{T \in X^*} |T| \le k, \quad \text{where } \mu(T) = 0 \text{ for all } T \notin X^*
+\mu(T) = 0 \quad \text{whenever } |T| > k.
 \]
-This restriction controls the parameter space, ensuring that every non-zero M\"obius coefficient corresponds precisely to an interaction among a specific collection of edges in $K_n$. Under this setting, the classical Erd\H{o}s--R\'enyi model $G(n,p)$ examined in Section~\ref{sec:degenerate_baseline} is the $k=1$ case, where non-zero M\"obius support is restricted entirely to singleton atoms.
+Every non-zero M\"obius coefficient then corresponds to an interaction among at most $k$ specific edges of $K_n$. The classical Erd\H{o}s--R\'enyi model $G(n,p)$ of Section~\ref{sec:degenerate_baseline} is the $k=1$ case, where the support consists of singletons only.
 
 \begin{definition}[$k$-Order Random Graph]
 \label{def:k_order_random_graph}
@@ -155,24 +156,179 @@ of a normalized set function $f$ of order at most $k$. Its parameters are the M\
 
 By Proposition~\ref{prop:er_baseline}, the $1$-order random graphs are exactly the independent-edge models, and $G(n,p)$ is the symmetric one among them.
 
-\subsection{Edge-Exchangeable M\"obius Support Collapse}
-\label{sec:support_collapse}
-\begin{lemma}[Edge-Exchangeable M\"obius Support Collapse]
-Let $f: 2^{E^*} \to \mathbb{R}$ be a cooperative set function over the edge Boolean lattice defined on $m = \binom{n}{2}$ edges. If $f$ is invariant under the full symmetric group of edge permutations $S_{E^*}$, then its M\"obius inversion $\mu(T)$ depends solely on the cardinality $|T|$ for all subsets $T \subseteq E^*$.
+\subsection{Invariance under a Group of Edge Permutations}
+\label{sec:group_invariance}
+A permutation $\sigma$ of $E^*$ acts on edge subsets by $\sigma(T) = \{\sigma(e) : e \in T\}$. For a subgroup $G \le S_{E^*}$, a set function $f$ is \textbf{$G$-invariant} if $f(\sigma(S)) = f(S)$ for all $\sigma \in G$ and $S \subseteq E^*$. Since each $\sigma$ preserves cardinality, the $G$-orbits on $2^{E^*}$ refine the classes of subsets of equal size. We write $\Omega_j(G)$ for the set of $G$-orbits on $j$-edge subsets.
+
+\begin{lemma}[Invariance of M\"obius Coefficients]
+\label{lem:mobius_invariance}
+Let $G \le S_{E^*}$. A set function $f$ is $G$-invariant if and only if its M\"obius inversion is: $\mu(\sigma(T)) = \mu(T)$ for all $\sigma \in G$ and $T \subseteq E^*$.
 \end{lemma}
 
 \begin{proof}
-For $\sigma \in S_{E^*}$, the inversion formula of Section~\ref{sec:mobius_inversion} and the substitution $R = \sigma(R')$ give $\mu(\sigma T) = \sum_{R' \subseteq T} (-1)^{|T \setminus R'|} f(\sigma R') = \mu(T)$. Since $S_{E^*}$ acts transitively on the subsets of each cardinality, $\mu(T)$ depends only on $|T|$.
+Let $f$ be $G$-invariant and $\sigma \in G$. The map $R' \mapsto \sigma(R')$ is a bijection from the subsets of $T$ onto the subsets of $\sigma(T)$ that preserves cardinality, so
+\[
+\mu(\sigma(T)) = \sum_{R \subseteq \sigma(T)} (-1)^{|\sigma(T) \setminus R|} f(R) = \sum_{R' \subseteq T} (-1)^{|T \setminus R'|} f(\sigma(R')) = \mu(T).
+\]
+Conversely, if $\mu$ is $G$-invariant, then $f(\sigma(S)) = \sum_{T \subseteq \sigma(S)} \mu(T) = \sum_{T' \subseteq S} \mu(\sigma(T')) = f(S)$.
 \end{proof}
 
-\noindent\textbf{Remark on Symmetry and Dimensionality:} Because $f$ is invariant under $S_{E^*}$, any two edge subsets $T, T' \in 2^{E^*}$ of identical cardinality ($|T| = |T'| = j$) share the exact same M\"obius inversion value under group action. Consequently, the subset-dependent mapping $\mu(T)$ collapses strictly to a cardinality-dependent scalar $\mu_j$. Furthermore, if the model is restricted to $k$-order dependencies such that $\mu(T) = 0$ for all $|T| > k$, a normalized $S_{E^*}$-invariant model has exactly $k$ parameters $\mu_1, \dots, \mu_k$.
-
-For comparison, a $k$-order set function with no symmetry assumption has one free coefficient per non-empty subset of size at most $k$:
+\begin{proposition}[Dimension of an Invariant Model Class]
+\label{prop:invariant_dimension}
+Let $G \le S_{E^*}$ and let $\mathcal{V}_k(G)$ be the real vector space of $G$-invariant normalized set functions of order at most $k$. The map
 \[
-\sum_{j=1}^{k} \binom{m}{j} = \Theta(n^{2k}) \quad (k \text{ fixed}),
+(\mu_{\mathcal{O}})_{\mathcal{O}} \longmapsto f, \qquad f(S) = \sum_{j=1}^{k} \sum_{\mathcal{O} \in \Omega_j(G)} \mu_{\mathcal{O}}\, N_{\mathcal{O}}(S), \qquad N_{\mathcal{O}}(S) = |\{T \in \mathcal{O} : T \subseteq S\}|,
 \]
-against $2^{m} - 1$ for an unrestricted normalized set function. The intermediate case of vertex-permutation symmetry is treated in Corollary~\ref{cor:basis_dim}.
+is a linear isomorphism from $\mathbb{R}^{\Omega_1(G) \cup \dots \cup \Omega_k(G)}$ onto $\mathcal{V}_k(G)$, so $\dim \mathcal{V}_k(G) = \sum_{j=1}^{k} |\Omega_j(G)|$. If $G \le G'$, then $\mathcal{V}_k(G') \subseteq \mathcal{V}_k(G)$.
+\end{proposition}
 
+\begin{proof}
+M\"obius inversion is a linear bijection between normalized set functions and functions $\mu$ on $2^{E^*}$ with $\mu(\emptyset) = 0$. Order at most $k$ means that $\mu$ is supported on subsets of size $1$ to $k$, and by Lemma~\ref{lem:mobius_invariance} $G$-invariance means that $\mu$ is constant on each $G$-orbit, with value $\mu_{\mathcal{O}}$ on $\mathcal{O}$. Grouping the terms of $f(S) = \sum_{T \subseteq S} \mu(T)$ by orbit gives the formula. A $G'$-invariant function is invariant under every subgroup of $G'$.
+\end{proof}
+
+The three groups of interest are nested, $\{\mathrm{id}\} \le G_{\text{induced}} \le S_{E^*}$, so their model classes are nested in the opposite order:
+\[
+\mathcal{V}_k(S_{E^*}) \subseteq \mathcal{V}_k(G_{\text{induced}}) \subseteq \mathcal{V}_k(\{\mathrm{id}\}).
+\]
+Without symmetry every subset is its own orbit, and a $k$-order set function has
+\[
+\dim \mathcal{V}_k(\{\mathrm{id}\}) = \sum_{j=1}^{k} \binom{m}{j} = \Theta(n^{2k}) \quad (k \text{ fixed})
+\]
+free coefficients, against $2^{m} - 1$ for an unrestricted normalized set function. Sections~\ref{sec:admissible_subgroup} and~\ref{sec:support_collapse} treat the two symmetric classes. For $k = 1$ they coincide, because both groups act transitively on $E^*$: the symmetric $1$-order random graph is $G(n,p)$.
+
+\subsection{Vertex Symmetry and the Subgraph-Count Representation}
+\label{sec:admissible_subgroup}
+Symmetry under relabelling the vertices is the natural requirement for a random graph model that does not distinguish vertices.
+
+\begin{definition}[Admissible Edge Permutation Subgroup]
+\label{def:g_induced}
+Let $S_n$ act on the vertex set $V = \{1, \dots, n\}$. The homomorphism $\rho: S_n \to S_{E^*}$ maps each vertex permutation $\sigma$ to the edge permutation $\rho(\sigma)(\{u,v\}) = \{\sigma(u), \sigma(v)\}$. For $n \ge 3$, $\rho$ is injective, so its image $G_{\text{induced}} = \rho(S_n) \cong S_n$, the admissible edge permutation subgroup, has order $n!$, against $m!$ for $S_{E^*}$. (For $n = 2$ there is a single edge and $G_{\text{induced}}$ is trivial.)
+\end{definition}
+
+For $T \subseteq E^*$, let $H(T)$ be the graph formed by the edges of $T$ and their endpoints. Two $j$-edge subsets lie in the same $G_{\text{induced}}$-orbit exactly when the graphs they span are isomorphic. So $\Omega_j(S_n) := \Omega_j(G_{\text{induced}})$ is in bijection with the isomorphism classes of graphs with $j$ edges, no isolated vertices and at most $n$ vertices. We write $H_{\mathcal{O}}$ for the graph of orbit $\mathcal{O}$ and $v_{\mathcal{O}}$ for its number of vertices.
+
+\begin{theorem}[Canonical $k$-Order Orbit Representation]
+\label{thm:canonical_orbit}
+Let $f: 2^{E^*} \to \mathbb{R}$ be a normalized $G_{\text{induced}}$-invariant set function of order at most $k$. Then $f$ has a unique representation
+\[
+f(S) = \sum_{j=1}^{k} \sum_{\mathcal{O} \in \Omega_j(S_n)} \mu_{\mathcal{O}}\, N_{\mathcal{O}}(S),
+\]
+where $N_{\mathcal{O}}(S)$ is the number of subgraphs of $S$ isomorphic to $H_{\mathcal{O}}$. The orbit $\mathcal{O}$ has
+\[
+|\mathcal{O}| = N_{\mathcal{O}}(E^*) = \frac{(n)_{v_{\mathcal{O}}}}{|\mathrm{Aut}(H_{\mathcal{O}})|}, \qquad (n)_v = n(n-1)\cdots(n-v+1),
+\]
+elements.
+\end{theorem}
+
+\begin{proof}
+The representation and its uniqueness are Proposition~\ref{prop:invariant_dimension} for $G = G_{\text{induced}}$, since $N_{\mathcal{O}}(S)$ counts the $T \in \mathcal{O}$ with $T \subseteq S$, that is, the copies of $H_{\mathcal{O}}$ in $S$. For the orbit size, each of the $(n)_{v_{\mathcal{O}}}$ injective maps from the vertices of $H_{\mathcal{O}}$ into $V$ gives a copy of $H_{\mathcal{O}}$ in $K_n$, and each copy arises from exactly $|\mathrm{Aut}(H_{\mathcal{O}})|$ such maps.
+\end{proof}
+
+A $G_{\text{induced}}$-invariant $k$-order random graph is therefore the exponential family whose sufficient statistics are the subgraph counts $N_{\mathcal{O}}$ of all graphs with at most $k$ edges (Section~\ref{sec:paradigm_comparison}). Table~\ref{tab:orbits_k3} lists these graphs for $k \le 3$.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{The $G_{\text{induced}}$-orbits of edge subsets with at most three edges.}
+\label{tab:orbits_k3}
+\begin{tabular}{llcccc}
+\hline
+$j$ & Orbit graph $H_{\mathcal{O}}$ & $v_{\mathcal{O}}$ & $|\mathrm{Aut}(H_{\mathcal{O}})|$ & $|\mathcal{O}|$ & $|\mathcal{O}|$ at $n = 6$ \\
+\hline
+1 & edge $K_2$ & 2 & 2 & $(n)_2/2$ & 15 \\
+\hline
+2 & wedge (path $P_3$) & 3 & 2 & $(n)_3/2$ & 60 \\
+  & two disjoint edges $2K_2$ & 4 & 8 & $(n)_4/8$ & 45 \\
+\hline
+3 & triangle $K_3$ & 3 & 6 & $(n)_3/6$ & 20 \\
+  & star $K_{1,3}$ & 4 & 6 & $(n)_4/6$ & 60 \\
+  & path $P_4$ & 4 & 2 & $(n)_4/2$ & 180 \\
+  & wedge and disjoint edge $P_3 \cup K_2$ & 5 & 4 & $(n)_5/4$ & 180 \\
+  & three disjoint edges $3K_2$ & 6 & 48 & $(n)_6/48$ & 15 \\
+\hline
+\end{tabular}
+\end{table}
+
+At $n = 6$ the orbits of each size partition the $j$-edge subsets: $60 + 45 = 105 = \binom{15}{2}$ and $20 + 60 + 180 + 180 + 15 = 455 = \binom{15}{3}$.
+
+\begin{corollary}[Basis Dimensionality]
+\label{cor:basis_dim}
+Let $g_j(n)$ be the number of isomorphism classes of graphs with $j$ edges, no isolated vertices and at most $n$ vertices. Then
+\[
+\dim \mathcal{V}_k(G_{\text{induced}}) = \sum_{j=1}^{k} g_j(n).
+\]
+A graph with $j$ edges and no isolated vertices has at most $2j$ vertices, so $g_j(n) = g_j$, the number of graphs with $j$ edges and no isolated vertices, for $n \ge 2j$. With $g_1, g_2, g_3, g_4 = 1, 2, 5, 11$ this gives $\dim \mathcal{V}_k(G_{\text{induced}}) = 1, 3, 8, 19$ for $k = 1, 2, 3, 4$ and every $n \ge 2k$, independently of $n$. Table~\ref{tab:dims_small_n} gives the values for smaller $n$.
+\end{corollary}
+
+\begin{proof}
+The first formula is Proposition~\ref{prop:invariant_dimension} with the bijection between $\Omega_j(S_n)$ and the graphs counted by $g_j(n)$. The rest follows from $v_{\mathcal{O}} \le 2j$.
+\end{proof}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{$\dim \mathcal{V}_k(G_{\text{induced}})$ for small $n$, from exhaustive enumeration of the $j$-edge subsets of $K_n$ up to isomorphism ($n \le 8$, $j \le 4$; script \texttt{code/paper-1/orbit\_dimensions.py}). The last row holds for every $n \ge 2k$ by Corollary~\ref{cor:basis_dim}.}
+\label{tab:dims_small_n}
+\begin{tabular}{lcccc}
+\hline
+$n$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ \\
+\hline
+3 & 1 & 2 & 3 & 3 \\
+4 & 1 & 3 & 6 & 8 \\
+5 & 1 & 3 & 7 & 13 \\
+6 & 1 & 3 & 8 & 17 \\
+7 & 1 & 3 & 8 & 18 \\
+$\ge 2k$ & 1 & 3 & 8 & 19 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Full Edge Symmetry and Topological Blindness}
+\label{sec:support_collapse}
+The largest symmetry group, $S_{E^*}$, ignores the vertex structure altogether.
+
+\begin{lemma}[Edge-Exchangeable M\"obius Support Collapse]
+\label{lem:support_collapse}
+If $f$ is $S_{E^*}$-invariant, then $\mu(T) = \mu_{|T|}$ depends only on $|T|$. If $f$ also has order at most $k$, then
+\[
+f(S) = \sum_{j=1}^{k} \mu_j \binom{|S|}{j},
+\]
+and $\dim \mathcal{V}_k(S_{E^*}) = k$ for $k \le m$.
+\end{lemma}
+
+\begin{proof}
+$S_{E^*}$ acts transitively on the subsets of each cardinality, so $\Omega_j(S_{E^*})$ has a single orbit, the $j$-edge subsets, and Lemma~\ref{lem:mobius_invariance} gives $\mu(T) = \mu_{|T|}$. A set $S$ contains $\binom{|S|}{j}$ subsets of size $j$, and Proposition~\ref{prop:invariant_dimension} gives the dimension.
+\end{proof}
+
+Within the vertex-symmetric class, the edge-exchangeable functions are exactly those whose orbit coefficients depend only on the number of edges: $\mu_{\mathcal{O}} = \mu_j$ for every $\mathcal{O} \in \Omega_j(S_n)$. The price of this reduction is that the model no longer sees the shape of a graph.
+
+\begin{theorem}[Topological Blindness of $S_{E^*}$ Symmetry]
+\label{thm:topological_blindness}
+A set function $f$ is $S_{E^*}$-invariant if and only if $f(S)$ depends only on $|S|$. In particular, the Gibbs measure of an $S_{E^*}$-invariant $f$ gives the same probability to any two subgraphs with the same number of edges.
+\end{theorem}
+
+\begin{proof}
+$S_{E^*}$ acts transitively on the subsets of each size, so $f(\sigma(S)) = f(S)$ for all $\sigma$ holds exactly when $f$ is constant on each size class.
+\end{proof}
+
+For example, a star $K_{1,s}$, a matching $sK_2$ and a cycle $C_s$ have the same energy and the same probability. Edge-exchangeable models are therefore an isotropic baseline: Section~\ref{sec:phase_transitions} shows that they are exact mixtures of $G(n,M)$ models, which is what makes them fully solvable. Motif effects such as triangle closure require the vertex-symmetric class. Table~\ref{tab:symmetry_hierarchy} summarizes the three classes and where each is used.
+
+\begin{table}[h!]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The symmetry hierarchy of $k$-order random graphs.}
+\label{tab:symmetry_hierarchy}
+\begin{tabular}{llll}
+\hline
+\textbf{Symmetry} & \textbf{Parameters} & \textbf{Energy $f(S)$} & \textbf{Used in} \\
+\hline
+none & $\sum_{j \le k} \binom{m}{j} = \Theta(n^{2k})$ & $\sum_{T \subseteq S} \mu(T)$ & Sections~\ref{sec:submodularity_fkg}, \ref{sec:max_entropy_derivation}, Theorem~\ref{thm:shapley} \\
+$G_{\text{induced}} \cong S_n$ & $1, 3, 8, 19$ ($k \le 4$, $n \ge 2k$) & $\sum_{\mathcal{O}} \mu_{\mathcal{O}} N_{\mathcal{O}}(S)$ & Sections~\ref{sec:hessian_curvature}, \ref{sec:wedge_catalysis}, \ref{sec:computational_mechanics} \\
+$S_{E^*}$ & $k$ & $\sum_{j} \mu_j \binom{|S|}{j}$ & Sections~\ref{sec:hessian_curvature}, \ref{sec:phase_transitions} \\
+\hline
+\end{tabular}
+\end{table}
 \subsection{Submodularity and FKG Lattice Correlation Bounds}
 \label{sec:submodularity_fkg}
 To characterize the global qualitative mechanics of $k$-order interaction fields over the Boolean lattice $2^{E^*}$, we establish the algebraic conditions under which $f$ exhibits diminishing marginal returns (submodularity) and satisfies FKG positive association.
@@ -185,12 +341,17 @@ f(S \cup \{e\}) - f(S) \ge f(T \cup \{e\}) - f(T)
 \end{definition}
 
 \begin{proposition}[M\"obius Characterization of Submodularity]
+\label{prop:submodular_symmetric}
 Let $f: 2^{E^*} \to \mathbb{R}$ be a $k$-order dependent set function with M\"obius inversion $\mu_f$. Under edge-exchangeable symmetry $S_{E^*}$ (where $\mu_f(R) = \mu_{|R|}$ for all $R \subseteq E^*$), $f$ is submodular if and only if the higher-order M\"obius potentials satisfy:
 \[
-\sum_{j=2}^{k} \mu_j \binom{|S|}{j-2} \le 0 \quad \forall S \subseteq E^*
+\sum_{j=2}^{k} \mu_j \binom{s}{j-2} \le 0 \quad \text{for } s = 0, 1, \dots, m-2.
 \]
 A sufficient condition for submodularity is that $\mu_j \le 0$ for all $2 \le j \le k$.
 \end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:support_collapse}, the marginal $f(S \cup \{e\}) - f(S) = \sum_{j=1}^{k} \mu_j \binom{s}{j-1}$, $e \notin S$, depends only on $s = |S|$, with $0 \le s \le m-1$. Submodularity says that this marginal is non-increasing in $s$, and by Pascal's rule its increment from $s$ to $s+1$ is $\sum_{j=2}^{k} \mu_j \binom{s}{j-2}$. If all $\mu_j \le 0$ for $j \ge 2$, every increment is non-positive.
+\end{proof}
 
 Whereas the order bound limits which subsets carry interactions ($\mu_f(R) = 0$ for $|R| > k$), submodularity constrains their signs: it requires the cumulative marginal synergies $f(T \cup \{e\}) - f(T) - f(S \cup \{e\}) + f(S) = \sum_{R \subseteq T,\, R \not\subseteq S} \mu_f(R \cup \{e\})$ to be non-positive for all $S \subseteq T$ and $e \notin T$.
 
@@ -217,37 +378,6 @@ which is precisely the definition of submodularity on $2^{E^*}$. Applying the FK
 which proves the positive association of monotone edge events under bounded M\"obius interaction fields.
 \end{proof}
 
-
-\subsection{The Canonical Representation and Uniqueness Theorem}
-\label{sec:representation_theorem}
-
-To establish $k$-order M\"obius support as a canonical coordinate system rather than an ad hoc modeling choice, we prove that any edge-space set function respecting vertex-induced topological symmetry admits a unique linear basis decomposition.
-
-\begin{theorem}[Canonical $k$-Order Orbit Representation]
-\label{thm:canonical_orbit}
-Let $f: 2^{E^*} \to \mathbb{R}$ be a set function on the Boolean lattice $2^{E^*}$ with $f(\emptyset)=0$, invariant under the vertex-induced symmetric group action $G_{\text{induced}} \cong S_n \le S_{E^*}$. If the M\"obius support of $f$ is bounded by order $k$, then $f$ admits a unique representation in the unanimity basis:
-\[
-f(S) = \sum_{j=1}^{k} \sum_{\mathcal{O} \in \Omega_j(S_n)} \mu_{\mathcal{O}} \cdot |\{ T \in \mathcal{O} : T \subseteq S \}|
-\]
-where $\Omega_j(S_n)$ denotes the set of distinct $S_n$-topological orbits of edge subgraphs of cardinality $j$, and each M\"obius orbit parameter $\mu_{\mathcal{O}} \in \mathbb{R}$ is uniquely determined.
-\end{theorem}
-
-\begin{proof}
-By standard M\"obius inversion on finite Boolean lattices \cite{rota1964}, any normalized set function $f: 2^{E^*} \to \mathbb{R}$ expands uniquely in the unanimity basis as $f(S) = \sum_{T \subseteq S} \mu(T)$. Under the induced group action of $S_n$ on $V$, two edge subsets $T, T' \subseteq E^*$ belong to the same topological orbit $\mathcal{O} \in \Omega_j(S_n)$ if and only if $\sigma(T) = T'$ for some $\sigma \in S_n$. The $S_n$-invariance of $f$ forces $\mu(T) = \mu(\sigma(T))$, meaning the M\"obius inversion is constant across every orbit $\mathcal{O}$: $\mu(T) = \mu_{\mathcal{O}}$ for all $T \in \mathcal{O}$. Bounding the support to $|T| \le k$ restricts the outer summation to $j \le k$. Uniqueness and linear independence follow directly from the properties of the lattice unanimity basis.
-\end{proof}
-
-\begin{corollary}[Basis Dimensionality]
-\label{cor:basis_dim}
-The vector space $\mathcal V_k$ of $S_n$-invariant normalized $k$-order set functions on $2^{E^*}$ has dimension
-\[
-\dim(\mathcal{V}_k) = \sum_{j=1}^{k} |\Omega_j(S_n)|,
-\]
-where $|\Omega_j(S_n)|$ is the number of non-isomorphic graphs with $j$ edges, no isolated vertices and at most $n$ vertices. For $n \ge 2k$ every such graph fits on $n$ vertices, so $|\Omega_j(S_n)| = g_j$, the number of non-isomorphic graphs with $j$ edges and no isolated vertices, and $\dim(\mathcal{V}_k)$ does not depend on $n$. With $g_1, g_2, g_3, g_4 = 1, 2, 5, 11$, this gives $\dim(\mathcal{V}_k) = 1, 3, 8, 19$ for $k = 1, 2, 3, 4$.
-\end{corollary}
-
-\begin{proof}
-By the theorem above, the orbit coefficients $\mu_{\mathcal{O}}$, $\mathcal{O} \in \Omega_j(S_n)$, $1 \le j \le k$, are free and determine $f$ uniquely. Two $j$-edge subsets lie in the same $S_n$-orbit exactly when the graphs they span (discarding isolated vertices) are isomorphic, so $\Omega_j(S_n)$ is in bijection with the isomorphism classes of graphs with $j$ edges, no isolated vertices and at most $n$ vertices. Such a graph has at most $2j \le 2k$ vertices, which gives the last statement.
-\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %       SECTION    4
@@ -438,12 +568,39 @@ which establishes $\lambda_{\text{orth}} = -h(p)$ with multiplicity $\dim(\mathb
 
 This explicit spectral decomposition connects directly to the variational free energy curvature analyzed in Section~\ref{sec:ergm_degeneracy_avoidance}: under the density scaling $|\mu_j| \le C / n^{2(j-1)}$, the uniform-direction eigenvalue remains bounded as $\lambda_{1} = (m-1)h(p) = \mathcal{O}(n^2) \cdot \mathcal{O}(n^{-2}) = \mathcal{O}(1)$, confirming that entropic regularizers control the global spectrum.
 
+Vertex symmetry determines the spectrum exactly as well, with three eigenvalues instead of two.
+
+
+\begin{proposition}[Hessian Spectrum under $G_{\text{induced}}$]
+\label{prop:hessian_vertex}
+Let $n \ge 4$ and let $f$ be $G_{\text{induced}}$-invariant of order at most $k$. For $p \in [0,1]$, let
+\[
+a(p) = \sum_{T \supseteq \{e, e'\}} \mu(T)\, p^{|T|-2} \quad (e, e' \text{ sharing a vertex}),
+\]
+\[
+b(p) = \sum_{T \supseteq \{e, e''\}} \mu(T)\, p^{|T|-2} \quad (e, e'' \text{ disjoint}),
+\]
+which do not depend on the choice of the pairs. Then $H_F(p\mathbf{1}) = a(p)\, A + b(p)\, (\mathbf{J} - \mathbf{I} - A)$, where $A$ is the adjacency matrix of the line graph of $K_n$, and its eigenvalues are
+\begin{align*}
+\lambda_1 &= 2(n-2)\, a(p) + \tbinom{n-2}{2}\, b(p) && \text{(multiplicity } 1\text{, eigenvector } \mathbf{1}), \\
+\lambda_2 &= (n-4)\, a(p) - (n-3)\, b(p) && \text{(multiplicity } n-1), \\
+\lambda_3 &= -2\, a(p) + b(p) && \text{(multiplicity } n(n-3)/2).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+By $G_{\text{induced}}$-invariance, $H_{e,e'}(p\mathbf{1}) = \sum_{T \supseteq \{e,e'\}} \mu(T) p^{|T|-2}$ depends only on the orbit of the pair $\{e, e'\}$, and $S_n$ has exactly two orbits on pairs of distinct edges: pairs sharing a vertex and disjoint pairs. The diagonal vanishes because $F$ is multilinear. The line graph of $K_n$ is strongly regular with eigenvalues $2(n-2)$, $n-4$ and $-2$, of multiplicities $1$, $n-1$ and $n(n-3)/2$, the first with eigenvector $\mathbf{1}$ \cite{bollobas2001}. On $\mathbf{1}$, $\mathbf{J} - \mathbf{I} - A$ acts as $m - 1 - 2(n-2) = \binom{n-2}{2}$; on the other two eigenspaces, $\mathbf{J}$ vanishes and $\mathbf{J} - \mathbf{I} - A$ acts as $-1 - \theta$ for the eigenvalue $\theta$ of $A$.
+\end{proof}
+
+Under full edge-exchangeability $a = b = h$, and the proposition reduces to Theorem~\ref{thm:spectral_curvature}: $\lambda_1 = (m-1)h$ and $\lambda_2 = \lambda_3 = -h$. The spectral norm $\sigma_{\max}(H_F(p\mathbf{1})) = \max_i |\lambda_i|$ is therefore known exactly. Under the normalization of Theorem~\ref{thm:mean_field_convexity} it is $\mathcal{O}(1)$. With orbit coefficients fixed independently of $n$, a pair sharing a vertex spans $3$ vertices and a disjoint pair spans $4$, so an orbit whose graph has $v$ vertices contributes at most order $n^{v-3}$ to $a$ and $n^{v-4}$ to $b$, so $\lambda_1 = \mathcal{O}(n^{v-2})$ for the largest such $v$ (at most $2k$), and this order is attained when, for example, that orbit graph is a matching and no contributions cancel.
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     SECTION    6    PHASE TRANSITIONS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Phase Transitions and Percolation Mechanics}
 \label{sec:phase_transitions}
-This section treats the $k$-order random graph $\mathbb{P}_f$ of Definition~\ref{def:k_order_random_graph}. With full edge symmetry the model is exactly a mixture of classical random graphs, which settles its giant component and degree behaviour. Motif-specific effects require the vertex-induced symmetry of Section~\ref{sec:topological_blindness_sn}.
+This section treats the $k$-order random graph $\mathbb{P}_f$ of Definition~\ref{def:k_order_random_graph}. With full edge symmetry the model is exactly a mixture of classical random graphs, which settles its giant component and degree behaviour. Motif-specific effects require the vertex-induced symmetry of Section~\ref{sec:k_order}.
 
 \subsection{Edge-Exchangeable Models as Mixtures of $G(n,M)$}
 \label{sec:branching_process}
@@ -529,80 +686,6 @@ Using $m - 1 = (n-2)(n+1)/2$, the first coefficient is $\frac{4}{n^2(n+1)}$, and
 \end{proof}
 
 Under the scaling of Proposition~\ref{prop:edge_density}, the Laplace approximation gives $\mathrm{Var}|S| \approx m\rho^*(1-\rho^*) / \big(1 + \hat{\mu}_2 \rho^*(1-\rho^*)\big)$. Attractive coupling ($\hat{\mu}_2 < 0$) therefore over-disperses the degrees and repulsive coupling ($\hat{\mu}_2 > 0$) under-disperses them.
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% 		SECTION 7
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\section{Topological Blindness and Vertex-Induced Symmetry}
-\label{sec:topological_blindness_sn}
-
-\subsection{Topological Blindness under Full Edge-Exchangeable Symmetry}
-\label{sec:topological_blindness_proof}
-While full edge-exchangeable symmetry $S_{E^*}$ guarantees polynomial-time evaluation along the main diagonal (Section~\ref{sec:gradient_mechanics}), it enforces a stringent structural limitation on the network's potential field over the Boolean lattice $2^{E^*}$.
-
-\begin{theorem}[Topological Blindness of $S_{E^*}$ Symmetry]
-\label{thm:topological_blindness}
-Let $f: 2^{E^*} \to \mathbb{R}$ be a set function whose M\"obius inversion $\mu(T)$ is invariant under the full symmetric group of edge permutations $S_{E^*}$. Then $f(S)$ depends strictly and exclusively on the cardinality $|S|$, rendering the energy landscape insensitive to local graph topology.
-\end{theorem}
-
-\begin{proof}
-Under full $S_{E^*}$ invariance, the M\"obius coefficients satisfy $\mu(T) = \mu_{|T|}$ for all subgraphs $T \subseteq E^*$. Expanding $f(S)$ via its M\"obius inversion yields:
-\[
-f(S) = \sum_{T \subseteq S} \mu(T) = \sum_{j=1}^{k} \mu_j \binom{|S|}{j}
-\]
-The evaluation depends solely on the scalar size $s = |S|$. Consequently, for any two edge subsets $S_1, S_2 \subseteq E^*$ with equal cardinality $|S_1| = |S_2| = s$, we have $f(S_1) = f(S_2)$. Thus, a star graph $K_{1,s}$, a collection of $s$ vertex-disjoint edges $s K_2$, and a Hamiltonian cycle of length $s$ are assigned identical energy levels under the potential function $f(S)$, making the Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ topologically blind.
-\end{proof}
-
-\subsection{The Admissible Permutation Subgroup $G_{\text{induced}}$}
-\label{sec:admissible_subgroup}
-To restore topological sensitivity while maintaining tractable combinatorial structures, the permutation symmetry must be refined from abstract edge permutations to permutations induced by vertex bijections.
-
-\begin{definition}[Admissible Edge Permutation Subgroup]
-Let $S_n$ be the symmetric group acting on vertex set $V = \{1, \dots, n\}$. The induced group homomorphism $\rho: S_n \to S_{E^*}$ maps each vertex permutation $\sigma \in S_n$ to an edge permutation $\tilde{\sigma} \in S_{E^*}$ defined by $\tilde{\sigma}(\{u,v\}) = \{\sigma(u), \sigma(v)\}$. For $n \ge 3$ the homomorphism $\rho$ is injective, so the image $G_{\text{induced}} = \text{Im}(\rho) \cong S_n$, the admissible edge permutation subgroup, has cardinality $|G_{\text{induced}}| = n!$. (For $n = 2$ there is a single edge and $G_{\text{induced}}$ is trivial.)
-\end{definition}
-
-Restricting M\"obius invariance to $G_{\text{induced}}$ reduces the symmetry group order from $m! = \left(\binom{n}{2}\right)!$ down to $n!$. Non-zero M\"obius coefficients $\mu(T)$ are no longer uniform across cardinality classes $|T|$, but are uniform across the topological orbits $\Omega(G_{\text{induced}})$ of subgraphs under vertex isomorphism.
-
-\subsection{Explicit Structural Orbit Accounting for Low Interaction Orders}
-\label{sec:orbit_accounting}
-Refining the symmetry group from $S_{E^*}$ to $G_{\text{induced}} \cong S_n$ splits cardinality classes into non-isomorphic topological orbits, providing distinct structural channels for graph motifs.
-
-\begin{proposition}[Orbit Breakdown for $k=2$ and $k=3$]
-\label{prop:orbit_breakdown}
-Under vertex-induced $S_n$-symmetry $G_{\text{induced}}$:
-\begin{enumerate}
-    \item \textbf{Order $k=2$ (2 Orbits):} The $\binom{m}{2}$ edge pairs decompose into:
-    \begin{itemize}
-        \item \emph{Wedge Orbit ($\mathcal{O}_{\text{wedge}}$):} Pairs sharing a single vertex ($e_1 \cap e_2 \neq \emptyset$). Exact count: $n \binom{n-1}{2} = \frac{1}{2} n (n-1)(n-2)$.
-        \item \emph{Disjoint Orbit ($\mathcal{O}_{\text{disjoint}}$):} Vertex-disjoint pairs ($e_1 \cap e_2 = \emptyset$). Exact count: $3 \binom{n}{4} = \frac{1}{8} n (n-1)(n-2)(n-3)$.
-    \end{itemize}
-    \item \textbf{Order $k=3$ (5 Orbits):} The $\binom{m}{3}$ edge triplets decompose into exactly 5 distinct graph isomorphism classes:
-    \begin{itemize}
-        \item \emph{Triangle Orbit ($K_3$):} Closed 3-cycles. Exact count: $\binom{n}{3} = \frac{1}{6} n(n-1)(n-2)$.
-        \item \emph{3-Star Orbit ($K_{1,3}$):} Three edges sharing a central vertex. Exact count: $n \binom{n-1}{3} = \frac{1}{6} n(n-1)(n-2)(n-3)$.
-        \item \emph{Path Orbit ($P_4$):} Simple paths of length 3. Exact count: $12 \binom{n}{4} = \frac{1}{2} n(n-1)(n-2)(n-3)$.
-        \item \emph{Wedge + Disjoint Edge Orbit ($\mathcal{O}_{\text{wedge}+K_2}$):} A 2-edge wedge plus an independent edge. Exact count: $\frac{1}{4} n(n-1)(n-2)(n-3)(n-4)$.
-        \item \emph{3-Disjoint Edges Orbit ($3K_2$):} Three mutually vertex-disjoint edges. Exact count: $15 \binom{n}{6} = \frac{1}{48} n(n-1)(n-2)(n-3)(n-4)(n-5)$.
-    \end{itemize}
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-Counting for $k=2$ follows from vertex choices: a wedge requires selecting 1 central vertex and 2 incident neighbors, giving $n \binom{n-1}{2}$. Disjoint pairs require choosing 4 vertices and selecting 1 of 3 perfect matchings, giving $3\binom{n}{4}$. Summing yields $\frac{n(n-1)(n-2)(n+1)}{8} = \binom{m}{2}$.
-
-For $k=3$, counting each isomorphism class on $n$ vertices gives:
-\begin{align*}
-|K_3| &= \binom{n}{3}, \quad |K_{1,3}| = n \binom{n-1}{3}, \quad |P_4| = 12 \binom{n}{4}, \\
-|\mathcal{O}_{\text{wedge}+K_2}| &= \frac{n(n-1)(n-2)}{2} \binom{n-3}{2}, \quad |3K_2| = 15 \binom{n}{6}
-\end{align*}
-On $n=6$ vertices, substituting these yields $20 + 60 + 180 + 180 + 15 = 455 = \binom{15}{3} = \binom{m}{3}$, verifying that the orbit decomposition forms a complete partition of edge triplets.
-\end{proof}
-
-\subsection{Two-Tier Symmetry Hierarchy}
-\label{sec:two_tier_hierarchy}
-The full edge-exchangeable formulation $S_{E^*}$ serves as an isotropic mean-field baseline for macro-scale phase boundaries and continuous gradient bounds (Section~\ref{sec:phase_transitions}). Restricting M\"obius support to $G_{\text{induced}} \cong S_n$ orbits introduces local geometric sensitivity, allowing the model to explicitly weight structural features (such as triangles and star motifs) with a parameter count that does not grow with $n$ (Corollary~\ref{cor:basis_dim}).
 
 
 %		SECTION 8
@@ -749,11 +832,7 @@ From the perspective of cooperative network games, restricting interaction field
 The gradient of the multilinear extension defines the multilinear marginal index $\mathcal{M}_e(p) = \frac{\partial F}{\partial x_e}(p \mathbf{1})$, the expected energy change from adding $e$ when the other edges are independent with probability $p$. Under either symmetry it takes the same value on every edge. For non-symmetric $k$-order models it becomes an edge-level centrality that decomposes into contributions of the motifs containing $e$, linking game-theoretic cost sharing to local motif geometry.
 
 \subsection{Symmetry Hierarchy and Physical Phase Boundaries}
-Our analysis highlights a crucial distinction within the symmetry hierarchy:
-\begin{enumerate}
-    \item \textbf{Full Edge-Exchangeability ($S_{E^*}$):} Serves as an isotropic mean-field baseline. While computationally minimal, it is topologically blind, assigning identical energy weights to star graphs, collections of disjoint edges, and cycles of matching size.
-    \item \textbf{Vertex-Induced Subgroup ($G_{\text{induced}} \cong S_n$):} Restores geometric sensitivity by partitioning cardinality classes into topological isomorphism orbits (such as wedges, disjoint edge pairs, and triangles).
-\end{enumerate}
+The symmetry hierarchy of Section~\ref{sec:k_order} (Table~\ref{tab:symmetry_hierarchy}) separates what the two symmetric classes can express. Full edge-exchangeability is an isotropic baseline that is topologically blind (Theorem~\ref{thm:topological_blindness}). Vertex symmetry restores sensitivity to shape through the subgraph counts of Theorem~\ref{thm:canonical_orbit}, with a number of parameters that does not grow with $n$.
 Under full edge-exchangeability the model is an exact mixture of $G(n,M)$ models (Theorem~\ref{thm:gnm_mixture}): M\"obius coupling leaves the percolation threshold in the mean degree at $c = 1$, changes the relation between the coefficients and the edge density, and modulates the degree variance through the variance of the edge count. Motif-specific effects such as triangle catalysis (Theorem~\ref{thm:triangle_catalysis}) require the vertex-induced symmetry, where an attractive triangle coefficient $\mu_{K_3} < 0$ multiplies the odds of each triangle-closing edge by $e^{|\mu_{K_3}|}$. The experiments of Section~\ref{sec:computational_mechanics} add a caution: with unscaled triangle coefficients the sparse, clustered states are only metastable, so motif effects at sparse densities depend on how the coefficients are scaled with $n$.
 
 \subsection{Future Research Horizons}
@@ -768,37 +847,12 @@ Several promising directions emerge from this foundational framework:
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \appendix
-\section{Appendix: Spectral Structure and Open Questions}
+\section{Appendix: Open Questions}
 \label{sec:appendix_conjectures}
 
-This appendix records an exact spectral result for vertex-invariant models and two open questions that the results of Sections~\ref{sec:phase_transitions} and~\ref{sec:computational_mechanics} leave.
+This appendix records two open questions that the results of Sections~\ref{sec:phase_transitions} and~\ref{sec:computational_mechanics} leave.
 
-\subsection{A.1: The Hessian Spectrum under Vertex Symmetry}
-
-\begin{proposition}[Hessian Spectrum under $G_{\text{induced}}$]
-\label{conj:spectral_tightness}
-Let $n \ge 4$ and let $f$ be $G_{\text{induced}}$-invariant of order at most $k$. For $p \in [0,1]$, let
-\[
-a(p) = \sum_{T \supseteq \{e, e'\}} \mu(T)\, p^{|T|-2} \quad (e, e' \text{ sharing a vertex}),
-\]
-\[
-b(p) = \sum_{T \supseteq \{e, e''\}} \mu(T)\, p^{|T|-2} \quad (e, e'' \text{ disjoint}),
-\]
-which do not depend on the choice of the pairs. Then $H_F(p\mathbf{1}) = a(p)\, A + b(p)\, (\mathbf{J} - \mathbf{I} - A)$, where $A$ is the adjacency matrix of the line graph of $K_n$, and its eigenvalues are
-\begin{align*}
-\lambda_1 &= 2(n-2)\, a(p) + \tbinom{n-2}{2}\, b(p) && \text{(multiplicity } 1\text{, eigenvector } \mathbf{1}), \\
-\lambda_2 &= (n-4)\, a(p) - (n-3)\, b(p) && \text{(multiplicity } n-1), \\
-\lambda_3 &= -2\, a(p) + b(p) && \text{(multiplicity } n(n-3)/2).
-\end{align*}
-\end{proposition}
-
-\begin{proof}
-By $G_{\text{induced}}$-invariance, $H_{e,e'}(p\mathbf{1}) = \sum_{T \supseteq \{e,e'\}} \mu(T) p^{|T|-2}$ depends only on the orbit of the pair $\{e, e'\}$, and $S_n$ has exactly two orbits on pairs of distinct edges: pairs sharing a vertex and disjoint pairs. The diagonal vanishes because $F$ is multilinear. The line graph of $K_n$ is strongly regular with eigenvalues $2(n-2)$, $n-4$ and $-2$, of multiplicities $1$, $n-1$ and $n(n-3)/2$, the first with eigenvector $\mathbf{1}$ \cite{bollobas2001}. On $\mathbf{1}$, $\mathbf{J} - \mathbf{I} - A$ acts as $m - 1 - 2(n-2) = \binom{n-2}{2}$; on the other two eigenspaces, $\mathbf{J}$ vanishes and $\mathbf{J} - \mathbf{I} - A$ acts as $-1 - \theta$ for the eigenvalue $\theta$ of $A$.
-\end{proof}
-
-Under full edge-exchangeability $a = b = h$, and the proposition reduces to Theorem~\ref{thm:spectral_curvature}: $\lambda_1 = (m-1)h$ and $\lambda_2 = \lambda_3 = -h$. The spectral norm $\sigma_{\max}(H_F(p\mathbf{1})) = \max_i |\lambda_i|$ is therefore known exactly. Under the normalization of Theorem~\ref{thm:mean_field_convexity} it is $\mathcal{O}(1)$. With orbit coefficients fixed independently of $n$, a pair sharing a vertex spans $3$ vertices and a disjoint pair spans $4$, so an orbit whose graph has $v$ vertices contributes at most order $n^{v-3}$ to $a$ and $n^{v-4}$ to $b$, so $\lambda_1 = \mathcal{O}(n^{v-2})$ for the largest such $v$ (at most $2k$), and this order is attained when, for example, that orbit graph is a matching and no contributions cancel.
-
-\subsection{A.2: Complexity of the Partition Function}
+\subsection{A.1: Complexity of the Partition Function}
 Under either symmetry the Shapley value is the closed form $f(E^*)/m$ (Corollary~\ref{cor:shapley_symmetric}), so its computation poses no complexity question. For edge-exchangeable models the partition function is also easy: $Z_f$ is a single sum of $m+1$ terms (Theorem~\ref{thm:gnm_mixture}). The open problem is the vertex-invariant case.
 
 \begin{conjecture}[Partition Function of Vertex-Invariant Models]
@@ -808,7 +862,7 @@ For fixed $k \ge 3$, computing $Z_f$, or the edge marginal $\mathbb{P}_f(e \in S
 
 A natural route to the first part is a reduction from subgraph counting, since $Z_f$ is a generating function for the joint counts of all graphs with at most $k$ edges. The second part is suggested by rapid mixing of Glauber dynamics for weakly coupled exponential random graph models \cite{bhamidi2011}.
 
-\subsection{A.3: Discontinuous Percolation}
+\subsection{A.2: Discontinuous Percolation}
 For edge-exchangeable models the question of an explosive giant component is settled. By Corollary~\ref{prop:shifted_percolation}, whenever the mean degree concentrates, $|C_{\max}|/n$ is the continuous function $\beta(c)$. The only discontinuity is the density jump of Proposition~\ref{prop:edge_density} for $\hat{\mu}_2 < -4$, which occurs between dense states that both contain a giant component of size $(1 - o(1))n$. A sparse attractive coupling of order $1/n$ is degenerate (Section~\ref{sec:branching_process}). This is consistent with the theorem that Achlioptas-type explosive percolation processes have a continuous transition \cite{riordan2011}.
 
 \begin{conjecture}[Continuity of the Giant Component]
