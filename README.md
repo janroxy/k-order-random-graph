@@ -50,6 +50,9 @@ python run_experiments.py          # about 25 minutes; add --quick for a smoke t
 `papers/paper-1-k-order-foundations/figures/`. In the same folder,
 `python orbit_dimensions.py` (about a minute) reproduces the exact orbit counts
 of Tables 2 and 3 of Paper 1.
+`python exact_mixture.py` (seconds) computes the exact edge-count laws of Figure 1, and
+`python exact_checks.py` verifies the finite identities of Sections 3 and 6 in exact
+rational arithmetic over all graphs with at most 5 vertices.
 
 ## License
 

@@ -358,6 +358,7 @@ By Lemma~\ref{lem:support_collapse}, the marginal $f(S \cup \{e\}) - f(S) = \sum
 Whereas the order bound limits which subsets carry interactions ($\mu_f(R) = 0$ for $|R| > k$), submodularity constrains their signs: it requires the cumulative marginal synergies $f(T \cup \{e\}) - f(T) - f(S \cup \{e\}) + f(S) = \sum_{R \subseteq T,\, R \not\subseteq S} \mu_f(R \cup \{e\})$ to be non-positive for all $S \subseteq T$ and $e \notin T$.
 
 \begin{theorem}[FKG Monotone Correlation Bounds]
+\label{thm:fkg}
 Let $f: 2^{E^*} \to \mathbb{R}$ be a submodular set function. The induced Gibbs probability measure $\mathbb{P}(S) \propto \exp(-f(S))$ satisfies the FKG (Fortuin--Kasteleyn--Ginibre) lattice inequality \cite{fortuin1971}. Consequently, for any two monotonically increasing graph properties $\mathcal{A}, \mathcal{B} \subseteq 2^{E^*}$ (i.e., monotone families of edge subsets, such as connectivity or giant component emergence):
 \[
 \mathbb{P}(\mathcal{A} \cap \mathcal{B}) \ge \mathbb{P}(\mathcal{A}) \cdot \mathbb{P}(\mathcal{B})
@@ -600,12 +601,12 @@ Under full edge-exchangeability $a = b = h$, and the proposition reduces to Theo
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     SECTION    6    PHASE TRANSITIONS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Phase Transitions and Percolation Mechanics}
+\section{Edge-Exchangeable Models: Exact Theory}
 \label{sec:phase_transitions}
-This section treats the $k$-order random graph $\mathbb{P}_f$ of Definition~\ref{def:k_order_random_graph}. With full edge symmetry the model is exactly a mixture of classical random graphs, which settles its giant component and degree behaviour. Motif-specific effects require the vertex-induced symmetry of Section~\ref{sec:k_order}.
+This section develops the exact theory of $S_{E^*}$-invariant (edge-exchangeable) $k$-order random graphs. They are precisely the mixtures of $G(n,M)$ models whose weights differ from the binomial ones by the exponential of a polynomial of degree $k$ in the edge count (Section~\ref{sec:gnm_mixtures}). Consequently they can be computed and sampled exactly (Section~\ref{sec:exact_computation}), their edge density obeys a law of large numbers and a central limit theorem whose limit is the mean-field equation (Section~\ref{sec:lln_clt}), and every threshold result for $G(n,M)$ transfers to them (Section~\ref{sec:transfer}). Section~\ref{sec:branching_process} treats sparse scalings. Motif-specific effects require the vertex-induced symmetry of Section~\ref{sec:k_order} and are treated in Section~\ref{sec:wedge_catalysis}.
 
-\subsection{Edge-Exchangeable Models as Mixtures of $G(n,M)$}
-\label{sec:branching_process}
+\subsection{Mixtures of $G(n,M)$}
+\label{sec:gnm_mixtures}
 
 \begin{theorem}[Mixture Representation]
 \label{thm:gnm_mixture}
@@ -617,7 +618,140 @@ and, conditional on $|S| = s$, the graph $S$ is uniformly distributed over the $
 \end{theorem}
 
 \begin{proof}
-By Theorem~\ref{thm:topological_blindness}, $f(S) = \sum_{j=1}^{k} \mu_j \binom{|S|}{j}$, so $\mathbb{P}_f(S)$ depends on $S$ only through $|S|$. Summing over the $\binom{m}{s}$ subgraphs with $s$ edges gives $w(s)$, and all of them are equally likely given $|S| = s$.
+By Lemma~\ref{lem:support_collapse}, $f(S) = \sum_{j=1}^{k} \mu_j \binom{|S|}{j}$, so $\mathbb{P}_f(S)$ depends on $S$ only through $|S|$. Summing over the $\binom{m}{s}$ subgraphs with $s$ edges gives $w(s)$, and all of them are equally likely given $|S| = s$.
+\end{proof}
+
+The converse identifies the edge-exchangeable $k$-order random graphs among all mixtures of $G(n,M)$.
+
+\begin{theorem}[Characterization of Edge-Exchangeable Models]
+\label{thm:gnm_converse}
+Let $\mathbb{P}$ be a probability measure on $2^{E^*}$ with $\mathbb{P}(S) > 0$ for every $S$. Then $\mathbb{P}$ is $S_{E^*}$-invariant if and only if it is a mixture of the models $G(n,M)$, $M = 0, \dots, m$, with weights $w(s) > 0$. In that case $\mathbb{P} = \mathbb{P}_f$ with $f(S) = \varphi(|S|)$, where
+\[
+\varphi(s) = \log w(0) - \log \frac{w(s)}{\binom{m}{s}}, \qquad s = 0, 1, \dots, m,
+\]
+and the M\"obius coefficients of $f$ are the forward differences of $\varphi$ at $0$:
+\[
+\mu(T) = \Delta^{|T|} \varphi(0), \qquad \Delta^{j} \varphi(0) = \sum_{i=0}^{j} (-1)^{j-i} \binom{j}{i} \varphi(i).
+\]
+In particular, $f$ has order at most $k$ if and only if $\varphi$ coincides on $\{0, 1, \dots, m\}$ with a polynomial of degree at most $k$, and then $\varphi(s) = \sum_{j=1}^{k} \mu_j \binom{s}{j}$.
+\end{theorem}
+
+\begin{proof}
+If $\mathbb{P}$ is $S_{E^*}$-invariant, it is constant on each class of subsets of equal size, because $S_{E^*}$ acts transitively on each class. So $\mathbb{P}$ is uniform given $|S| = s$, which is the mixture property with $w(s) = \mathbb{P}(|S| = s)$. Conversely, a mixture of $G(n,M)$ models gives $\mathbb{P}(S) = w(|S|) / \binom{m}{|S|}$, which is invariant. By Section~\ref{sec:gibbs_definition}, $\mathbb{P} = \mathbb{P}_f$ for $f(S) = \log \mathbb{P}(\emptyset) - \log \mathbb{P}(S) = \varphi(|S|)$. For $|T| = j$, the inversion formula gives $\mu(T) = \sum_{R \subseteq T} (-1)^{|T \setminus R|} \varphi(|R|) = \sum_{i=0}^{j} \binom{j}{i} (-1)^{j-i} \varphi(i) = \Delta^j \varphi(0)$. Grouping $f(S) = \sum_{T \subseteq S} \mu(T)$ by $|T|$ gives Newton's forward-difference formula $\varphi(s) = \sum_{j=0}^{s} \binom{s}{j} \Delta^j \varphi(0)$ for $0 \le s \le m$. If $\Delta^j \varphi(0) = 0$ for all $j > k$, this is a polynomial of degree at most $k$ in $s$. Conversely, if $\varphi = q$ on $\{0, \dots, m\}$ for a polynomial $q$ of degree at most $k$, then $\Delta^j \varphi(0) = \Delta^j q(0) = 0$ for $k < j \le m$, since $\Delta^j \varphi(0)$ uses only the values at $0, \dots, j$.
+\end{proof}
+
+Thus the edge-exchangeable $k$-order random graphs are exactly the mixtures of $G(n,M)$ with weights $w(s) \propto \binom{m}{s} e^{-q(s)}$ for a polynomial $q$ of degree at most $k$ with $q(0) = 0$. For $k = 1$ the weights are binomial and the mixture is $G(n,p)$, in agreement with Proposition~\ref{prop:er_baseline}.
+
+\subsection{Exact Computation and Sampling}
+\label{sec:exact_computation}
+
+\begin{proposition}[Exact Computation]
+\label{prop:exact_computation}
+In the setting of Theorem~\ref{thm:gnm_mixture}:
+\begin{enumerate}
+    \item $Z_f = \sum_{s=0}^{m} \binom{m}{s} \exp\big(-\sum_{j=1}^{k} \mu_j \binom{s}{j}\big)$ is a sum of $m+1$ terms.
+    \item Drawing $s$ from $w$ and then a uniformly random $s$-subset of $E^*$ gives an exact sample of $\mathbb{P}_f$, in $\mathcal{O}(m)$ operations once $w$ has been computed.
+    \item Every edge is present with probability $\bar{p} = \mathbb{E}|S|/m$, and every pair of distinct edges $e \neq e'$ has the same covariance
+    \[
+    \mathrm{Cov}\big(\mathbf{1}_{e \in S}, \mathbf{1}_{e' \in S}\big) = \frac{\mathrm{Var}|S| - m\bar{p}(1-\bar{p})}{m(m-1)}.
+    \]
+    Hence the edges are positively correlated if and only if $|S|$ is over-dispersed relative to $\mathrm{Bin}(m, \bar{p})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Items 1 and 2 restate Theorem~\ref{thm:gnm_mixture}. For item 3, given $|S| = s$ we have $\mathbb{P}(e \in S) = s/m$ and $\mathbb{P}(e, e' \in S) = s(s-1)/(m(m-1))$. Taking expectations, $m(m-1)\,\mathrm{Cov} = \mathbb{E}|S|^2 - \mathbb{E}|S| - \frac{m-1}{m}(\mathbb{E}|S|)^2 = \mathrm{Var}|S| + m\bar{p}^2 - m\bar{p}$.
+\end{proof}
+
+By item 2, edge-exchangeable models need no Markov chain sampling. The samplers of Section~\ref{sec:computational_mechanics} are needed only beyond edge exchangeability. If $\mu_j \le 0$ for all $j \ge 2$, then $f$ is submodular (Proposition~\ref{prop:submodular_symmetric}), so $\mathbb{P}_f$ is positively associated (Theorem~\ref{thm:fkg}), and by item 3 the edge count is over-dispersed. Attraction can only widen the law of $|S|$.
+
+\subsection{Law of Large Numbers and Central Limit Theorem}
+\label{sec:lln_clt}
+Fix $k$ and real numbers $\hat{\mu}_1, \dots, \hat{\mu}_k$, and let
+\[
+\mu_j = \frac{\hat{\mu}_j}{m^{j-1}}, \qquad j = 1, \dots, k.
+\]
+This dense scaling is of the same order as the normalization of Theorem~\ref{thm:mean_field_convexity}, since $m^{j-1} \asymp n^{2(j-1)}$. Write $\eta(\rho) = -\rho\log\rho - (1-\rho)\log(1-\rho)$, $\ell(t) = (1+e^{-t})^{-1}$, and
+\[
+g(\rho) = \eta(\rho) - \sum_{j=1}^{k} \frac{\hat{\mu}_j}{j!} \rho^j, \qquad \rho \in [0,1].
+\]
+
+\begin{theorem}[Law of Large Numbers for the Edge Density]
+\label{thm:lln}
+Let $\mathcal{M} \subset [0,1]$ be the set of global maximizers of $g$. Then $\mathcal{M} \subset (0,1)$, and for every $\delta > 0$ there is $c_\delta > 0$ with
+\[
+\mathbb{P}_f\big(\mathrm{dist}(|S|/m, \mathcal{M}) \ge \delta\big) \le e^{-c_\delta m} \quad \text{for all large } m.
+\]
+Every $\rho \in \mathcal{M}$ solves the mean-field equation
+\[
+\rho = \ell\Big(-\sum_{j=1}^{k} \frac{\hat{\mu}_j}{(j-1)!} \rho^{j-1}\Big),
+\]
+which is $\rho = \ell\big(-\frac{\partial F}{\partial x_e}(\rho\mathbf{1})\big)$ of Section~\ref{sec:gradient_mechanics} up to factors $1 + \mathcal{O}(1/m)$ in the coefficients. If $\mathcal{M} = \{\rho^*\}$, then $|S|/m \to \rho^*$ in probability. This holds in particular when
+\[
+\sum_{j=2}^{k} \frac{\hat{\mu}_j}{(j-2)!} \rho^{j-2} > -4 \quad \text{for all } \rho \in [0,1],
+\]
+because $g$ is then strictly concave.
+\end{theorem}
+
+\begin{proof}
+Let $h(s) = \log\binom{m}{s} - \sum_{j} \mu_j \binom{s}{j}$, so that $w(s) = e^{h(s)}/Z_f$. Uniformly in $0 \le s \le m$, $\log\binom{m}{s} = m\,\eta(s/m) + \mathcal{O}(\log m)$, and, since $\binom{s}{j} = s^j/j! + \mathcal{O}(s^{j-1})$, also $\mu_j \binom{s}{j} = m\,\hat{\mu}_j (s/m)^j / j! + \mathcal{O}(1)$. Hence $h(s) = m\,g(s/m) + \mathcal{O}(\log m)$ uniformly. The derivative $g'(\rho) = \log\frac{1-\rho}{\rho} - \sum_j \hat{\mu}_j \rho^{j-1}/(j-1)!$ tends to $+\infty$ at $0$ and to $-\infty$ at $1$, so the maximizers are interior and satisfy $g' = 0$, which is the mean-field equation. The gradient of Section~\ref{sec:gradient_mechanics} is $\frac{\partial F}{\partial x_e}(\rho\mathbf{1}) = \sum_j \mu_j \binom{m-1}{j-1} \rho^{j-1}$, and $\mu_j \binom{m-1}{j-1} = \frac{\hat{\mu}_j}{(j-1)!}(1 + \mathcal{O}(1/m))$. By compactness, $c := \max g - \max\{g(\rho) : \mathrm{dist}(\rho, \mathcal{M}) \ge \delta\} > 0$. Taking $s_0$ the integer nearest to $m\rho^*$ for some $\rho^* \in \mathcal{M}$ gives $Z_f \ge e^{h(s_0)} \ge e^{m \max g - \mathcal{O}(\log m)}$, while the $s$ with $\mathrm{dist}(s/m, \mathcal{M}) \ge \delta$ contribute at most
+\[
+\sum_{s:\ \mathrm{dist}(s/m, \mathcal{M}) \ge \delta} e^{h(s)} \le (m+1)\, e^{m(\max g - c) + \mathcal{O}(\log m)}.
+\]
+Their probability is therefore at most $e^{-cm + \mathcal{O}(\log m)}$. Finally, $g''(\rho) = -\frac{1}{\rho(1-\rho)} - \sum_{j \ge 2} \frac{\hat{\mu}_j}{(j-2)!} \rho^{j-2}$ and $\frac{1}{\rho(1-\rho)} \ge 4$, so the stated condition gives $g'' < 0$ on $(0,1)$.
+\end{proof}
+
+\begin{corollary}[Edge Density for $k = 2$]
+\label{prop:edge_density}
+Let $k=2$, let $\mu_1 \in \mathbb{R}$ be fixed, and let $\mu_2 = \hat{\mu}_2 / m$ with $\hat{\mu}_2 > -4$. Then $|S|/m \to \rho^*$ in probability, where $\rho^* \in (0,1)$ is the unique solution of
+\[
+\rho = \ell\big(-\mu_1 - \hat{\mu}_2 \rho\big).
+\]
+This is the mean-field equation $\rho = \ell\big(-\frac{\partial F}{\partial x_e}(\rho\mathbf{1})\big)$ of Section~\ref{sec:ergm_degeneracy_avoidance}, up to a factor $(m-1)/m$ in the coupling.
+\end{corollary}
+
+\begin{proof}
+This is Theorem~\ref{thm:lln} with $k = 2$, where the sufficient condition reads $\hat{\mu}_2 > -4$. For the last statement, $\frac{\partial F}{\partial x_e}(\rho \mathbf{1}) = \mu_1 + \mu_2 (m-1) \rho$.
+\end{proof}
+
+When $\hat{\mu}_2 < -4$ (strong attraction), $g$ need not be concave. For example, at $\mu_1 = -\hat{\mu}_2 / 2$ the function $g$ is symmetric about $\rho = \frac{1}{2}$ and has two maxima, so the edge density has two coexisting values and jumps as $\mu_1$ crosses this point (a first-order transition in the density). More generally, whenever $\mathcal{M} = \{\rho_1, \rho_2\}$ has two points, Theorem~\ref{thm:lln} shows that the model is asymptotically supported on two dense phases of $G(n,M)$ type. Figure~\ref{fig:mixture_k3} shows a third-order example, with $\mu_2 = 0$ and an attractive coefficient $\hat{\mu}_3 = -12$. Here $g$ has two local maxima for $\mu_1$ between about $1.36$ and $2.66$, and they are equal at $\mu_1^c \approx 1.8686$, with $\mathcal{M} = \{0.150, 0.980\}$. All curves in the figure are computed exactly from $w$ (script \texttt{code/paper-1/exact\_mixture.py}). The mean density at $n = 30$, $100$ and $300$ already follows the limit $\rho^*(\mu_1)$ and its jump at $\mu_1^c$.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_mixture_k3.pdf}
+\caption{An edge-exchangeable model with $k = 3$, $\mu_2 = 0$ and $\mu_3 = -12/m^2$. Left: exact law of $|S|/m$ for $n = 100$ near the point where the sparse and dense phases carry equal mass. Right: exact mean density $\mathbb{E}|S|/m$ for $n = 30, 100, 300$ and the limit $\rho^*(\mu_1)$ of Theorem~\ref{thm:lln}; the vertical line marks $\mu_1^c$.}
+\label{fig:mixture_k3}
+\end{figure}
+
+\begin{theorem}[Central Limit Theorem for the Edge Count]
+\label{thm:clt}
+In the setting of Theorem~\ref{thm:lln}, suppose $\mathcal{M} = \{\rho^*\}$ and $g''(\rho^*) < 0$, and let
+\[
+\frac{1}{\sigma^2} = -g''(\rho^*) = \frac{1}{\rho^*(1-\rho^*)} + \sum_{j=2}^{k} \frac{\hat{\mu}_j}{(j-2)!} (\rho^*)^{j-2}.
+\]
+Then $\mathbb{E}|S|/m \to \rho^*$, and $(|S| - \mathbb{E}|S|)/\sqrt{m}$ converges in distribution to $N(0, \sigma^2)$, with convergence of all moments. In particular $\mathrm{Var}|S|/m \to \sigma^2$, and $m\,\mathrm{Cov}(\mathbf{1}_{e \in S}, \mathbf{1}_{e' \in S}) \to \sigma^2 - \rho^*(1-\rho^*)$ for $e \neq e'$.
+\end{theorem}
+
+\begin{proof}
+With $h$ as in the proof of Theorem~\ref{thm:lln}, the second differences are exact: $h(s+1) - 2h(s) + h(s-1) = \log\frac{s(m-s)}{(s+1)(m-s+1)} - \sum_{j \ge 2} \mu_j \binom{s-1}{j-2}$. For $s/m$ in a compact subset of $(0,1)$ this equals $g''(s/m)/m + \mathcal{O}(1/m^2)$ uniformly. Choose $\delta > 0$ with $g'' \le g''(\rho^*)/2$ on $[\rho^* - \delta, \rho^* + \delta]$. On $I = [m(\rho^* - \delta), m(\rho^* + \delta)]$ the sequence $h$ is then concave with second differences at most $-c/m$, $c > 0$. Let $s_0$ maximize $h$ on $I$. By Theorem~\ref{thm:lln}, the mass outside $I$ is exponentially small, and $s_0/m \to \rho^*$ because $\delta$ is arbitrary. Concavity gives $|h(s_0 + 1) - h(s_0)| = \mathcal{O}(1/m)$, hence $h(s_0 + x\sqrt{m}) - h(s_0) = -x^2/(2\sigma^2) + o(1)$ uniformly for $x$ in compact sets, and $h(s) - h(s_0) \le -c(s - s_0)^2/(2m) + \mathcal{O}(|s - s_0|/m)$ on $I$. The first estimate gives convergence of the law of $(|S| - s_0)/\sqrt{m}$ to $N(0, \sigma^2)$ (a Riemann sum for the Gaussian density). The second, together with the exponential bound outside $I$, gives uniformly bounded moments of every order, hence convergence of all moments. In particular $\mathbb{E}|S| - s_0 = o(\sqrt{m})$, which allows recentring at $\mathbb{E}|S|$. The covariance limit follows from Proposition~\ref{prop:exact_computation}, item 3.
+\end{proof}
+
+For $G(n,p)$, $\sigma^2 = \rho^*(1-\rho^*)$ is the binomial value. Attractive higher-order coefficients, which make the sum in the formula for $1/\sigma^2$ negative, increase the fluctuations of the edge count and correlate the edges positively. Repulsive ones decrease the fluctuations and correlate the edges negatively.
+
+\subsection{Transfer of Graph Properties}
+\label{sec:transfer}
+Because $\mathbb{P}_f$ is a mixture of $G(n,M)$ models, threshold results for $G(n,M)$ transfer to edge-exchangeable models, averaged over the law of the edge count.
+
+\begin{theorem}[Transfer Principle]
+\label{thm:transfer}
+For each $n$, let $\mathbb{P}_f$ be as in Theorem~\ref{thm:gnm_mixture} and let $\mathcal{A}_n$ be an increasing graph property on $n$ vertices. Let $M_n: \mathbb{R} \to \{0, \dots, m\}$ be non-decreasing and suppose that $\mathbb{P}(G(n, M_n(x)) \in \mathcal{A}_n) \to \varphi(x)$ for every $x$, with $\varphi$ continuous. Suppose further that the rescaled edge count converges in law to a random variable $X$, in the sense that $\mathbb{P}_f(|S| \le M_n(x)) \to \mathbb{P}(X \le x)$ at every continuity point $x$ of the distribution function of $X$. Then
+\[
+\mathbb{P}_f(S \in \mathcal{A}_n) \to \mathbb{E}\,\varphi(X).
+\]
+\end{theorem}
+
+\begin{proof}
+Adding a uniformly random new edge to $G(n,s)$ gives $G(n,s+1)$, so $s \mapsto a_n(s) := \mathbb{P}(G(n,s) \in \mathcal{A}_n)$ is non-decreasing, and so is $\varphi$. By Theorem~\ref{thm:gnm_mixture}, $\mathbb{P}_f(S \in \mathcal{A}_n) = \sum_{s} w(s)\, a_n(s)$. Fix $\varepsilon > 0$ and continuity points $x_0 < \dots < x_r$ of the distribution function $F$ of $X$, with $F(x_0) < \varepsilon$, $1 - F(x_r) < \varepsilon$ and $\varphi(x_i) - \varphi(x_{i-1}) < \varepsilon$. Split the sum into $s \le M_n(x_0)$, the bands $M_n(x_{i-1}) < s \le M_n(x_i)$, and $s > M_n(x_r)$. On the $i$-th band, $a_n(M_n(x_{i-1})) \le a_n(s) \le a_n(M_n(x_i))$. Letting $n \to \infty$, the sum is at least $\sum_i (F(x_i) - F(x_{i-1}))\varphi(x_{i-1}) - \varepsilon$ and at most $\sum_i (F(x_i) - F(x_{i-1}))\varphi(x_i) + 2\varepsilon$ in the limit. Both bounds are within $3\varepsilon$ of $\mathbb{E}\,\varphi(X)$, because $0 \le \varphi \le 1$ and $\varphi$ varies by less than $\varepsilon$ on each band.
 \end{proof}
 
 \begin{corollary}[Giant Component]
@@ -629,24 +763,27 @@ In the setting of Theorem~\ref{thm:gnm_mixture}, suppose the mean degree $2|S|/n
 Conditional on $|S| = s$, the graph is $G(n,s)$, for which $|C_{\max}|/n \to \beta(c)$ whenever $2s/n \to c$ \cite{erdos1959,bollobas2001}. Since $|C_{\max}|$ is monotone in the edge set, $G(n,s)$ can be coupled between $G(n, s_-)$ and $G(n, s_+)$ with $2 s_\pm / n \to c \pm \varepsilon$; letting $\varepsilon \to 0$ and using continuity of $\beta$ gives the claim.
 \end{proof}
 
-Thus, under full edge-exchangeability, M\"obius coupling cannot move the percolation threshold expressed in the mean degree. It acts only through the law of the edge count, that is, through the relation between the coefficients $\mu_j$ and the edge density. For $k=2$ this relation is explicit.
-
-\begin{proposition}[Edge Density]
-\label{prop:edge_density}
-Let $k=2$, let $\mu_1 \in \mathbb{R}$ be fixed, and let $\mu_2 = \hat{\mu}_2 / m$ with $\hat{\mu}_2 > -4$. Write $\eta(\rho) = -\rho\log\rho - (1-\rho)\log(1-\rho)$ and $\ell(t) = (1+e^{-t})^{-1}$. Then $|S|/m \to \rho^*$ in probability, where $\rho^* \in (0,1)$ is the unique solution of
+\begin{corollary}[Connectivity]
+\label{cor:connectivity}
+In the setting of Theorem~\ref{thm:gnm_mixture}, suppose $2|S|/n - \log n$ converges in law to a random variable $X$. Then
 \[
-\rho = \ell\big(-\mu_1 - \hat{\mu}_2 \rho\big).
+\mathbb{P}_f(S \text{ is connected}) \to \mathbb{E}\big[\exp(-e^{-X})\big].
 \]
-This is the mean-field equation $\rho = \ell\big(-\frac{\partial F}{\partial x_e}(\rho\mathbf{1})\big)$ of Section~\ref{sec:ergm_degeneracy_avoidance}, up to a factor $(m-1)/m$ in the coupling.
-\end{proposition}
+In particular, if $2|S|/n - \log n \to c$ in probability, the limit is $\exp(-e^{-c})$, as for $G(n,M)$.
+\end{corollary}
 
 \begin{proof}
-By Stirling's formula, $\log w(s) = m\, g(s/m) - \log Z_f + \mathcal{O}(\log m)$ uniformly in $s$, where $g(\rho) = \eta(\rho) - \mu_1 \rho - \hat{\mu}_2 \rho^2 / 2$. Since $g''(\rho) = -\frac{1}{\rho(1-\rho)} - \hat{\mu}_2 \le -4 - \hat{\mu}_2 < 0$, $g$ is strictly concave with a unique maximizer $\rho^* \in (0,1)$, characterized by $g'(\rho^*) = 0$, that is, $\log\frac{1-\rho^*}{\rho^*} = \mu_1 + \hat{\mu}_2 \rho^*$. For every $\delta > 0$, $\max_{|\rho - \rho^*| \ge \delta} g(\rho) < g(\rho^*)$, so $\mathbb{P}_f(\,||S|/m - \rho^*| \ge \delta) \le (m+1)\, e^{-c_\delta m + \mathcal{O}(\log m)} \to 0$ for some $c_\delta > 0$. For the last statement, $\frac{\partial F}{\partial x_e}(\rho \mathbf{1}) = \mu_1 + \mu_2 (m-1) \rho$ by Section~\ref{sec:gradient_mechanics}.
+Apply Theorem~\ref{thm:transfer} with $M_n(x) = \lfloor n(\log n + x)/2 \rfloor$ and the theorem of Erd\H{o}s and R\'enyi that $\mathbb{P}(G(n, M_n(x)) \text{ is connected}) \to \exp(-e^{-x})$ \cite{erdos1959,bollobas2001}.
 \end{proof}
 
-With $\rho^* \in (0,1)$ fixed, the mean degree is of order $n$, so these models are dense and far above the percolation threshold. Reaching the threshold requires $\rho^* \sim 1/n$, that is $\mu_1 = \log n + \mathcal{O}(1)$; then $\hat{\mu}_2 \rho^* \to 0$, and the pairwise term has no effect on the threshold at this scale. A coupling that does act near the threshold must be of order $1/n$. For instance, with a repulsive coupling $\mu_2 = \hat{\mu}_2 / n$, $\hat{\mu}_2 \ge 0$, the sequence $\log w(s)$ is concave and its mode satisfies $\log\frac{m-s}{s} = \mu_1 + \hat{\mu}_2 s / n$ up to $\mathcal{O}(1/n)$, so the critical mean degree $c = 1$ is reached at $\mu_1 \approx \log(n-2) - \hat{\mu}_2 / 2$ instead of $\log(n-2)$. The threshold in the mean degree is still $c = 1$. An attractive coupling of this size ($\hat{\mu}_2 < 0$) is degenerate: the term $|\hat{\mu}_2| s^2 / (2n)$ grows like $n^3$ at $s \approx m$, so $w$ puts almost all its mass on near-complete graphs, and a sparse mode survives only as a metastable state.
+The same argument applies to every increasing property with a known $G(n,M)$ threshold, such as the existence of a perfect matching or of a Hamilton cycle \cite{bollobas2001}. In the coexistence regime of Section~\ref{sec:lln_clt}, where $X$ has two atoms, the limit is a genuine average of the two phases.
 
-When $\hat{\mu}_2 < -4$ (strong attraction), $g$ need not be concave. For example, at $\mu_1 = -\hat{\mu}_2 / 2$ the function $g$ is symmetric about $\rho = \frac{1}{2}$ and has two maxima, so the edge density has two coexisting values and jumps as $\mu_1$ crosses this point (a first-order transition in the density).
+\subsection{Sparse Scaling}
+\label{sec:branching_process}
+By Corollary~\ref{prop:shifted_percolation}, under full edge-exchangeability M\"obius coupling cannot move the percolation threshold expressed in the mean degree. It acts only through the law of the edge count, that is, through the relation between the coefficients $\mu_j$ and the edge density. Under the dense scaling of Section~\ref{sec:lln_clt} the mean degree is of order $n$, so those models are far above the percolation threshold.
+
+Reaching the threshold requires $\rho^* \sim 1/n$, that is $\mu_1 = \log n + \mathcal{O}(1)$; then $\hat{\mu}_2 \rho^* \to 0$, and the pairwise term has no effect on the threshold at this scale. A coupling that does act near the threshold must be of order $1/n$. For instance, with a repulsive coupling $\mu_2 = \hat{\mu}_2 / n$, $\hat{\mu}_2 \ge 0$, the sequence $\log w(s)$ is concave and its mode satisfies $\log\frac{m-s}{s} = \mu_1 + \hat{\mu}_2 s / n$ up to $\mathcal{O}(1/n)$, so the critical mean degree $c = 1$ is reached at $\mu_1 \approx \log(n-2) - \hat{\mu}_2 / 2$ instead of $\log(n-2)$. The threshold in the mean degree is still $c = 1$. An attractive coupling of this size ($\hat{\mu}_2 < 0$) is degenerate: the term $|\hat{\mu}_2| s^2 / (2n)$ grows like $n^3$ at $s \approx m$, so $w$ puts almost all its mass on near-complete graphs, and a sparse mode survives only as a metastable state.
+
 
 \subsection{Local Motif Effects: Exact Conditional Odds}
 \label{sec:wedge_catalysis}
@@ -687,7 +824,7 @@ Given $|S| = s$, $d_v$ counts the edges at $v$ among $s$ edges drawn without rep
 Using $m - 1 = (n-2)(n+1)/2$, the first coefficient is $\frac{4}{n^2(n+1)}$, and $\frac{4 m}{n^2(n+1)} = \frac{2(n-1)}{n(n+1)}$. Collecting terms gives $(n-1)\bar{p}(1-\bar{p}) + \big(\frac{4}{n^2} - \frac{4}{n^2(n+1)}\big)\big(\mathrm{Var}|S| - m\bar{p}(1-\bar{p})\big)$, and $\frac{4}{n^2} - \frac{4}{n^2(n+1)} = \frac{4}{n(n+1)}$.
 \end{proof}
 
-Under the scaling of Proposition~\ref{prop:edge_density}, the Laplace approximation gives $\mathrm{Var}|S| \approx m\rho^*(1-\rho^*) / \big(1 + \hat{\mu}_2 \rho^*(1-\rho^*)\big)$. Attractive coupling ($\hat{\mu}_2 < 0$) therefore over-disperses the degrees and repulsive coupling ($\hat{\mu}_2 > 0$) under-disperses them.
+Under the dense scaling of Section~\ref{sec:lln_clt}, Theorem~\ref{thm:clt} gives $\mathrm{Var}|S|/m \to \sigma^2$ and $\bar{p} \to \rho^*$, so $\mathrm{Var}(d_v) = (n-1)\bar{p}(1-\bar{p}) + 2\big(\sigma^2 - \rho^*(1-\rho^*)\big) + o(1)$. For $k = 2$, $\sigma^2 = \rho^*(1-\rho^*) / \big(1 + \hat{\mu}_2 \rho^*(1-\rho^*)\big)$. Attractive coupling ($\hat{\mu}_2 < 0$) therefore over-disperses the degrees and repulsive coupling ($\hat{\mu}_2 > 0$) under-disperses them, by an amount of order one against a binomial variance of order $n$.
 
 
 %		SECTION 8
