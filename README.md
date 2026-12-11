@@ -19,7 +19,7 @@ k-order-random-graph/
 ├── LICENSE                             # CC BY 4.0 International License
 ├── README.md
 ├── code/
-│   └── paper-1/                        # samplers and experiments behind Paper 1, Section 8
+│   └── paper-1/                        # scripts behind Paper 1 (Apache-2.0, see code/paper-1/LICENSE)
 └── papers/
     ├── paper-1-k-order-foundations/    # LaTeX source, PDF and references.bib for Paper 1
     ├── paper-2-triadic-percolation/    # LaTeX source & PDF for Paper 2
@@ -38,7 +38,7 @@ latexmk -pdf paper-1-k-order-foundations.tex
 
 ## Reproducing the numerical results
 
-The numbers and figures in Paper 1, Section 8 come from `code/paper-1`:
+The numbers and figures in Paper 1, Section 7.2 come from `code/paper-1`:
 
 ```sh
 cd code/paper-1
@@ -54,7 +54,24 @@ of Tables 2 and 3 of Paper 1.
 `python exact_checks.py` verifies the finite identities of Sections 3 and 6 in exact
 rational arithmetic over all graphs with at most 5 vertices.
 
+## Formal verification
+
+The exact finite results of Paper 1 are proved in Lean 4 with Mathlib in
+[janroxy/k-order-random-graphs-lean](https://github.com/janroxy/k-order-random-graphs-lean)
+(see Section 8 of the paper).
+
+## Citing
+
+Paper 1, its scripts and the Lean formalization are archived on Zenodo:
+[doi:10.5281/zenodo.25101146](https://doi.org/10.5281/zenodo.25101146).
+
+> G. Rossi, *k-Order Random Graphs: Interactions among Edge Subsets via Möbius Inversion
+> and Symmetry Orbits*, Version 1, December 2026. doi:10.5281/zenodo.25101146.
+
 ## License
 
-Released under the [Creative Commons Attribution 4.0 International License](LICENSE).
+The papers are released under the
+[Creative Commons Attribution 4.0 International License](LICENSE).
+The code in `code/paper-1` is released under the
+[Apache License 2.0](code/paper-1/LICENSE).
 Please give appropriate credit to Giovanni Rossi (2026).

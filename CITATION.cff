@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "k-Order Random Graphs: Interactions among Edge Subsets via Möbius Inversion and Symmetry Orbits"
+authors:
+  - family-names: Rossi
+    given-names: Giovanni
+    orcid: "https://orcid.org/0000-0001-5215-4325"
+version: "1.0"
+date-released: 2026-12-11
+doi: 10.5281/zenodo.25101146
+license: CC-BY-4.0
+repository-code: "https://github.com/janroxy/k-order-random-graph"
+type: software
