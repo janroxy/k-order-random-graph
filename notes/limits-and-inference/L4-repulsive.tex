@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\title{Limits of $k$-Order Random Graphs\\[2pt] \large Step L4: beyond the attractive regime}
+\author{Working note}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Step L3 showed that attractive models are asymptotically Erd\H{o}s--R\'enyi in cut distance. Here we ask when repulsive coefficients produce structure, that is, a non-constant maximiser $W$ of $\Phi_\beta = -T_\beta - I$. Three results. (1) Repulsion on a forest orbit never creates structure: if every repulsive orbit satisfies Sidorenko's inequality and the attractive part is not too strong, all maximisers are constant. For $k \le 3$ every orbit except the triangle is a forest. (2) The constant graphon loses local stability only through its degrees, at an explicit threshold $D(\rho) = -1/(2\rho(1-\rho))$; the same quantity $D$ governs the degree variance found in Step I3, which now gets its general form. Past this threshold the maximiser becomes a core--periphery graphon, continuously. (3) Repulsive triangles cannot destabilise the constant graphon locally, but they break symmetry discontinuously: above a threshold the maximiser is close to complete bipartite. Numerical optimisation over two-block graphons and seeded Glauber dynamics confirm both transitions.
+\end{abstract}
+
+\section{Setting}
+
+As in Steps L1--L3, $\Phi_\beta(W) = -T_\beta(W) - I(W)$ with $T_\beta(W) = \sum_O \frac{\beta_O}{|\Aut O|}t(O,W)$ and $I(W) = \iint I(W)$, $I(u) = \frac12 u\log u + \frac12(1-u)\log(1-u)$. Write $a_O = -\beta_O/|\Aut O|$, so $a_O > 0$ is attractive and $a_O < 0$ repulsive, and $\rho = t(K_2,W)$ is the edge density (the Erd\H{o}s--R\'enyi $p$ when $W$ is constant). The reduced one-variable function is $\varphi_\beta(u) = \Phi_\beta(u) = \tfrac12 g(u)$ (Step L3).
+
+\section{Forest repulsion keeps the limit Erd\H{o}s--R\'enyi}
+
+A graph $H$ is \emph{Sidorenko} if $t(H,W) \ge t(K_2,W)^{e(H)}$ for every graphon $W$. Stars and paths are Sidorenko (Jensen's inequality for stars; Blakley and Roy 1965 for paths), trees and even cycles are known to be Sidorenko (see Sidorenko 1993); for $k \le 3$ only stars, $P_4$ and disjoint unions are needed, and disjoint unions of Sidorenko graphs are Sidorenko because densities multiply. The triangle is not: $t(K_3,W) = 0$ for the complete bipartite graphon with $\rho = 1/2$. Among the orbits with at most three edges, $K_2, P_3, 2K_2, P_4, K_{1,3}, P_3\sqcup K_2, 3K_2$ are forests, hence Sidorenko; only $K_3$ is not.
+
+\begin{theorem}[Forest repulsion]\label{thm:forest}
+Let $A = \{O : e(O)\ge 2,\ a_O > 0\}$ and $R = \{O : e(O) \ge 2,\ a_O < 0\}$. Suppose every $O \in R$ is Sidorenko and
+\[
+\sum_{O \in A} a_O\, e(O)\,(e(O)-1) \le 2 .
+\]
+Then every maximiser of $\Phi_\beta$ is a constant graphon $\rho$ with $\rho \in \arg\max \varphi_\beta$, so the conclusions of Step L3 (Erd\H{o}s--R\'enyi in cut distance, phases $=$ global maximisers of Paper~1's $g$) hold.
+\end{theorem}
+
+\begin{proof}
+Let $\rho = \iint W$. For $O \in A$, H\"older's inequality (L3 note, Lemma~3) gives $a_O t(O,W) \le a_O \iint W^{e(O)}$. For $O \in R$, Sidorenko gives $a_O t(O,W) \le a_O \rho^{e(O)}$. Hence
+\[
+\Phi_\beta(W) \le a_{K_2}\rho + \sum_{O \in R} a_O \rho^{e(O)} + \iint \psi\big(W(x,y)\big), \qquad \psi(u) = \sum_{O\in A} a_O u^{e(O)} - I(u).
+\]
+Since $\psi''(u) \le \sum_A a_O e(O)(e(O)-1) - \frac{1}{2u(1-u)} \le 2 - \frac{1}{2u(1-u)} \le 0$, with equality only at $u = \frac12$, $\psi$ is strictly concave and Jensen gives $\iint\psi(W) \le \psi(\rho)$, with equality only for constant $W$. The right side is then $\varphi_\beta(\rho)$.
+\end{proof}
+
+For $R = \emptyset$ this is weaker than Step L3, which needs no bound on $A$: there the edge density is free and the pointwise argument suffices. The bound on $A$ is needed once a repulsive term fixes the density, as Section~\ref{sec:local} shows.
+
+\begin{corollary}[$k = 2$]
+For $k = 2$ every maximiser is constant if $\beta_{P_3} \ge 0$ (whatever $\beta_{2K_2}$: Jensen gives $t(P_3,W) \ge \rho^2$, and the $2K_2$ term depends on $\rho$ only), or if $\beta_{2K_2} \le 0$ (Step L3), or if $|\beta_{P_3}| \le 2$ (Theorem~\ref{thm:forest}). At $\rho = \frac12$ the constant stays locally stable down to $\beta_{P_3} = -4$ (Proposition~\ref{prop:second}), so the bound 2 is not sharp.
+\end{corollary}
+
+\section{Local stability and degree instability}\label{sec:local}
+
+\begin{proposition}[Second variation at a constant]\label{prop:second}
+Let $\rho \in (0,1)$ and $h$ a bounded symmetric function with $\iint h = 0$. Write $d_h(x) = \int h(x,y)\,dy$. Then
+\[
+\frac{d^2}{d\varepsilon^2}\Phi_\beta(\rho + \varepsilon h)\Big|_{\varepsilon=0} = -2 D(\rho) \int d_h^2 \;-\; I''(\rho)\iint h^2 ,
+\qquad
+D(\rho) = \sum_O \frac{\beta_O}{|\Aut O|}\, \rho^{e(O)-2}\, N_{P_3}(O),
+\]
+where $N_{P_3}(O)$ is the number of pairs of edges of $O$ that share a vertex. Since $\int d_h^2 \le \frac12\iint h^2$, with equality for $h(x,y) = s(x) + s(y)$, $\int s = 0$, the constant $\rho$ is a strict local maximiser among density-preserving perturbations if and only if
+\[
+D(\rho) > -\frac{1}{2\rho(1-\rho)} .
+\]
+Perturbations with $d_h = 0$ (degree-preserving) are always stable at second order.
+\end{proposition}
+
+\begin{proof}
+Expanding $t(O,\rho+\varepsilon h)$, the $\varepsilon^2$ coefficient sums, over pairs of distinct edges of $O$, $\rho^{e(O)-2}$ times $\iint\!\!\int h(x,y)h(x,z)$ for pairs sharing a vertex ($=\int d_h^2$) and $(\iint h)^2 = 0$ for disjoint pairs. So $\frac{d^2}{d\varepsilon^2} t(O,\cdot) = 2\rho^{e(O)-2}N_{P_3}(O)\int d_h^2$, and $\frac{d^2}{d\varepsilon^2}I(\rho+\varepsilon h) = I''(\rho)\iint h^2$, $I''(\rho) = 1/(2\rho(1-\rho))$. For the bound, write $h = s(x) + s(y) + r$ with $s = d_h$ and $r$ having zero row integrals; then $\iint h^2 = 2\int s^2 + \iint r^2$.
+\end{proof}
+
+Orbit by orbit, $N_{P_3}$ is: $K_2$: 0; $P_3$: 1; $2K_2$: 0; $K_3$: 3; $P_4$: 2; $K_{1,3}$: 3; $P_3 \sqcup K_2$: 1; $3K_2$: 0. So matchings never enter $D$, and for $k = 2$, $D(\rho) = \beta_{P_3}/2$: the constant is unstable exactly when $\beta_{P_3} < -1/(\rho(1-\rho))$, i.e.\ $\beta_{P_3} < -4$ at $\rho = \frac12$.
+
+\begin{remark}[The same quantity governs degree fluctuations]
+In Step I3 the degree variance for $k = 2$ was $nq/(1+\beta_{P_3}q)$, $q = \rho(1-\rho)$. In terms of $D$ this is $nq/(1 + 2qD(\rho))$, and it blows up exactly at the instability threshold of Proposition~\ref{prop:second}. The same Gaussian derivation, with the degree expansion $d_i = n\rho + \delta_i$ applied to every orbit, gives the general form: the degree variance is about $nq/(1 + 2qD(\rho))$, so the degree-variance estimator of I3 measures $b_{\mathrm{eff}} = 2D(\rho) = \beta_{P_3} + \rho\beta_{K_{1,3}} + \tfrac{\rho}{2}\beta_{P_3\sqcup K_2} + 2\rho\beta_{P_4} + \rho\beta_{K_3}$ for $k = 3$. This completes the outlook of the I3 note (which had the first three terms) and explains why the wedge and triangle statistics were so correlated in I4: triangles also act on the degrees. As in I3, this is a derivation, not a proof.
+\end{remark}
+
+\section{Two kinds of symmetry breaking}
+
+\paragraph{Core--periphery (continuous).} Take $k = 2$ with attractive wedges, $\beta_{P_3} < 0$, and repulsive disjoint pairs, $\beta_{2K_2} > 0$, with $\beta_{K_2}$ chosen so that $\rho = 1/2$ is stationary. The repulsive matching term holds the density near $1/2$, so the constant cannot escape by changing $\rho$. Maximising $\Phi_\beta$ numerically over two-block graphons (block weights $a, 1-a$, block densities $p_{11}, p_{12}, p_{22}$; 40 random starts) gives:
+
+\begin{center}
+\small
+\begin{tabular}{rcccc}
+\toprule
+$\beta_{P_3}$ & gain over best constant & $a$ & $(p_{11}, p_{12}, p_{22})$ & form \\
+\midrule
+$-3.8$ & $<10^{-15}$ & -- & -- & constant $1/2$ \\
+$-4.0$ & $<10^{-15}$ & -- & -- & constant $1/2$ \\
+$-4.2$ & $4.4\times 10^{-4}$ & 0.5 & (0.315, 0.5, 0.685) & core--periphery \\
+$-4.5$ & $2.5\times 10^{-3}$ & 0.5 & (0.224, 0.5, 0.776) & core--periphery \\
+$-5.0$ & $9.0\times 10^{-3}$ & 0.5 & (0.145, 0.5, 0.855) & core--periphery \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The results are the same for $\beta_{2K_2} = 20$ and $80$. The transition sits at $\beta_{P_3} = -4$, as Proposition~\ref{prop:second} predicts, and the block densities move away from $1/2$ continuously: a second-order transition. With $\beta_{2K_2} = 0$ (attractive regime) the optimum stays constant for every $\beta_{P_3}$ tested, down to $-6$, but at a small density, as Step L3 requires. Glauber dynamics at $n = 120$ (150 sweeps, $\beta_{2K_2} = 20$) agree: at $\beta_{P_3} = -6$ the normalised degrees spread from $0.18$ (10\% quantile) to $0.77$ (90\% quantile), against the two-block prediction of $0.15$ for a fraction $0.27$ of vertices and $0.68$ for the rest. At $\beta_{P_3} = -3$ the degree variance is $2.98\,nq$, below the Gaussian value $4\,nq$ at this distance from the threshold.
+
+\paragraph{Bipartite (discontinuous).} Take repulsive triangles, $\beta_{K_3} > 0$, with $\beta_{K_2} = -\beta_{K_3}/4$, so that $\rho = 1/2$ is stationary for the constant. By Proposition~\ref{prop:second} ($D(\rho) = \beta_{K_3}\rho/2 > 0$) the constant is always locally stable. But comparing with the complete bipartite graphon (two halves, $p_{12} = 1$, $p_{11} = p_{22} = 0$), which has $\rho = \frac12$, no triangles and zero entropy cost $I = 0$:
+\[
+\Phi_\beta(\text{bipartite}) - \Phi_\beta(\tfrac12) = \frac{\beta_{K_3}}{48} - \frac{\log 2}{2},
+\]
+so for $\beta_{K_3} > 24\log 2 \approx 16.64$ the constant is not a maximiser (exact computation). Optimisation over two-block graphons lowers the threshold to $\beta_{K_3} \approx 16.13$, where the optimum jumps from the constant to $(a; p_{11}, p_{12}, p_{22}) = (0.5;\ 0.026, 0.974, 0.026)$: a first-order transition. Glauber dynamics at $n = 60$ (150 sweeps from $G(n,\frac12)$) give triangle density $0.121$ at $\beta_{K_3} = 10$ (constant value $1/8$) and $0.000$ at $\beta_{K_3} = 30$, with all edges across the spectral bipartition.
+
+This matches the known behaviour of the edge--triangle model (Chatterjee and Diaconis 2013; Radin and Yin 2013), where a strongly negative triangle weight in their sign convention gives bipartite-like limits.
+
+\section{Summary}
+
+\begin{itemize}
+\item Only non-forest orbits (for $k \le 3$, only the triangle) can break symmetry by repulsion. Forest repulsion keeps the limit Erd\H{o}s--R\'enyi.
+\item Structure can also appear by attraction when a repulsive matching term fixes the density: degree heterogeneity (core--periphery) sets in continuously when $D(\rho) < -1/(2\rho(1-\rho))$.
+\item The quantity $D(\rho)$ links limits and inference: it is both the curvature that decides local stability (L4) and the coefficient that the degree variance measures from one graph (I3).
+\end{itemize}
+
+Open: a proof that the core--periphery maximiser has exactly two blocks; the exact triangle threshold (the two-block value $16.13$ is an upper bound, the bipartite value $16.64$ is rigorous); orbits with four or more edges, where even cycles ($C_4$) are Sidorenko and odd cycles are not.
+
+\begin{thebibliography}{9}
+\bibitem{BR65} G.~R.~Blakley and P.~Roy, A H\"older type inequality for symmetric matrices with nonnegative entries, \emph{Proc. Amer. Math. Soc.} 16 (1965), 1244--1245.
+\bibitem{CD13} S.~Chatterjee and P.~Diaconis, Estimating and understanding exponential random graph models, \emph{Ann. Statist.} 41 (2013), 2428--2461.
+\bibitem{RY13} C.~Radin and M.~Yin, Phase transitions in exponential random graphs, \emph{Ann. Appl. Probab.} 23 (2013), 2458--2471.
+\bibitem{Sid93} A.~Sidorenko, A correlation inequality for bipartite graphs, \emph{Graphs Combin.} 9 (1993), 201--204.
+\end{thebibliography}
+
+\end{document}
