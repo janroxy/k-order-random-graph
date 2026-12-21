@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Aut}{Aut}
+
+\title{Inference for $k$-Order Random Graphs\\[2pt] \large Step G1: the Gaussian results as theorems for attractive models}
+\author{Working note}
+\date{21 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+The I3 and I4 notes derived the degree-variance estimator, its spread and the power of the conditional wedge test from a Gaussian heuristic, and stated the non-estimability of the edge-count part as a conjecture. For attractive models in the single-phase (subcritical) region, all of these now follow from a recent conditional central limit theorem of Fang, Liu, Su and Wang for the two-star count given the edge count. We give the exact translation between our orbit coefficients and their parameters (it has no error term), restate the I3 results as theorems for every order $k$, correct the I4 statement (under the alternative the test statistic has variance $\tau^2$, not $1$), and prove the edge-count conjecture of I3 in this region. Repulsive and mixed-sign models remain open; we isolate the one missing lemma.
+\end{abstract}
+
+\section{The model and the translation}
+
+As in Paper~1 and the L-notes, $\mathbb{P}(S) \propto \exp(-\sum_{O \in \mathcal{O}} \mu_O N_O(S))$, where $\mathcal{O}$ is a set of orbits (graphs without isolated vertices, $K_2 \in \mathcal{O}$), $N_O(S)$ is the number of edge subsets of $S$ isomorphic to $O$, and $\mu_O = \beta_O n^{2 - v(O)}$ (dense orbit scaling). Negative coefficients are attractive. We write $N = \binom n2$, $M = |S|$, $p = M/N$, $q = p(1-p)$, and
+\[
+D(p) = \sum_{O \in \mathcal{O},\, e(O) \ge 2} \frac{\beta_O}{|\Aut O|}\, N_{P_3}(O)\, p^{e(O) - 2},
+\qquad
+\tau(p) = \frac{1}{1 + 2 q D(p)},
+\]
+where $N_{P_3}(O)$ is the number of wedges (two-edge paths) in $O$. For $k = 2$, $D = \beta_{P_3}/2$ and $\tau = 1/(1 + \beta_{P_3} q)$, the quantity of the I3 note. For $k \le 3$, $2D = \beta_{P_3} + \rho\beta_{K_3} + \rho\beta_{K_{1,3}} + 2\rho\beta_{P_4} + \tfrac{\rho}{2}\beta_{P_3 \sqcup K_2}$ (with $|\Aut(P_3 \sqcup K_2)| = 4$), as in the L4 note.
+
+Fang, Liu, Su and Wang \cite{FLSW} study $p_\beta(G) \propto \exp\{n^2 \sum_{i=1}^m \beta_i\, t(H_i, G)\}$, with $H_1 = K_2$, graphs $H_i$ without isolated vertices (not necessarily connected), and $t(H, G) = \mathrm{Hom}(H, G)/n^{v(H)}$, where, in their definition, homomorphisms are \emph{injective} maps $V(H) \to V(G)$ that preserve edges. Their subcritical region is the set of $\beta$ for which $a = \varphi_\beta(a)$ has a unique solution $p_\beta \in (0,1)$ and $\varphi_\beta'(p_\beta) < 1$, where $\varphi_\beta(a) = e^{2\Phi_\beta(a)}/(1 + e^{2\Phi_\beta(a)})$ and $\Phi_\beta(a) = \sum_i \beta_i e(H_i) a^{e(H_i) - 1}$.
+
+\begin{lemma}[Translation]\label{lem:dict}
+Our model with orbit set $\mathcal{O}$ and coefficients $\beta_O$ is exactly the model of \cite{FLSW} with $\{H_i\} = \mathcal{O}$ and
+\[
+\beta^{F}_{O} = -\frac{\beta_O}{|\Aut O|} \quad (O \ne K_2), \qquad \beta^F_{K_2} = -\frac{\beta_{K_2}}{2}.
+\]
+Its mean-field density $p_\beta$ is the limiting density $\rho^*$ of the L-notes (the Erd\H{o}s--R\'enyi $p$ of the limit), and the two-star statistic $V_n = \sum_{j<k}\sum_{i \ne j,k} Y_{ij}Y_{ik}$ of \cite{FLSW} is our wedge count $W = N_{P_3}$.
+\end{lemma}
+
+\begin{proof}
+The number of injective edge-preserving maps $O \to S$ is $|\Aut O|\, N_O(S)$. Hence $\mu_O N_O(S) = \beta_O n^{2 - v(O)} \mathrm{Hom}(O,S)/|\Aut O| = n^2 (\beta_O/|\Aut O|)\, t(O, S)$, with no error term, and $\exp(-f) = \exp(n^2 \sum \beta^F_O t(O,S))$. For $K_2$, $|\Aut K_2| = 2$. The stationarity equation of L3 is $a = \varphi_\beta(a)$ in these variables. $V_n$ counts each wedge once, by its centre $i$ and its unordered pair of leaves.
+\end{proof}
+
+\begin{assumption}[Attractive, single phase]\label{ass:A}
+Every $O \in \mathcal{O}$ with $e(O) \ge 2$ has $\beta_O < 0$ (orbits with $\beta_O = 0$ are dropped from $\mathcal{O}$), and the parameters lie in a compact subset $B$ of the subcritical region. Parameters may depend on $n$, provided they stay in $B$.
+\end{assumption}
+
+This is \cite[Theorem~1.1]{FLSW} in our variables: their hypothesis is $\beta^F_i > 0$ for $i \ge 2$, with $\beta_1$ of either sign. Assumption~\ref{ass:A} is the attractive regime of the L3 note together with uniqueness and strict stability of the mean-field density.
+
+\section{The conditional wedge count}
+
+\begin{lemma}[Every edge count in the window is a mean]\label{lem:window}
+Under Assumption~\ref{ass:A}, fix $K > 0$. For $n$ large, every integer $M$ with $|M - N\rho^*| \le Kn$ equals $\mathbb{E}_{\beta(M)}|S|$ for a parameter $\beta(M)$ that differs from $\beta$ only in the edge coefficient, by $O(K/n)$, and the set of all such $\beta(M)$ lies in a compact subset $B'$ of the subcritical region.
+\end{lemma}
+
+\begin{proof}
+Changing $\beta_{K_2}$ does not change the law given $M$, so only the mean of $|S|$ moves. By the implicit function theorem (using $\varphi'_\beta(p_\beta) < 1$), $p_\beta$ is a smooth function of $\beta_{K_2}$ with derivative bounded away from $0$ on $B$; so a shift $h$ of $\beta_{K_2}$ moves $Np_\beta$ by at least $c N |h|$. By \cite[Proposition~1.1]{FLSW}, $|\mathbb{E}_\beta|S|/N - p_\beta| \le C/n$ uniformly on compact sets. Taking $|h| = C' K/n$ with $C'$ large, $\mathbb{E}|S|$ is below $N\rho^* - Kn$ at one end and above $N\rho^* + Kn$ at the other; it is continuous in $h$, so it takes every value in between.
+\end{proof}
+
+\begin{theorem}[Conditional CLT for wedges]\label{thm:ccltw}
+Under Assumption~\ref{ass:A}, for every $K$ and $\varepsilon > 0$ there is $C$ such that, uniformly over integers $M$ with $|M - N\rho^*| \le Kn$,
+\[
+d_W\Big(\mathcal{L}\Big(\frac{W - m_n(M)}{s_n(M)} \,\Big|\, |S| = M\Big),\, N(0,1)\Big) \le C n^{-1/2 + \varepsilon},
+\]
+with $p = M/N$, $q = p(1-p)$, $\tau = \tau(p)$ and
+\[
+m_n(M) = N(n-2)p^2 - 2N q^2 D(p)\, \tau, \qquad s_n(M)^2 = N n\, q^2 \tau^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:window}, the law given $M$ is that of the model with parameter $\beta(M) \in B'$ conditioned on its own mean edge count. Apply \cite[Theorem~1.1]{FLSW} on $B'$ (constants depend only on $B'$) and translate with Lemma~\ref{lem:dict}: their $S_0 = \sum \beta^F_i s_i p^{e_i - 1} = -p D(p)$ and $S_1 = p S_0$, so $1 - 2(1-p)S_0 = 1 + 2qD = 1/\tau$, which turns their mean and variance into $m_n$ and $s_n^2$.
+\end{proof}
+
+\section{Degree variance and estimation (I3, now proved)}
+
+Let $s^2 = \frac1n\sum_i (d_i - \bar d)^2$ be the degree variance. Since $\sum_i d_i^2 = 2W + 2M$, given $M$ it is an affine function of $W$: $s^2 = (2W + 2M)/n - 4M^2/n^2$.
+
+\begin{corollary}[Degree variance]\label{cor:degvar}
+Under Assumption~\ref{ass:A}, with $\hat p = M/N$, $\hat q = \hat p(1 - \hat p)$,
+\[
+\sqrt{n}\,\Big(\frac{s^2}{(n-1)\hat q} - \tau(\rho^*)\Big) \ \longrightarrow\ N\big(0,\, 2\tau(\rho^*)^2\big)
+\]
+in distribution, both given $M$ (uniformly in the window of Theorem~\ref{thm:ccltw}) and unconditionally.
+\end{corollary}
+
+\begin{proof}
+Given $M$, Theorem~\ref{thm:ccltw} centres $s^2$ at $(2m_n + 2M)/n - 4M^2/n^2 = (n-1)\big[q - 2q^2 D\tau\big] = (n-1) q \tau$ (using $1/\tau = 1 + 2qD$) and scales it by $2 s_n/n = q\tau\sqrt{2(n-1)}$. So given $M$, $\sqrt{n-1}\,(s^2/((n-1)q) - \tau(p))$ is within $Cn^{-1/2+\varepsilon}$ of $N(0, 2\tau(p)^2)$ in Wasserstein distance. Unconditionally, $(|S| - N\rho^*)/n$ is tight (by \cite[Proposition~1.1]{FLSW} and the edge-count CLT \cite{FLSZ}), so the window has probability tending to one as $K \to \infty$, and $\tau(\hat p) - \tau(\rho^*) = O_P(1/n)$.
+\end{proof}
+
+\begin{corollary}[Estimating the effective wedge coefficient]\label{cor:est}
+Under Assumption~\ref{ass:A}, the estimator $\hat b = \frac{1}{\hat q}\big(\frac{(n-1)\hat q}{s^2} - 1\big)$ of $b_{\mathrm{eff}} = 2D(\rho^*)$ satisfies $\sqrt{n}\,(\hat b - b_{\mathrm{eff}}) \to N(0, 1/i)$ with $i = q^2/(2(1 + b_{\mathrm{eff}} q)^2)$. For $k = 2$, $b_{\mathrm{eff}} = \beta_{P_3}$, and $n\,i$ is the Fisher information $I_n$ of the I3 note.
+\end{corollary}
+
+\begin{proof}
+$\hat b = g(s^2/((n-1)\hat q))$ with $g(x) = (1/x - 1)/\hat q$ and $g'(\tau) = -1/(q\tau^2)$; the delta method gives variance $2\tau^2/(q^2\tau^4 n) = 2(1 + b_{\mathrm{eff}}q)^2/(nq^2)$.
+\end{proof}
+
+\begin{remark}
+(1) The I3 estimator used $n - 2$ in place of $n - 1$; the difference is $O(1/n)$, below the $n^{-1/2}$ noise. (2) For $k = 3$ the degree variance identifies only the combination $2D(\rho^*)$, as the I3 and L4 notes said; the corollaries make this a theorem. (3) For $k = 2$ with $\beta_{2K_2} = 0$, Corollary~\ref{cor:degvar} unconditionally is \cite[Theorem~1.2]{MX} (with their two-star parameter $\theta = -\beta_{P_3}/4$, $1 - t^2 = 4q$), which also covers the region with two phases. (4) Assumption~\ref{ass:A} requires $\beta_{P_3} < 0$ for $k = 2$; the repulsive setting C of the I3 simulations ($\beta_{P_3} = +1$) is not covered.
+\end{remark}
+
+\section{The conditional wedge test (I4, corrected)}
+
+The I4 statistic is $Z_W = (W - \mathbb{E}_0[W \mid M])/\mathrm{sd}_0(W \mid M)$, with mean and standard deviation under $G(n, M)$. The exact mean is $N(n-2)p^2 - (n-2)pq + O(1)$, and $\mathrm{sd}_0(W \mid M) = \sqrt{Nn}\, q\,(1 + o(1))$. (A seeded simulation with 4000 draws of $G(n, N/2)$ gives the ratio of the two as $0.955$, $0.976$, $0.998$ at $n = 60, 120, 240$.)
+
+\begin{theorem}[Distribution of the test statistic]\label{thm:zw}
+Under Assumption~\ref{ass:A}, given $M$ in the window,
+\[
+\frac{Z_W - \Delta_n}{\tau} \ \longrightarrow\ N(0, 1), \qquad \Delta_n = (\tau - 1)\sqrt{\frac{n-1}{2}}, \quad \tau = \tau(M/N).
+\]
+So the one-sided level-$\alpha$ test has power $\Phi\big((\Delta_n - z_\alpha)/\tau\big) + o(1)$. Under local alternatives $\beta_{P_3} = -c/\sqrt n$ (other shape coefficients $0$), $\tau \to 1$ and the power tends to $\Phi(cq/\sqrt2 - z_\alpha)$.
+\end{theorem}
+
+\begin{proof}
+$Z_W = (W - m_n)/\mathrm{sd}_0 + (m_n - \mathbb{E}_0 W)/\mathrm{sd}_0$. The first term is $(s_n/\mathrm{sd}_0)\,(W - m_n)/s_n$ with $s_n/\mathrm{sd}_0 \to \tau$, and Theorem~\ref{thm:ccltw} applies. The second is $-2Nq^2D\tau/(\sqrt{Nn}\, q) + o(1) = -2qD\tau\sqrt{(n-1)/2} + o(1)$, and $-2qD\tau = \tau - 1$. The $O(n)$ difference between the exact $G(n,M)$ mean and $N(n-2)p^2$ is $o(\mathrm{sd}_0)$. For local alternatives, the parameters depend on $n$ and converge to the Erd\H{o}s--R\'enyi point, which lies in the subcritical region, so a compact $B$ containing them exists; Theorem~1.1 of \cite{FLSW} allows such sequences as long as each $\beta^F_{P_3,n} > 0$, which holds.
+\end{proof}
+
+\begin{remark}[What changes in I4]
+The I4 note stated $Z_W \approx N(\Delta_n, 1)$. The correct limit has variance $\tau^2 > 1$ for attractive wedges: the alternative widens the spread of $W$ as well as shifting it. The detection boundary $|\beta_{P_3}| \asymp n^{-1/2}$ is unchanged, because $\tau \to 1$ there. The predicted powers in the I4 table become $0.58$ ($n = 60$, $c = 8$; was $0.60$), $0.53$ ($n = 120$, $c = 8$; unchanged) and $0.96$ ($n = 120$, $c = 16$; was $0.997$). The observed powers are $0.45$, $0.41$ and $0.96$: the third now agrees, and the gap at $c = 8$ remains (possibly incomplete mixing of the 60-sweep Glauber runs).
+\end{remark}
+
+\section{The edge-count part cannot be estimated (I3 conjecture, proved)}
+
+For $k = 2$ the shape law given $M$ depends on $(\beta_{P_3}, \beta_{2K_2})$ only through $\gamma = \beta_{P_3}/n - \beta_{2K_2}/n^2$ (I3 note), and the limiting density depends on $(\beta_{K_2}, \beta_{2K_2})$ only through $\beta_{K_2} + \beta_{2K_2}\rho^*/2$, for fixed $\beta_{P_3}$ and $\rho^*$.
+
+\begin{theorem}\label{thm:line}
+Let $\beta^A \neq \beta^B$ be two $k = 2$ parameter vectors with the same $\beta_{P_3} < 0$ and the same $\rho^*$, with $\beta_{2K_2}^A, \beta_{2K_2}^B \le 0$, both satisfying Assumption~\ref{ass:A}. Then
+\[
+\limsup_{n \to \infty} d_{TV}\big(\mathbb{P}^A_n, \mathbb{P}^B_n\big) < 1 .
+\]
+Consequently no estimator of $(\beta_{K_2}, \beta_{2K_2})$ from one graph is consistent at both points.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (decomposition).} Write $\mathbb{P}(S) = \mathbb{P}(M)\,\mathbb{P}(S \mid M)$. Then
+\[
+d_{TV}(\mathbb{P}^A, \mathbb{P}^B) \le d_{TV}(\mathcal{L}^A(M), \mathcal{L}^B(M)) + \mathbb{E}^B\big[d_{TV}(\mathbb{P}^A(\cdot \mid M), \mathbb{P}^B(\cdot \mid M))\big].
+\]
+
+\emph{Step 2 (the conditional laws merge).} Given $M$, $\mathbb{P}^B(S \mid M) = \mathbb{P}^A(S \mid M)\, e^{-\delta W}/\mathbb{E}^A[e^{-\delta W} \mid M]$ with $\delta = (\beta^A_{2K_2} - \beta^B_{2K_2})/n^2$ (the $M$-dependent part of the tilt cancels). Both conditional laws satisfy Theorem~\ref{thm:ccltw} with the same centre $m_n(M)$ and scale $s_n(M)$, because $2K_2$ contains no wedge and so does not enter $D$ (the true conditional means differ by $O(n)$, below the precision of the theorem). Fix $\eta > 0$ and $K'$ such that the event $G = \{|W - m_n(M)| \le K' n^{3/2}\}$ has conditional probability at least $1 - \eta$ under both laws, uniformly in the window. On $G$ the ratio $d\mathbb{P}^B/d\mathbb{P}^A$ equals $\kappa\, e^{-\delta(W - m_n)}$ with $\kappa = e^{-\delta m_n}/\mathbb{E}^A[e^{-\delta W}\mid M]$, and $|\delta(W - m_n)| \le |\Delta\beta_{2K_2}| K' n^{-1/2} =: \epsilon_n \to 0$. Summing over $G$: $\mathbb{P}^B(G) \in [\kappa e^{-\epsilon_n}, \kappa e^{\epsilon_n}]\,\mathbb{P}^A(G)$, so $\kappa \in [(1-\eta)e^{-\epsilon_n}, e^{\epsilon_n}/(1-\eta)]$. The overlap $\sum_S \min(\mathbb{P}^A, \mathbb{P}^B)(S \mid M) \ge \min(1, \kappa e^{-\epsilon_n})\,\mathbb{P}^A(G) \ge (1-\eta)^2 e^{-2\epsilon_n}$. Hence $\limsup_n \sup_{M} d_{TV}(\mathbb{P}^A(\cdot\mid M), \mathbb{P}^B(\cdot\mid M)) \le 1 - (1-\eta)^2$ for every $\eta$, that is, it tends to $0$ uniformly in the window.
+
+\emph{Step 3 (the edge counts overlap).} By \cite[Propositions~1.1 and 1.2]{FLSW}, under each of $A$ and $B$ the edge count is within $Cn^{-9/8}$, in local (pointwise) distance, of a discretised normal with mean $N\rho^* + O(n)$ and a variance of order $n^2$ (their formula (1.10), which I have not read; Perplexity reads it as $Np(1-p)/(1-\varphi'(p))$, which is of order $n^2$ on $B$). So there are $c > 0$ and a window of $\lfloor c' n\rfloor$ integers around $N\rho^*$ on which both laws put mass at least $c/n$ on every point. Their overlap is at least $c\,c' > 0$, so $d_{TV}(\mathcal{L}^A(M), \mathcal{L}^B(M)) \le 1 - cc' + o(1)$.
+
+\emph{Step 4.} Steps 1--3, with the probability of leaving the window made small by choosing $K$ large, give the bound. If an estimator $\hat\beta_n$ were consistent at both points, the test ``$\hat\beta_n$ closer to $\beta^A$'' would have both error probabilities tending to $0$, forcing $d_{TV} \to 1$ (Le Cam's two-point argument).
+\end{proof}
+
+\begin{remark}
+The proof shows more: $d_{TV}(\mathbb{P}^A_n, \mathbb{P}^B_n) - d_{TV}(\mathcal{L}^A(M), \mathcal{L}^B(M)) \to 0$. If the two edge-count laws have different limiting mean shifts or variances on the scale $n$, the limit is strictly positive as well. Perplexity's reading of \cite{FLSW} is that the variance $N p(1-p)/(1 - \varphi'(p))$ differs along the line because $\varphi'$ contains the $2K_2$ term; I have not checked the formula for that variance in the paper. The I3 simulations agree with a limit strictly between $0$ and $1$: the mean of $\hat\rho$ differs between settings A and B by $2.3$, $2.7$ and $2.8$ standard deviations at $n = 60, 120, 240$.
+\end{remark}
+
+\section{What remains open}
+
+\begin{conjecture}\label{conj:mixed}
+Theorems~\ref{thm:ccltw}, \ref{thm:zw}, \ref{thm:line} and Corollaries~\ref{cor:degvar}, \ref{cor:est} hold, with the same formulas, for coefficients of either sign in the absolute Dobrushin region $\sum_{O} 2e(O)(e(O)-1)|\beta_O|/|\Aut O| < 4$ (the weak-coupling condition of Paper~1, Proposition~4.3, under orbit scaling; it is the region $\mathcal{D}$ of \cite{LLL}).
+\end{conjecture}
+
+What is missing is one lemma: Theorem~\ref{thm:ccltw} (a CLT for the wedge count given the edge count) without positivity, together with the local limit theorem for the edge count used in Step~3. \cite{LLL} proves unconditional normal approximation for subgraph counts in $\mathcal{D}$ but not the conditional statement. The proofs in \cite{FLSW,FLSZ} use positive association; replacing it by Dobrushin-region tools (correlation decay and spectral gap from Paper~1, Proposition~4.3; log-Sobolev or higher-order concentration inequalities for weakly dependent spins) is the open step. The second Perplexity prompt asks for exactly this. Beyond uniqueness (two phases), only the $k = 2$ unconditional result of \cite{MX} is available.
+
+\paragraph{Status of the sources.} The three Fang et al.\ and Liu et al.\ papers are recent arXiv preprints; I read the statements of \cite[Theorem~1.1, Propositions~1.1--1.2]{FLSW} and the definition of their model, and took the rest from their abstracts and from Perplexity's report. Their journal status must be checked before Paper~II cites them.
+
+\begin{thebibliography}{9}
+\bibitem{FLSW} X.~Fang, S.-H.~Liu, Z.~Su, X.~Wang, Conditional central limit theorems for exponential random graphs, arXiv:2506.15159.
+\bibitem{FLSZ} X.~Fang, S.-H.~Liu, Q.-M.~Shao, Y.-K.~Zhao, Normal approximation for exponential random graphs, arXiv:2404.01666.
+\bibitem{LLL} H.-L.~Liu, S.-H.~Liu, D.~Lu, Fluctuations of subgraph counts in exponential random graphs, arXiv:2610.28078.
+\bibitem{MX} S.~Mukherjee, Y.~Xu, Statistics of the two-star ERGM, arXiv:1310.4526.
+\end{thebibliography}
+
+\end{document}

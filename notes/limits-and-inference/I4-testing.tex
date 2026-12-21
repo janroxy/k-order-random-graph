@@ -63,16 +63,16 @@ Since $\sum_i d_i^2 = 2W + 2M$, this is the same as the degree-variance test of 
 \]
 under $G(n,M)$.
 
-\begin{proposition}[Detection boundary; heuristic]\label{prop:boundary}
+\begin{proposition}[Detection boundary; corrected 21 December, proved in the G1 note for attractive wedges]\label{prop:boundary}
 Under the dense scaling $\mu_{P_3} = \beta_w/n$, with $q = \rho^*(1-\rho^*)$ and $1 + \beta_w q > 0$, the mean of $Z_W$ under the alternative is approximately
 \[
 \Delta_n = \Big(\frac{1}{1+\beta_w q} - 1\Big)\sqrt{\frac n2}\ \approx\ -\beta_w\, q\, \sqrt{\frac n2}\quad (\beta_w \to 0),
 \]
-and $Z_W$ is approximately $N(\Delta_n, 1)$. So the one-sided level-$\alpha$ test has power about $\Phi(\Delta_n - z_\alpha)$. In particular, with $\beta_w = -c/\sqrt n$, the power tends to $\Phi(cq/\sqrt2 - z_\alpha)$: it tends to $1$ if $|\beta_w|\sqrt n \to \infty$ and to $\alpha$ if $|\beta_w|\sqrt n \to 0$.
+and $Z_W$ is approximately $N(\Delta_n, \tau^2)$ with $\tau = 1/(1 + \beta_w q)$. So the one-sided level-$\alpha$ test has power about $\Phi\big((\Delta_n - z_\alpha)/\tau\big)$. In particular, with $\beta_w = -c/\sqrt n$, the power tends to $\Phi(cq/\sqrt2 - z_\alpha)$: it tends to $1$ if $|\beta_w|\sqrt n \to \infty$ and to $\alpha$ if $|\beta_w|\sqrt n \to 0$.
 \end{proposition}
 
 \begin{proof}[Derivation]
-From the I3 note, the degree variance under the alternative is $nq/(1+\beta_w q)$ instead of $nq$, and $W - \mathbb{E}[W\mid M] = \frac12(\sum\delta_i^2 - \mathbb{E}_0\sum\delta_i^2)$ with $\delta_i = d_i - \bar d$. Under $G(n,M)$, $\sum\delta_i^2 \approx nq\,\chi^2_n$, so $\mathrm{sd}(W \mid M) \approx nq\sqrt{n/2}$, and the mean shift is $\frac12 n \cdot nq\,(\frac{1}{1+\beta_w q} - 1)$. Dividing gives $\Delta_n$.
+From the I3 note, the degree variance under the alternative is $nq/(1+\beta_w q)$ instead of $nq$, and $W - \mathbb{E}[W\mid M] = \frac12(\sum\delta_i^2 - \mathbb{E}_0\sum\delta_i^2)$ with $\delta_i = d_i - \bar d$. Under $G(n,M)$, $\sum\delta_i^2 \approx nq\,\chi^2_n$, so $\mathrm{sd}(W \mid M) \approx nq\sqrt{n/2}$, and the mean shift is $\frac12 n \cdot nq\,(\frac{1}{1+\beta_w q} - 1)$. Dividing gives $\Delta_n$. Under the alternative the spread of $\sum\delta_i^2$ is also multiplied by $\tau$, which gives the variance $\tau^2$. (The first version of this note had variance $1$; the G1 note proves the corrected statement for $\beta_w < 0$ in the single-phase region, from the conditional central limit theorem of Fang, Liu, Su and Wang, arXiv:2506.15159.)
 \end{proof}
 
 In terms of the unscaled coefficient, the wedge interaction is detectable from one graph exactly when $|\mu_{P_3}| \gg n^{-3/2}$. For comparison, the dense scaling $\mu_{P_3} \asymp n^{-1}$ of the limit notes is far inside the detectable region: there the predicted power tends to one.
@@ -97,11 +97,11 @@ Statistics $Z_W$ and $Z_T$ as above, with exact conditional means and with $\mat
 alternative & $n$ & $c$ & mean $Z_W$ & predicted $\Delta_n$ & power $Z_W$ & predicted power & mean $Z_T$ & power $Z_T$ \\
 \midrule
 wedge & 60 & 0 & 0.03 & 0 & 0.07 & 0.05 & $-0.04$ & 0.03 \\
-wedge & 60 & 8 & 1.60 & 1.91 & 0.45 & 0.60 & 1.30 & 0.39 \\
+wedge & 60 & 8 & 1.60 & 1.91 & 0.45 & 0.58 & 1.30 & 0.39 \\
 wedge & 60 & 16 & 3.07 & (two phases) & 0.81 & -- & 1.58 & 0.44 \\
 wedge & 120 & 0 & $-0.11$ & 0 & 0.01 & 0.05 & $-0.03$ & 0.03 \\
 wedge & 120 & 8 & 1.51 & 1.73 & 0.41 & 0.53 & 1.19 & 0.36 \\
-wedge & 120 & 16 & 4.25 & 4.45 & 0.96 & 0.997 & 3.53 & 0.95 \\
+wedge & 120 & 16 & 4.25 & 4.45 & 0.96 & 0.96 & 3.53 & 0.95 \\
 \midrule
 triangle & 60 & 8 & 0.65 & -- & 0.17 & -- & 0.78 & 0.20 \\
 triangle & 60 & 16 & 1.71 & -- & 0.56 & -- & 1.88 & 0.59 \\
@@ -115,7 +115,7 @@ triangle & 120 & 16 & 1.75 & -- & 0.51 & -- & 1.93 & 0.59 \\
 What the table supports:
 \begin{itemize}
 \item At fixed $c$, the power is about the same at $n = 60$ and $n = 120$ for $c = 8$, as the boundary $|\beta| \asymp n^{-1/2}$ predicts.
-\item The observed mean of $Z_W$ is 5--16\% below the Gaussian prediction, so the predicted power is optimistic at $c = 8$ ($0.53$ against $0.41$ at $n = 120$). Possible causes are incomplete Glauber mixing in 60 sweeps and the Gaussian approximation; not yet resolved.
+\item The observed mean of $Z_W$ is 5--16\% below the Gaussian prediction, so the predicted power is optimistic at $c = 8$ ($0.53$ against $0.41$ at $n = 120$). At $c = 16$, $n = 120$ the corrected prediction ($0.96$, with variance $\tau^2$) matches the observed power; the first version predicted $0.997$. Possible causes are incomplete Glauber mixing in 60 sweeps and the Gaussian approximation; not yet resolved.
 \item $Z_W$ is at least as powerful as $Z_T$ against wedge alternatives, as Theorem~\ref{thm:ump} requires. Against triangle alternatives, $Z_T$ is only slightly more powerful than $Z_W$ ($0.59$ against $0.51$--$0.56$ at $c = 16$).
 \end{itemize}
 
