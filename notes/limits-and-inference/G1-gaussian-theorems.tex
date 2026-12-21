@@ -2,6 +2,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{geometry}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
 \usepackage[hidelinks]{hyperref}
 \geometry{margin=2.5cm}
 
@@ -24,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-The I3 and I4 notes derived the degree-variance estimator, its spread and the power of the conditional wedge test from a Gaussian heuristic, and stated the non-estimability of the edge-count part as a conjecture. For attractive models in the single-phase (subcritical) region, all of these now follow from a recent conditional central limit theorem of Fang, Liu, Su and Wang for the two-star count given the edge count. We give the exact translation between our orbit coefficients and their parameters (it has no error term), restate the I3 results as theorems for every order $k$, correct the I4 statement (under the alternative the test statistic has variance $\tau^2$, not $1$), and prove the edge-count conjecture of I3 in this region. Repulsive and mixed-sign models remain open; we isolate the one missing lemma.
+The I3 and I4 notes derived the degree-variance estimator, its spread and the power of the conditional wedge test from a Gaussian heuristic, and stated the non-estimability of the edge-count part as a conjecture. For attractive models in the single-phase (subcritical) region, all of these now follow from a recent conditional central limit theorem of Fang, Liu, Su and Wang for the two-star count given the edge count. We give the exact translation between our orbit coefficients and their parameters (it has no error term), restate the I3 results as theorems for every order $k$, correct the I4 statement (under the alternative the test statistic has variance $\tau^2$, not $1$), and prove the edge-count conjecture of I3 in this region. Repulsive and mixed-sign models remain open; we isolate the one missing lemma. Seeded simulations (Section~\ref{sec:numerics}) agree with every formula here. They also suggest that the results given the edge count hold more widely: for repulsive coefficients, and at densities where the model without conditioning is critical. We state this as a second conjecture.
 \end{abstract}
 
 \section{The model and the translation}
@@ -127,7 +129,7 @@ $Z_W = (W - m_n)/\mathrm{sd}_0 + (m_n - \mathbb{E}_0 W)/\mathrm{sd}_0$. The firs
 \end{proof}
 
 \begin{remark}[What changes in I4]
-The I4 note stated $Z_W \approx N(\Delta_n, 1)$. The correct limit has variance $\tau^2 > 1$ for attractive wedges: the alternative widens the spread of $W$ as well as shifting it. The detection boundary $|\beta_{P_3}| \asymp n^{-1/2}$ is unchanged, because $\tau \to 1$ there. The predicted powers in the I4 table become $0.58$ ($n = 60$, $c = 8$; was $0.60$), $0.53$ ($n = 120$, $c = 8$; unchanged) and $0.96$ ($n = 120$, $c = 16$; was $0.997$). The observed powers are $0.45$, $0.41$ and $0.96$: the third now agrees, and the gap at $c = 8$ remains (possibly incomplete mixing of the 60-sweep Glauber runs).
+The I4 note stated $Z_W \approx N(\Delta_n, 1)$. The correct limit has variance $\tau^2 > 1$ for attractive wedges: the alternative widens the spread of $W$ as well as shifting it. The detection boundary $|\beta_{P_3}| \asymp n^{-1/2}$ is unchanged, because $\tau \to 1$ there. The predicted powers in the I4 table become $0.58$ ($n = 60$, $c = 8$; was $0.60$), $0.53$ ($n = 120$, $c = 8$; unchanged) and $0.96$ ($n = 120$, $c = 16$; was $0.997$). The observed powers are $0.45$, $0.41$ and $0.96$: the third now agrees. The gap at $c = 8$ is mostly a finite-size effect: in the longer runs of Section~\ref{sec:numerics}, at $\rho = 1/2$ and $c = 8$ the observed power is below the prediction by $0.055$ at $n = 100$ and by $0.03$ at $n = 200$. The I4 powers come from $100$ graphs each, so they have standard error about $0.05$, and the rest of the gap is within that error.
 \end{remark}
 
 \section{The edge-count part cannot be estimated (I3 conjecture, proved)}
@@ -150,14 +152,140 @@ d_{TV}(\mathbb{P}^A, \mathbb{P}^B) \le d_{TV}(\mathcal{L}^A(M), \mathcal{L}^B(M)
 
 \emph{Step 2 (the conditional laws merge).} Given $M$, $\mathbb{P}^B(S \mid M) = \mathbb{P}^A(S \mid M)\, e^{-\delta W}/\mathbb{E}^A[e^{-\delta W} \mid M]$ with $\delta = (\beta^A_{2K_2} - \beta^B_{2K_2})/n^2$ (the $M$-dependent part of the tilt cancels). Both conditional laws satisfy Theorem~\ref{thm:ccltw} with the same centre $m_n(M)$ and scale $s_n(M)$, because $2K_2$ contains no wedge and so does not enter $D$ (the true conditional means differ by $O(n)$, below the precision of the theorem). Fix $\eta > 0$ and $K'$ such that the event $G = \{|W - m_n(M)| \le K' n^{3/2}\}$ has conditional probability at least $1 - \eta$ under both laws, uniformly in the window. On $G$ the ratio $d\mathbb{P}^B/d\mathbb{P}^A$ equals $\kappa\, e^{-\delta(W - m_n)}$ with $\kappa = e^{-\delta m_n}/\mathbb{E}^A[e^{-\delta W}\mid M]$, and $|\delta(W - m_n)| \le |\Delta\beta_{2K_2}| K' n^{-1/2} =: \epsilon_n \to 0$. Summing over $G$: $\mathbb{P}^B(G) \in [\kappa e^{-\epsilon_n}, \kappa e^{\epsilon_n}]\,\mathbb{P}^A(G)$, so $\kappa \in [(1-\eta)e^{-\epsilon_n}, e^{\epsilon_n}/(1-\eta)]$. The overlap $\sum_S \min(\mathbb{P}^A, \mathbb{P}^B)(S \mid M) \ge \min(1, \kappa e^{-\epsilon_n})\,\mathbb{P}^A(G) \ge (1-\eta)^2 e^{-2\epsilon_n}$. Hence $\limsup_n \sup_{M} d_{TV}(\mathbb{P}^A(\cdot\mid M), \mathbb{P}^B(\cdot\mid M)) \le 1 - (1-\eta)^2$ for every $\eta$, that is, it tends to $0$ uniformly in the window.
 
-\emph{Step 3 (the edge counts overlap).} By \cite[Propositions~1.1 and 1.2]{FLSW}, under each of $A$ and $B$ the edge count is within $Cn^{-9/8}$, in local (pointwise) distance, of a discretised normal with mean $N\rho^* + O(n)$ and a variance of order $n^2$ (their formula (1.10), which I have not read; Perplexity reads it as $Np(1-p)/(1-\varphi'(p))$, which is of order $n^2$ on $B$). So there are $c > 0$ and a window of $\lfloor c' n\rfloor$ integers around $N\rho^*$ on which both laws put mass at least $c/n$ on every point. Their overlap is at least $c\,c' > 0$, so $d_{TV}(\mathcal{L}^A(M), \mathcal{L}^B(M)) \le 1 - cc' + o(1)$.
+\emph{Step 3 (the edge counts overlap).} By \cite[Propositions~1.1 and 1.2]{FLSW}, under each of $A$ and $B$ the edge count is within $Cn^{-9/8}$, in local (pointwise) distance, of a discretised normal with mean $N\rho^* + O(n)$ and a variance of order $n^2$ (their formula (1.10), which I have not read; Perplexity reads it as $Np(1-p)/(1-\varphi'(p))$, which is of order $n^2$ on $B$, and the simulations of Section~\ref{sec:numerics} agree with that reading). So there are $c > 0$ and a window of $\lfloor c' n\rfloor$ integers around $N\rho^*$ on which both laws put mass at least $c/n$ on every point. Their overlap is at least $c\,c' > 0$, so $d_{TV}(\mathcal{L}^A(M), \mathcal{L}^B(M)) \le 1 - cc' + o(1)$.
 
 \emph{Step 4.} Steps 1--3, with the probability of leaving the window made small by choosing $K$ large, give the bound. If an estimator $\hat\beta_n$ were consistent at both points, the test ``$\hat\beta_n$ closer to $\beta^A$'' would have both error probabilities tending to $0$, forcing $d_{TV} \to 1$ (Le Cam's two-point argument).
 \end{proof}
 
 \begin{remark}
-The proof shows more: $d_{TV}(\mathbb{P}^A_n, \mathbb{P}^B_n) - d_{TV}(\mathcal{L}^A(M), \mathcal{L}^B(M)) \to 0$. If the two edge-count laws have different limiting mean shifts or variances on the scale $n$, the limit is strictly positive as well. Perplexity's reading of \cite{FLSW} is that the variance $N p(1-p)/(1 - \varphi'(p))$ differs along the line because $\varphi'$ contains the $2K_2$ term; I have not checked the formula for that variance in the paper. The I3 simulations agree with a limit strictly between $0$ and $1$: the mean of $\hat\rho$ differs between settings A and B by $2.3$, $2.7$ and $2.8$ standard deviations at $n = 60, 120, 240$.
+The proof shows more: $d_{TV}(\mathbb{P}^A_n, \mathbb{P}^B_n) - d_{TV}(\mathcal{L}^A(M), \mathcal{L}^B(M)) \to 0$. If the two edge-count laws have different limiting mean shifts or variances on the scale $n$, the limit is strictly positive as well. Perplexity's reading of \cite{FLSW} is that the variance $N p(1-p)/(1 - \varphi'(p))$ differs along the line because $\varphi'$ contains the $2K_2$ term; I have not checked the formula for that variance in the paper. The simulations agree with a limit strictly between $0$ and $1$. In the I3 runs, the mean of $\hat\rho$ differs between settings A and B by $2.3$, $2.7$ and $2.8$ standard deviations at $n = 60, 120, 240$. In the longer runs of Section~\ref{sec:numerics}, the total variation distance between the two edge-count laws stays between $0.80$ and $0.81$ from $n = 60$ to $n = 480$, and the two standard deviations match $Np(1-p)/(1-\varphi'(p))$ within $1\%$ at $n = 480$.
 \end{remark}
+
+\section{Numerical checks}\label{sec:numerics}
+
+Codex, OpenAI's coding agent, wrote and ran seeded simulations of the four claims of this note from a prompt of ours. The code, the data and its full report are in the folder \texttt{gaussian/} next to this note; \texttt{run.py} reproduces everything in about 16 minutes. I re-ran its five unit tests (exact enumeration on five vertices, incremental counts against full recounts, a replay of the C++ sampler against the NumPy one) and its exact check of the constants of Lemma~\ref{lem:dict} with SymPy; all pass. I did not re-run the full simulation. The numbers in the tables are Codex's, from \texttt{k2.csv}, \texttt{k3.csv} and \texttt{edge\_count.csv}. The comparisons with $\varphi'$, with the Dobrushin sums and with the edge-count variance are mine.
+
+\paragraph{Design.} Given $M$, graphs are drawn by a Metropolis chain that swaps an edge with a non-edge, so $M$ stays fixed and the edge coefficient plays no role. For the edge-count line, $M$ is free and a heat-bath Glauber scan is used. Every setting has two chains, and all $96$ settings passed the mixing screen (split $\hat R \le 1.0066$, effective sample size at least $417$). The settings are: for $k = 2$, $n \in \{100, 200, 400, 800\}$, $\rho = M/N \in \{0.3, 0.5\}$, fixed $\beta_{P_3} \in \{-2, -1, 0, 1, 2\}$ and local alternatives $\beta_{P_3} = -c/\sqrt n$ with $c \in \{4, 8, 16\}$; for $k = 3$, one coefficient equal to $\pm 2$ at a time, $\rho = 1/2$ and $n \in \{100, 200, 400\}$; for the edge-count line, the I3 settings A and B at $n \in \{60, 120, 240, 480\}$.
+
+\paragraph{Degree variance (Corollary~\ref{cor:degvar}).} Table~\ref{tab:c1} averages over the ten fixed $k = 2$ settings at each $n$, with $R = s^2/((n-1)q)$ and $Y = \sqrt n\,(R - \tau)$. The error of the mean of $R$ falls like $n^{-0.97}$, the relative error of $\mathrm{Var}\,Y$ like $n^{-0.50}$, and the Kolmogorov--Smirnov distance of $Y$ to $N(0, 2\tau^2)$ like $n^{-0.39}$ (least-squares slopes on the log scale over these four sizes; see also Figure~\ref{fig:errors}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rccc}
+\hline
+$n$ & $|\mathbb{E}R - \tau|$ & $|\mathrm{Var}\,Y/(2\tau^2) - 1|$ & KS of $Y$ \\
+\hline
+100 & 0.0400 & 0.0683 & 0.1028 \\
+200 & 0.0214 & 0.0439 & 0.0809 \\
+400 & 0.0095 & 0.0419 & 0.0549 \\
+800 & 0.0056 & 0.0218 & 0.0476 \\
+\hline
+\end{tabular}
+\caption{Degree variance given $M$, $k = 2$: mean over the ten fixed settings ($\rho \in \{0.3, 0.5\}$, $\beta_{P_3} \in \{-2, \dots, 2\}$) of the error of the mean of $R$, the relative error of the variance of $Y$, and the Kolmogorov--Smirnov distance of $Y$ to $N(0, 2\tau^2)$.}
+\label{tab:c1}
+\end{table}
+
+\paragraph{The test statistic (Theorem~\ref{thm:zw}).} Table~\ref{tab:c2} shows $n = 800$ and $\rho = 1/2$. The variance of $Z_W$ follows $\tau^2$, not $1$. $Z_W$ is closer in Kolmogorov--Smirnov distance to $N(\Delta_n, \tau^2)$ than to $N(\Delta_n, 1)$ in all $32$ fixed settings with $\beta_{P_3} \ne 0$ and in $23$ of the $24$ local ones. (Codex centres at $(\tau - 1)\sqrt{n/2}$, which differs from our $\Delta_n$ by $o(1)$.) Table~\ref{tab:power} compares the observed power under local alternatives with the finite-$n$ prediction $\Phi((\Delta_n - z_\alpha)/\tau)$ and with its limit $\Phi(cq/\sqrt 2 - z_\alpha)$. Across all $24$ local settings, the observed power and the finite-$n$ prediction differ by at most $0.055$ (at $n = 100$, $\rho = 1/2$, $c = 8$). Convergence to the limit is slow, because $\tau - 1$ is of order $n^{-1/2}$: at $n = 800$ and $\rho = 1/2$ the power is still $0.024$, $0.054$ and $0.032$ above its limit for $c = 4, 8, 16$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrcc}
+\hline
+setting & mean $Z_W$ & $\Delta_n$ & $\mathrm{Var}\,Z_W$ & $\tau^2$ & KS to $N(\Delta_n,1)$ & KS to $N(\Delta_n,\tau^2)$ \\
+\hline
+$\beta_{P_3} = -2$ & 19.68 & 20.00 & 3.81 & 4.00 & 0.210 & 0.077 \\
+$\beta_{P_3} = -1$ & 6.61 & 6.67 & 1.82 & 1.78 & 0.096 & 0.032 \\
+$\beta_{P_3} = 0$ & $-0.01$ & 0.00 & 0.99 & 1.00 & 0.029 & 0.029 \\
+$\beta_{P_3} = 1$ & $-3.97$ & $-4.00$ & 0.61 & 0.64 & 0.070 & 0.017 \\
+$\beta_{P_3} = 2$ & $-6.68$ & $-6.67$ & 0.45 & 0.44 & 0.105 & 0.020 \\
+$c = 4$ & 0.75 & 0.73 & 1.15 & 1.07 & 0.023 & 0.016 \\
+$c = 8$ & 1.54 & 1.52 & 1.13 & 1.16 & 0.026 & 0.014 \\
+$c = 16$ & 3.26 & 3.29 & 1.43 & 1.36 & 0.059 & 0.035 \\
+\hline
+\end{tabular}
+\caption{The wedge test statistic at $n = 800$, $\rho = 1/2$, for fixed coefficients and local alternatives $\beta_{P_3} = -c/\sqrt n$.}
+\label{tab:c2}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rccc}
+\hline
+$n$ & $c = 4$ & $c = 8$ & $c = 16$ \\
+\hline
+100 & 0.220 (0.220) & 0.484 (0.539) & 0.959 (0.967) \\
+200 & 0.193 (0.206) & 0.470 (0.501) & 0.946 (0.950) \\
+400 & 0.205 (0.196) & 0.451 (0.474) & 0.935 (0.935) \\
+800 & 0.198 (0.190) & 0.463 (0.454) & 0.914 (0.922) \\
+limit & 0.174 & 0.409 & 0.882 \\
+\hline
+\end{tabular}
+\caption{Power of the one-sided $5\%$ wedge test under local alternatives at $\rho = 1/2$: observed rejection rate, with the finite-$n$ prediction $\Phi((\Delta_n - z_\alpha)/\tau)$ in brackets, and the limit $\Phi(cq/\sqrt2 - z_\alpha)$.}
+\label{tab:power}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{gaussian/errors.png}
+\caption{Mean errors across settings at each $n$, both axes logarithmic (figure by Codex). Left: fixed coefficients; right: local alternatives. Green: error of the mean of $R$. Blue: Kolmogorov--Smirnov distance of $Y$ to $N(0, 2\tau^2)$. Orange and purple: Kolmogorov--Smirnov distance of $Z_W$ to $N(\Delta_n, 1)$ and to $N(\Delta_n, \tau^2)$.}
+\label{fig:errors}
+\end{figure}
+
+\paragraph{Order three (Corollary~\ref{cor:degvar} with $2D$).} Table~\ref{tab:c3} compares the mean of $R$ at $\rho = 1/2$ with $\tau = 1/(1 + 2qD)$, where $2D = \beta_{P_3} + \rho\beta_{K_3} + \rho\beta_{K_{1,3}} + 2\rho\beta_{P_4} + \tfrac{\rho}{2}\beta_{P_3 \sqcup K_2}$. The mean absolute error falls like $n^{-1.01}$. At $n = 400$ the repulsive settings are within two Monte Carlo standard errors of $\tau$. The attractive ones are $3$ to $10$ standard errors below it, and their gaps shrink by about half each time $n$ doubles (for $P_4$: $0.233$, $0.106$, $0.060$).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrcccccc}
+\hline
+orbit & $\beta_O$ & $\tau$ & $n = 100$ & $n = 200$ & $n = 400$ & $(R - \tau)/\mathrm{se}$ at $400$ \\
+\hline
+$K_3$ & $-2$ & 1.3333 & 1.2777 & 1.3136 & 1.3227 & $-3.1$ \\
+$K_3$ & $2$ & 0.8000 & 0.7856 & 0.7965 & 0.7968 & $-1.9$ \\
+$K_{1,3}$ & $-2$ & 1.3333 & 1.2724 & 1.3024 & 1.3176 & $-4.6$ \\
+$K_{1,3}$ & $2$ & 0.8000 & 0.7940 & 0.7934 & 0.7987 & $-0.8$ \\
+$P_4$ & $-2$ & 2.0000 & 1.7668 & 1.8940 & 1.9405 & $-10.3$ \\
+$P_4$ & $2$ & 0.6667 & 0.6688 & 0.6666 & 0.6676 & $0.7$ \\
+$P_3 \sqcup K_2$ & $-2$ & 1.1429 & 1.0992 & 1.1154 & 1.1316 & $-4.3$ \\
+$P_3 \sqcup K_2$ & $2$ & 0.8889 & 0.8907 & 0.8935 & 0.8884 & $-0.3$ \\
+\hline
+\end{tabular}
+\caption{Order three, one coefficient at a time, $\rho = 1/2$: mean of $R$ against $\tau = 1/(1 + 2qD)$; the last column is the error in units of its Monte Carlo standard error.}
+\label{tab:c3}
+\end{table}
+
+\paragraph{The edge-count line (Theorem~\ref{thm:line}).} Table~\ref{tab:c4} and Figure~\ref{fig:edges} use $X = n(M/N - \rho^*)$. The total variation distance between the laws of $X$ under A and B (histograms with bins of width $0.25$) stays between $0.796$ and $0.812$ from $n = 60$ to $n = 480$. The standard deviations agree with $\mathrm{Var}\,M = Nq/(1 - \varphi'(\rho^*))$, the reading of \cite[(1.10)]{FLSW} used in Step~3 of the proof of Theorem~\ref{thm:line}. With $\varphi'$ as defined in the next paragraph, $\varphi'(\rho^*) = 0.405$ for A and $0.607$ for B, which gives standard deviations $0.825$ and $1.015$ for $X$ at $n = 480$; the simulations give $0.828$ and $1.025$. Two normal laws with the means and standard deviations observed at $n = 480$ are at total variation distance $0.80$, the same as the histograms. So, on the scale $n$, the two edge-count laws are Gaussian with different means and different variances, and the limit of the total variation distance lies strictly between $0$ and $1$ for this pair. The means of $X$ ($-1.01$ and $-3.40$) are biases of order $1/n$ in the density, which \cite[Proposition~1.1]{FLSW} allows; our results do not predict their values.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rcccccc}
+\hline
+$n$ & mean A & mean B & sd A & sd B & TV $\pm$ se \\
+\hline
+60 & $-1.023$ & $-3.549$ & 0.831 & 1.122 & $0.811 \pm 0.009$ \\
+120 & $-1.015$ & $-3.537$ & 0.827 & 1.072 & $0.812 \pm 0.010$ \\
+240 & $-1.008$ & $-3.407$ & 0.840 & 1.065 & $0.796 \pm 0.011$ \\
+480 & $-1.015$ & $-3.405$ & 0.828 & 1.025 & $0.801 \pm 0.009$ \\
+formula, $n = 480$ & & & 0.825 & 1.015 & \\
+\hline
+\end{tabular}
+\caption{Edge counts at the two points A $= (\beta_{K_2}, \beta_{P_3}, \beta_{2K_2}) = (0.5, -1, 0)$ and B $= (0.5 + \rho^*, -1, -2)$ of the I3 note, which have the same $\beta_{P_3}$ and the same $\rho^* = 0.7185$. The standard error of the total variation distance is from a block bootstrap over the chains.}
+\label{tab:c4}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{gaussian/edge_count.png}
+\caption{Histograms of $X = n(M/N - \rho^*)$ under A and B, bins of width $0.25$, with the mass the two laws share shaded (figure by Codex).}
+\label{fig:edges}
+\end{figure}
+
+\paragraph{Where the formulas are weakest.} In our variables, the derivative of the mean-field map of \cite{FLSW} at $\rho$ is
+\[
+\varphi'(\rho) = -4q\,\big(D(\rho) + E(\rho)\big), \qquad E(\rho) = \sum_{O,\, e(O) \ge 2} \frac{\beta_O}{|\Aut O|}\, N_{2K_2}(O)\, \rho^{e(O) - 2},
+\]
+because each pair of edges of $O$ is either a wedge or a pair of disjoint edges, so $e(O)(e(O)-1)/2 = N_{P_3}(O) + N_{2K_2}(O)$. Assumption~\ref{ass:A} needs $\varphi'(\rho) < 1$. The two settings with the largest errors are exactly the two attractive settings that fail this. $\beta_{P_3} = -2$ at $\rho = 1/2$ has $\varphi' = 1$, the critical point; it has the largest error among the $k = 2$ settings (at $n = 800$ the mean of $R$ is $1.979$ against $\tau = 2$, and $\mathrm{Var}\,Y$ is $7.57$ against $8$). $\beta_{P_4} = -2$ at $\rho = 1/2$ has $\varphi' = 3/2$; it has the largest error in Table~\ref{tab:c3}. Every other attractive setting has $\varphi' \le 0.84$. In both cases the chain at fixed $M$ still approaches the formula, with the error of the mean of $R$ falling like $n^{-0.94}$ and $n^{-0.98}$ respectively, and both have $1 + 2qD = 1/2 > 0$.
+
+\paragraph{Repulsive coefficients.} Assumption~\ref{ass:A} excludes them, yet they fit as well as the attractive ones: at $n = 800$ and $\rho = 1/2$, $\beta_{P_3} = 1$ and $2$ give $\mathrm{Var}\,Z_W = 0.61$ and $0.45$ against $\tau^2 = 0.64$ and $0.44$ (Table~\ref{tab:c2}), and the four repulsive order-three settings are within two standard errors at $n = 400$ (Table~\ref{tab:c3}). The Dobrushin sum $\sum_O 2e(O)(e(O)-1)|\beta_O|/|\Aut O|$ of Conjecture~\ref{conj:mixed}, which must be below $4$, equals $2$ for $\beta_{P_3} = \pm 1$, exactly $4$ for $\beta_{P_3} = \pm 2$ and for $\beta_{K_3}, \beta_{K_{1,3}} = \pm 2$, $6$ for $\beta_{P_3 \sqcup K_2} = \pm 2$ and $12$ for $\beta_{P_4} = \pm 2$. So the simulations support Conjecture~\ref{conj:mixed}, and suggest that its region is smaller than it needs to be.
 
 \section{What remains open}
 
@@ -167,7 +295,15 @@ Theorems~\ref{thm:ccltw}, \ref{thm:zw}, \ref{thm:line} and Corollaries~\ref{cor:
 
 What is missing is one lemma: Theorem~\ref{thm:ccltw} (a CLT for the wedge count given the edge count) without positivity, together with the local limit theorem for the edge count used in Step~3. \cite{LLL} proves unconditional normal approximation for subgraph counts in $\mathcal{D}$ but not the conditional statement. The proofs in \cite{FLSW,FLSZ} use positive association; replacing it by Dobrushin-region tools (correlation decay and spectral gap from Paper~1, Proposition~4.3; log-Sobolev or higher-order concentration inequalities for weakly dependent spins) is the open step. The second Perplexity prompt asks for exactly this. Beyond uniqueness (two phases), only the $k = 2$ unconditional result of \cite{MX} is available.
 
-\paragraph{Status of the sources.} The three Fang et al.\ and Liu et al.\ papers are recent arXiv preprints; I read the statements of \cite[Theorem~1.1, Propositions~1.1--1.2]{FLSW} and the definition of their model, and took the rest from their abstracts and from Perplexity's report. Their journal status must be checked before Paper~II cites them.
+The simulations of Section~\ref{sec:numerics} point to a second, different extension, for the results given the edge count.
+
+\begin{conjecture}[Given the edge count, stability at fixed density is enough]\label{conj:fixed}
+Let the coefficients have any signs and let $M/N \to \rho \in (0,1)$. Suppose that the constant graphon $\rho$ is the unique maximiser of the variational problem of the L-notes restricted to graphons of edge density $\rho$, and that $1 + 2qD(\rho) > 0$. Then the conclusions of Theorem~\ref{thm:ccltw}, of Corollary~\ref{cor:degvar} given $M$, and of Theorem~\ref{thm:zw} hold.
+\end{conjecture}
+
+The condition $1 + 2qD(\rho) > 0$ is the local stability of the constant graphon among graphons of the same density (L4 note). When the attraction comes only through wedges ($E = 0$, $D < 0$), it is weaker than the condition $\varphi'(\rho) < 1$, that is $1 + 4qD > 0$, used in Assumption~\ref{ass:A}: conditioning on $M$ removes the edge-density direction, which becomes critical first. The two settings of Section~\ref{sec:numerics} with $\varphi' = 1$ and $\varphi' = 3/2$ have $1 + 2qD = 1/2 > 0$ (whether the constant is the unique maximiser at fixed density there is not checked), and in both the simulations approach the formulas, with errors falling like $n^{-0.94}$ and $n^{-0.98}$. A proof cannot pass through Lemma~\ref{lem:window}, which uses the model without conditioning; it needs a central limit theorem proved directly for the law given $M$.
+
+\paragraph{Status of the sources.} The three Fang et al.\ and Liu et al.\ papers are recent arXiv preprints; I read the statements of \cite[Theorem~1.1, Propositions~1.1--1.2]{FLSW} and the definition of their model, and took the rest from their abstracts and from Perplexity's report. Their journal status must be checked before Paper~II cites them. The variance formula \cite[(1.10)]{FLSW}, which I have not read, is used only in Step~3 of the proof of Theorem~\ref{thm:line}; the simulations of Section~\ref{sec:numerics} agree with Perplexity's reading of it.
 
 \begin{thebibliography}{9}
 \bibitem{FLSW} X.~Fang, S.-H.~Liu, Z.~Su, X.~Wang, Conditional central limit theorems for exponential random graphs, arXiv:2506.15159.
