@@ -2,8 +2,9 @@
 (1) Maximise Phi_beta = -T_beta - I over two-block graphons (40-60 Nelder-Mead starts)
     and compare with the best constant: triangle repulsion (threshold ~16.13) and
     attractive wedge + repulsive two-disjoint-edges (core-periphery at beta_P3 < -4).
-(2) Seeded Glauber dynamics: triangle repulsion at n = 60, core-periphery at n = 120.
-Uses glauber helpers from I4_test_simulation.py in the same folder. About 1 minute.
+The Glauber checks quoted in the note (triangle repulsion at n = 60, core-periphery at
+n = 120) were run interactively with the samplers of I4_test_simulation.py and
+I3_k2_simulation.py; they are not reproduced by this script. About 30 seconds.
 """
 import importlib.util
 import math
