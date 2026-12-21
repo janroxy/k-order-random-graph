@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.6cm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Wt}{\widetilde{\mathcal{W}}}
+
+\title{Limits of $k$-Order Random Graphs\\[2pt] \large Step L3: the attractive regime reduces to Paper 1's function $g$}
+\author{Working note}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the attractive regime, where every orbit with at least two edges has a coefficient $\beta_O \le 0$, every maximiser of the variational problem of Step L2 is a constant graphon $\rho$, and $\rho$ is a global maximiser of the function $g$ of Paper~1, Section~6, with coefficients $\hat\mu_j = 2\,j!\,\sum_{e(O)=j}\beta_O/|\Aut O|$. So a dense attractive vertex-symmetric $k$-order random graph is, in cut distance and up to probability $e^{-\gamma n^2}$, an Erd\H{o}s--R\'enyi graph $G(n,\rho)$ with $\rho$ among the maximisers of $g$; its phases are the global maximisers of $g$ and its phase transitions are the points where $g$ has more than one. The limit sees the coefficients only through $k$ numbers $c_1,\dots,c_k$, one per edge count, not through the shape of the orbits. A seeded simulation with three different order-2 models sharing $c_1, c_2$ confirms the common limit.
+\end{abstract}
+
+\section{Statement}
+
+We keep the notation of the L1 and L2 notes: $\Phi_\beta(W) = -T_\beta(W) - I(W)$, $F^*_\beta$ its set of maximisers on $\Wt$, $\psi(\beta) = \max \Phi_\beta$. For $j = 1,\dots,k$ put
+\[
+c_j = \sum_{O:\ e(O) = j} \frac{\beta_O}{|\Aut O|}, \qquad
+\varphi_\beta(u) = -\sum_{j=1}^k c_j u^j - I(u), \quad u \in [0,1],
+\]
+so that $\varphi_\beta(u) = \Phi_\beta(u)$ is $\Phi_\beta$ on the constant graphon $u$ (L1 note, Theorem~3(5)). Let $\mathcal{M}_\beta = \arg\max_{[0,1]}\varphi_\beta$.
+
+\begin{definition}
+$\beta$ is \emph{attractive} if $\beta_O \le 0$ for every orbit $O$ with $e(O) \ge 2$. The edge coefficient $\beta_{K_2}$ is unrestricted.
+\end{definition}
+
+Under $\mathbb{P}_f \propto e^{-f}$, a negative coefficient on a set of edges raises the probability that they occur together, so this is the regime in which every interaction is attractive. It is the corrected submodular regime of the Paper~2 review.
+
+\begin{theorem}[Attractive regime]\label{thm:L3}
+Let $\beta$ be attractive. Then
+\begin{enumerate}
+\item $\psi(\beta) = \max_{u \in [0,1]} \varphi_\beta(u)$;
+\item $F^*_\beta = \{ W \equiv \rho : \rho \in \mathcal{M}_\beta \}$, a finite set of constant graphons, and $\mathcal{M}_\beta \subset (0,1)$;
+\item $\varphi_\beta = \tfrac12 g$, where $g(\rho) = \eta(\rho) - \sum_{j} \hat\mu_j \rho^j / j!$ is the function of Paper~1, Section~6, with
+\[
+\hat\mu_j = 2\, j!\, c_j = 2\, j! \sum_{e(O)=j} \frac{\beta_O}{|\Aut O|} .
+\]
+Hence $\mathcal{M}_\beta$ is the set of global maximisers of $g$, and each of them solves the mean-field equation $\rho = \ell\big(-2\sum_j j\, c_j \rho^{j-1}\big)$, $\ell(t) = (1+e^{-t})^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof}
+
+\begin{lemma}[H\"older bound]\label{lem:holder}
+For every finite graph $H$ with $e = e(H) \ge 1$ edges (connected or not) and every graphon $W$,
+\[
+t(H,W) \le \iint W^{e}.
+\]
+If $e \ge 2$ and $\iint W^e > 0$, equality holds only if $W$ is a.e.\ constant.
+\end{lemma}
+
+\begin{proof}
+On $[0,1]^{V(H)}$ with Lebesgue measure, let $f_{ij}(x) = W(x_i,x_j)$ for each edge $ij$. H\"older's inequality with $e$ factors, each in $L^e$, gives
+\[
+t(H,W) = \int \prod_{ij \in E(H)} f_{ij} \le \prod_{ij \in E(H)} \Big(\int f_{ij}^{\,e}\Big)^{1/e} = \prod_{ij} \Big(\iint W^e\Big)^{1/e} = \iint W^e,
+\]
+since each $f_{ij}^e$ depends on two coordinates only. When all norms are positive, equality in H\"older's inequality forces the functions $f_{ij}^e$ to be a.e.\ proportional to each other. Take two distinct edges $ij \ne kl$, with say $i \notin \{k,l\}$. Then $W(x_i,x_j)^e = \lambda\, W(x_k,x_l)^e$ a.e., and the right side does not depend on $x_i$. So $W(x,y) = h(y)$ for a.e.\ $(x,y)$, and by symmetry $W(x,y) = h(x)$ as well, which makes $W$ a.e.\ constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:L3}]
+Write $a_O = -\beta_O/|\Aut O|$, so $a_O \ge 0$ when $e(O) \ge 2$, and
+\[
+\Phi_\beta(W) = \sum_O a_O\, t(O,W) - I(W).
+\]
+For $e(O) = 1$, $t(K_2,W) = \iint W$. For $e(O) \ge 2$, Lemma~\ref{lem:holder} and $a_O \ge 0$ give $a_O t(O,W) \le a_O \iint W^{e(O)}$. Hence
+\begin{equation}\label{eq:pointwise}
+\Phi_\beta(W) \le \iint \Big( \sum_O a_O\, W(x,y)^{e(O)} - I\big(W(x,y)\big)\Big)\,dx\,dy = \iint \varphi_\beta\big(W(x,y)\big)\,dx\,dy \le \max_{[0,1]} \varphi_\beta ,
+\end{equation}
+because $\sum_O a_O u^{e(O)} = -\sum_j c_j u^j$. Constant graphons attain the bound, which proves (1).
+
+For (2), $\varphi_\beta'(u) = -\sum_j j c_j u^{j-1} + \frac12\log\frac{1-u}{u}$ tends to $+\infty$ at $0$ and to $-\infty$ at $1$, so $\mathcal{M}_\beta \subset (0,1)$. $\varphi_\beta$ is real-analytic and not constant on $(0,1)$, so $\mathcal{M}_\beta$ is finite. Let $W \in F^*_\beta$. Both inequalities in \eqref{eq:pointwise} are then equalities. The second forces $W(x,y) \in \mathcal{M}_\beta$ for a.e.\ $(x,y)$, so $W$ takes finitely many values in $(0,1)$ and $\iint W^e > 0$. If some orbit with $e(O) \ge 2$ has $a_O > 0$, the first equality and Lemma~\ref{lem:holder} force $W$ to be a.e.\ constant. If no such orbit exists, then $\varphi_\beta(u) = -c_1 u - I(u)$ is strictly concave, so $\mathcal{M}_\beta$ is a single point and again $W$ is constant. Conversely, each constant $\rho \in \mathcal{M}_\beta$ attains $\psi(\beta)$.
+
+For (3), $-I(\rho) = \frac12\eta(\rho)$, so $\varphi_\beta(\rho) = \frac12\big(\eta(\rho) - \sum_j 2c_j\rho^j\big) = \frac12 g(\rho)$ with $\hat\mu_j / j! = 2c_j$. The mean-field equation is $\varphi_\beta'(\rho) = 0$.
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}[Erd\H{o}s--R\'enyi mixture in cut distance]\label{cor:mixture}
+Let $\beta$ be attractive and $\eta > 0$. There is $\gamma > 0$ such that, for all large $n$, with probability at least $1 - e^{-\gamma n^2}$, the random graph is within cut distance $\eta$ of a constant graphon $\rho \in \mathcal{M}_\beta$, and $N_O(S)/n^{v(O)}$ is within $\eta$ of $\rho^{e(O)}/|\Aut O|$ for every orbit $O$, with the same $\rho$ for all orbits.
+\end{corollary}
+
+\begin{proof}
+Theorem~2 of the L2 note with $F^*_\beta$ from Theorem~\ref{thm:L3}(2). Since $\mathcal{M}_\beta$ is finite, the $\eta$-neighbourhoods of its points are disjoint for small $\eta$, which gives a single $\rho$ for all orbits.
+\end{proof}
+
+This is the precise sense of ``behaves like a mixture of Erd\H{o}s--R\'enyi graphs''. It holds in cut distance, not in total variation: it says nothing about structures that do not change orbit densities at order $n^{v(O)}$, and it does not give the weights of the phases when $|\mathcal{M}_\beta| \ge 2$. In the edge-exchangeable case, Paper~1 gives those weights exactly through its mixture representation.
+
+\begin{corollary}[Phases and phase transitions]\label{cor:phases}
+For attractive $\beta$, $\psi$ is differentiable at $\beta$ if and only if $g$ has a unique global maximiser. The phases are the global maximisers of $g$. In particular, by Paper~1's sufficient condition for concavity of $g$, there is a single phase whenever
+\[
+\sum_{j=2}^{k} j(j-1)\,|c_j| < 2 .
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~4 of the L2 note, $\psi$ is differentiable iff all maximisers have the same orbit densities. Two different constants $\rho \ne \rho'$ have different edge densities. For the last claim, $g''(\rho) = -\frac{1}{\rho(1-\rho)} - \sum_{j\ge 2} 2j(j-1)c_j\rho^{j-2} \le -4 + 2\sum_{j \ge 2} j(j-1)|c_j| < 0$, using $c_j \le 0$ for $j \ge 2$.
+\end{proof}
+
+\begin{corollary}[Blindness to orbit shape in the limit]\label{cor:blind}
+Two attractive coefficient vectors $\beta, \beta'$ with the same $c_1,\dots,c_k$ have the same free energy, the same maximisers and the same limiting orbit densities. In the dense attractive regime the limit depends on the $|\mathcal{O}_k|$ orbit coefficients only through $k$ numbers.
+\end{corollary}
+
+For $k = 2$ there are three orbits ($K_2$, the wedge $P_3$ and two disjoint edges $2K_2$) but only $c_1 = \beta_{K_2}/2$ and $c_2 = \beta_{P_3}/2 + \beta_{2K_2}/8$ matter. For $k = 3$ there are eight orbits and three numbers; for instance a triangle coefficient $\beta_{K_3}$ and a 3-star coefficient $\beta_{K_{1,3}}$ enter only through $c_3 = \beta_{K_3}/6 + \beta_{K_{1,3}}/6 + \beta_{P_4}/2 + \beta_{P_3 \sqcup K_2}/4 + \beta_{3K_2}/48$. This is the graphon counterpart of Paper~1's topological blindness theorem, and it is the source of the non-identifiability to be proved in inference step I3: from one dense attractive graph, only $\rho \in \mathcal{M}_\beta$ can be recovered at leading order.
+
+\begin{remark}[Relation to Chatterjee and Diaconis]
+Theorem~\ref{thm:L3} has the form of Chatterjee and Diaconis (2013, Theorem~4.1), and the proof follows theirs. What is specific here is that the sum runs over all orbits, including disconnected ones whose densities are products, that Lemma~\ref{lem:holder} covers them without change, and that the reduced function is exactly Paper~1's $g$ through the dictionary $\hat\mu_j = 2\,j!\,c_j$. Outside the attractive regime the maximisers need not be constant; that is Step L4.
+\end{remark}
+
+\section{Numerical check}
+
+Take $k = 2$, $\beta_{K_2} = 0.5$ ($c_1 = 0.25$) and three choices with $c_2 = -0.5$: wedge only ($\beta_{P_3} = -1$), disjoint edges only ($\beta_{2K_2} = -4$), and mixed ($\beta_{P_3} = -0.5$, $\beta_{2K_2} = -2$). Here $\sum_j j(j-1)|c_j| = 1 < 2$, so Corollary~\ref{cor:phases} predicts one phase, at the root of $\frac12\log\frac{1-\rho}{\rho} = c_1 + 2c_2\rho$, which is $\rho^* = 0.7185$, for all three models. We ran single-site Glauber dynamics from the empty graph (120 sweeps for $n = 60, 120$, 60 sweeps for $n = 240$, averaging the second half; seed 2; script \texttt{L3\_glauber\_check.py}). The table also gives the finite-$n$ mean-field value, which uses the exact numbers of wedges and disjoint edges through an edge.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rlccc}
+\toprule
+$n$ & model & finite-$n$ mean field & Glauber mean & Glauber s.d. \\
+\midrule
+60 & wedge only & 0.7021 & 0.7068 & 0.0114 \\
+60 & $2K_2$ only & 0.6782 & 0.6828 & 0.0127 \\
+60 & mixed & 0.6902 & 0.6951 & 0.0127 \\
+120 & wedge only & 0.7103 & 0.7100 & 0.0064 \\
+120 & $2K_2$ only & 0.6982 & 0.6986 & 0.0064 \\
+120 & mixed & 0.7043 & 0.7046 & 0.0064 \\
+240 & wedge only & 0.7144 & 0.7141 & 0.0038 \\
+240 & $2K_2$ only & 0.7083 & 0.7080 & 0.0038 \\
+240 & mixed & 0.7114 & 0.7111 & 0.0038 \\
+\midrule
+$\infty$ & all three & \multicolumn{3}{c}{$\rho^* = 0.7185$ (Theorem~\ref{thm:L3})} \\
+\bottomrule
+\end{tabular}
+\caption{Edge density of three order-2 models with the same $c_1, c_2$.}
+\end{table}
+
+The three models differ at finite $n$ by $O(1/n)$ (the spread is 0.024 at $n = 60$, 0.011 at $n = 120$ and 0.006 at $n = 240$), and all approach $\rho^* = 0.7185$. The simulation agrees with the finite-$n$ mean field to within 0.005. This illustrates Corollary~\ref{cor:blind}; it is a check, not part of the proof.
+
+\begin{thebibliography}{9}
+\bibitem{CD13} S.~Chatterjee and P.~Diaconis, Estimating and understanding exponential random graph models, \emph{Ann. Statist.} 41 (2013), 2428--2461.
+\end{thebibliography}
+
+\end{document}
