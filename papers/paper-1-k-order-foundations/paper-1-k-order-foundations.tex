@@ -21,7 +21,7 @@
 
 \maketitle
 \begin{abstract}
-We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$, we define $k$-order random graphs. A general $k$-order model has $\Theta(n^{2k})$ parameters instead of $2^{\binom{n}{2}}-1$. Under vertex-permutation symmetry its parameters are indexed by the graphs with at most $k$ edges and no isolated vertices, a number that does not grow with $n$ ($3$ for $k=2$, $8$ for $k=3$), and under full edge-exchangeability only $k$ parameters remain. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, derive closed forms for the Shapley value of each edge, and show that edge-exchangeable $k$-order random graphs are exact mixtures of classical $G(n,M)$ models, which determines their giant component, degree variance and density transitions. The exact finite results are formally verified in the Lean proof assistant, and the computations are certified by exact-arithmetic scripts; both are archived with a DOI.
+We introduce a rigorous algebraic framework for modeling higher-order dependencies in random graphs, canonically embedding classical models into a cooperative field over the edge-space Boolean lattice $2^{E^*}$. Under this formulation, classical Erd\H{o}s--R\'enyi models emerge exactly as the $k=1$ case, in which edges are independent. By characterizing random graph models via set functions on $2^{E^*}$ and restricting the support of their M\"obius inversion to subsets of cardinality at most $k$, we define $k$-order random graphs. A general $k$-order model has $\Theta(n^{2k})$ parameters instead of $2^{\binom{n}{2}}-1$. Under vertex-permutation symmetry its parameters are indexed by the graphs with at most $k$ edges and no isolated vertices, a number that does not grow with $n$ ($3$ for $k=2$, $8$ for $k=3$), and under full edge symmetry only $k$ parameters remain. Furthermore, we construct multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$, derive closed forms for the Shapley value of each edge, and show that fully edge-symmetric $k$-order random graphs are exact mixtures of classical $G(n,M)$ models. This gives their density transitions and degree variance exactly, and shows that higher-order coupling leaves the giant-component threshold at mean degree one. When an explicit interaction constant is below $4$, the edges satisfy Dobrushin's condition and single-edge Glauber dynamics mixes in order $m \log m$ steps, where $m = \binom{n}{2}$. The exact finite results are formally verified in the Lean proof assistant, and the computations are certified by exact-arithmetic scripts; both are archived with a DOI.
 \end{abstract}
 
 \noindent \textbf{Keywords:} $k$-order random graphs, Gibbs measures, Boolean lattice, M\"obius inversion, symmetry orbits, Shapley value, mixtures of $G(n,M)$, FKG inequality, formal verification.
@@ -46,7 +46,7 @@ Traditional attempts to model higher-order dependencies typically rely on vertex
 
 In this work, we present a conceptual and structural shift: moving the carrier space of higher-order interactions entirely onto the complete edge set $E^* = \binom{V}{2}$ of $K_n$. Leveraging lattice-theoretic set functions and bounded M\"obius support over the finite Boolean lattice $2^{E^*}$, we construct a rigorous algebraic framework in which a random graph is the Gibbs measure $\mathbb{P}(S) \propto \exp(-f(S))$ of a set function $f$, and classical independent-edge models emerge exactly as the $k=1$ case \cite{rossi2019}.
 
-Furthermore, we address the classical computational barrier of cooperative game theory, where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general, by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. Bounding the M\"obius support to order $k$ reduces the parameter count from $2^{\binom{n}{2}}-1$ to $\Theta(n^{2k})$, and vertex-permutation symmetry reduces it further to a number that does not depend on $n$, unlocking polynomial-time evaluation of Shapley values and an exact description of percolation in the edge-exchangeable case.
+Furthermore, we address the classical computational barrier of cooperative game theory, where calculating marginal contributions via Shapley values \cite{shapley1953} is exponentially hard in general, by constructing continuous multilinear extensions over the edge-probability hypercube $[0, 1]^{E^*}$. Bounding the M\"obius support to order $k$ reduces the parameter count from $2^{\binom{n}{2}}-1$ to $\Theta(n^{2k})$, and vertex-permutation symmetry reduces it further to a number that does not depend on $n$, unlocking polynomial-time evaluation of Shapley values and an exact description of percolation in the fully edge-symmetric case.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                      SUB  SECTION 1.1 : STRUCTURAL PARADIGM COMPARISON
@@ -80,6 +80,8 @@ For the $k$-order model the parameter dimension is that of the $S_n$-invariant m
 While simplicial complexes constrain interactions to downward-closed vertex subsets and ERGMs frequently face computational sampling degeneracy in partition functions, restricting the M\"obius support over $2^{E^*}$ yields a direct linear coordinate system. This ensures higher-order interactions are captured without sacrificing exact, polynomial-time game-theoretic evaluations along the main diagonal of the hypercube.
 
 The $k$-order model is closely related to ERGMs. Under vertex symmetry, a $k$-order random graph is an ERGM whose sufficient statistics are the counts of all graphs with at most $k$ edges, as in the Markov graphs of Frank and Strauss \cite{frank1986} and their later specifications \cite{snijders2006}. What the M\"obius formulation adds is a canonical, complete and linearly independent basis for this family, ordered by the number of edges, together with the exact structural results of Sections~\ref{sec:phase_transitions} and~\ref{sec:k_order}.
+
+Several ingredients of this framework are classical. Expanding the logarithm of a strictly positive law on $\{0,1\}^m$ over subsets of coordinates is the interaction, or log-linear, representation of Markov random fields, which underlies the Hammersley--Clifford theorem and Besag's auto-models \cite{besag1974}; truncating it at order $k$ gives the log-linear model with all interactions of order at most $k$. The maximum-entropy characterization of Theorem~\ref{thm:max_entropy} is the standard one for exponential families \cite{jaynes1957}, and the Shapley formula of Theorem~\ref{thm:shapley} is Harsanyi's dividend representation \cite{harsanyi1963,grabisch1997}. Under vertex symmetry the models are ERGMs, whose degeneracy and phase transitions have been studied for the edge--two-star and edge--triangle models \cite{park2004,park2005,radin2013} and through graph limits \cite{chatterjee2013,lovasz2012}, and whose Glauber dynamics mixes rapidly at high temperature \cite{bhamidi2011}. What is new here is the orbit-resolved coordinate system with exact dimension counts (Section~\ref{sec:k_order}), the exact theory of the fully edge-symmetric class (Section~\ref{sec:phase_transitions}), an explicit weak-coupling condition for arbitrary $f$ (Proposition~\ref{prop:dobrushin}), and the formal verification of the finite identities (Section~\ref{sec:certified}).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %        SECTION     2     : BOOLEAN LATTICES AND SET FUNCTIONS ON EDGE SPACES
@@ -118,7 +120,7 @@ Let $f: 2^{E^*} \to \mathbb{R}$ with $f(\emptyset) = 0$. The Gibbs edge measure 
 \]
 \end{definition}
 
-Under this convention a negative M\"obius coefficient $\mu(T) < 0$ lowers the energy of every subgraph containing $T$, so it favours the joint presence of the edges in $T$ (an attractive interaction). A positive coefficient disfavours it (a repulsive interaction). Every strictly positive distribution on $2^{E^*}$ is $\mathbb{P}_f$ for exactly one normalized $f$, namely $f(S) = \log \mathbb{P}(\emptyset) - \log \mathbb{P}(S)$.
+Under this convention a negative M\"obius coefficient $\mu(T) < 0$ lowers the energy of every subgraph containing $T$, so it favours the joint presence of the edges in $T$ (an attractive interaction). A positive coefficient disfavours it (a repulsive interaction). Every strictly positive distribution on $2^{E^*}$ is $\mathbb{P}_f$ for exactly one normalized $f$, namely $f(S) = \log \mathbb{P}(\emptyset) - \log \mathbb{P}(S)$. Laws that give probability zero to some graphs, such as $G(n,M)$ itself or the uniform laws on trees, on triangle-free graphs or on regular graphs, are not of this form; they arise only as limits of $\mathbb{P}_f$ in which some coefficients tend to $\pm\infty$.
 
 \subsection{Recovering Classical Models: The $k=1$ Case}
 \label{sec:degenerate_baseline}
@@ -291,9 +293,9 @@ $\ge 2k$ & 1 & 3 & 8 & 19 \\
 
 \subsection{Full Edge Symmetry and Topological Blindness}
 \label{sec:support_collapse}
-The largest symmetry group, $S_{E^*}$, ignores the vertex structure altogether.
+The largest symmetry group, $S_{E^*}$, ignores the vertex structure altogether. We call $S_{E^*}$-invariant set functions and their Gibbs measures \emph{fully edge-symmetric}. We avoid the term edge-exchangeable, which in network statistics denotes exchangeability of the sequence of edges of a multigraph \cite{crane2018}.
 
-\begin{lemma}[Edge-Exchangeable M\"obius Support Collapse]
+\begin{lemma}[Fully Edge-Symmetric M\"obius Support Collapse]
 \label{lem:support_collapse}
 If $f$ is $S_{E^*}$-invariant, then $\mu(T) = \mu_{|T|}$ depends only on $|T|$. If $f$ also has order at most $k$, then
 \[
@@ -306,7 +308,7 @@ and $\dim \mathcal{V}_k(S_{E^*}) = k$ for $k \le m$.
 $S_{E^*}$ acts transitively on the subsets of each cardinality, so $\Omega_j(S_{E^*})$ has a single orbit, the $j$-edge subsets, and Lemma~\ref{lem:mobius_invariance} gives $\mu(T) = \mu_{|T|}$. A set $S$ contains $\binom{|S|}{j}$ subsets of size $j$, and Proposition~\ref{prop:invariant_dimension} gives the dimension.
 \end{proof}
 
-Within the vertex-symmetric class, the edge-exchangeable functions are exactly those whose orbit coefficients depend only on the number of edges: $\mu_{\mathcal{O}} = \mu_j$ for every $\mathcal{O} \in \Omega_j(S_n)$. The price of this reduction is that the model no longer sees the shape of a graph.
+Within the vertex-symmetric class, the fully edge-symmetric functions are exactly those whose orbit coefficients depend only on the number of edges: $\mu_{\mathcal{O}} = \mu_j$ for every $\mathcal{O} \in \Omega_j(S_n)$. The price of this reduction is that the model no longer sees the shape of a graph.
 
 \begin{theorem}[Topological Blindness of $S_{E^*}$ Symmetry]
 \label{thm:topological_blindness}
@@ -317,7 +319,7 @@ A set function $f$ is $S_{E^*}$-invariant if and only if $f(S)$ depends only on 
 $S_{E^*}$ acts transitively on the subsets of each size, so $f(\sigma(S)) = f(S)$ for all $\sigma$ holds exactly when $f$ is constant on each size class.
 \end{proof}
 
-For example, a star $K_{1,s}$, a matching $sK_2$ and a cycle $C_s$ have the same energy and the same probability. Edge-exchangeable models are therefore an isotropic baseline: Section~\ref{sec:phase_transitions} shows that they are exact mixtures of $G(n,M)$ models, which is what makes them fully solvable. Motif effects such as triangle closure require the vertex-symmetric class. Table~\ref{tab:symmetry_hierarchy} summarizes the three classes and where each is used.
+For example, a star $K_{1,s}$, a matching $sK_2$ and a cycle $C_s$ have the same energy and the same probability. Fully edge-symmetric models are therefore an isotropic baseline: Section~\ref{sec:phase_transitions} shows that they are exact mixtures of $G(n,M)$ models, which is what makes them fully solvable. Motif effects such as triangle closure require the vertex-symmetric class. Table~\ref{tab:symmetry_hierarchy} summarizes the three classes and where each is used.
 
 \begin{table}[h!]
 \centering
@@ -348,7 +350,7 @@ f(S \cup \{e\}) - f(S) \ge f(T \cup \{e\}) - f(T)
 
 \begin{proposition}[M\"obius Characterization of Submodularity]
 \label{prop:submodular_symmetric}
-Let $f: 2^{E^*} \to \mathbb{R}$ be a $k$-order dependent set function with M\"obius inversion $\mu_f$. Under edge-exchangeable symmetry $S_{E^*}$ (where $\mu_f(R) = \mu_{|R|}$ for all $R \subseteq E^*$), $f$ is submodular if and only if the higher-order M\"obius potentials satisfy:
+Let $f: 2^{E^*} \to \mathbb{R}$ be a $k$-order dependent set function with M\"obius inversion $\mu_f$. Under full edge symmetry $S_{E^*}$ (where $\mu_f(R) = \mu_{|R|}$ for all $R \subseteq E^*$), $f$ is submodular if and only if the higher-order M\"obius potentials satisfy:
 \[
 \sum_{j=2}^{k} \mu_j \binom{s}{j-2} \le 0 \quad \text{for } s = 0, 1, \dots, m-2.
 \]
@@ -395,9 +397,10 @@ which proves the positive association of monotone edge events under bounded M\"o
 
 \subsection{Maximum Entropy Derivation over the Edge Hypercube}
 \label{sec:max_entropy_derivation}
-To construct a canonical probability measure over the Boolean lattice $2^{E^*}$ without introducing unverified structural constraints beyond specified $k$-order interaction marginals, we apply Jaynes' Maximum Entropy Principle \cite{jaynes1957}.
+To construct a canonical probability measure over the Boolean lattice $2^{E^*}$ without introducing unverified structural constraints beyond specified $k$-order interaction marginals, we apply Jaynes' Maximum Entropy Principle \cite{jaynes1957}. The result is the standard maximum-entropy characterization of exponential families, stated here on the edge lattice.
 
 \begin{theorem}[Maximum Entropy $k$-Order Distribution]
+\label{thm:max_entropy}
 Let $\mathcal{P}(2^{E^*})$ be the space of probability distributions over the subgraphs of $K_n$. Given expected interaction constraints $\mathbb{E}_P[u_T] = \alpha_T$ for all edge subsets $T \subseteq E^*$ with $1 \le |T| \le k$ (where $u_T(S) = \mathbf{1}_{T \subseteq S}$ denotes the unanimity game basis function), the distribution $P^* \in \mathcal{P}(2^{E^*})$ that maximizes the Gibbs-Shannon entropy
 \[
 H(P) = -\sum_{S \subseteq E^*} P(S) \log P(S)
@@ -545,7 +548,7 @@ $3K_2$ & 3 & 6 & 48 & $(n-2)(n-3)(n-4)(n-5)/4$ \\
 \end{tabular}
 \end{table}
 
-The condition $K(f) < 4$ is sufficient, not necessary: the bound $|\Delta_e f(R \cup \{e'\}) - \Delta_e f(R)| \le A_{e,e'}$ ignores cancellations between coefficients of different signs. The constant $4$ cannot be replaced by a larger one. For the $S_{E^*}$-invariant model with $k = 2$, $\hat{\mu}_2 < -4$ and $\mu_1 = -\hat{\mu}_2/2$, the function $g$ of Theorem~\ref{thm:lln} has two global maximizers (Section~\ref{sec:lln_clt}). Then $\Phi$ is not convex along the diagonal and the edge density has two coexisting values, while $K(f)$ exceeds $4$ by as little as we like. For repulsive coupling the condition is not needed: Corollary~\ref{prop:edge_density} holds for every $\hat{\mu}_2 \ge 0$. For the edge and triangle model of Table~\ref{tab:triangles} ($n = 100$), $K(f) = 196\, |\mu_{K_3}|$, so Proposition~\ref{prop:dobrushin} applies only for $|\mu_{K_3}| < 0.0204$. Every non-zero value in that table lies outside this range. At $\mu_{K_3} = -0.05$ the sampler still shows a single sparse state, and the metastable states appear at stronger coupling. For vertex-symmetric subgraph-count models, rapid mixing at weak coupling was proved by Bhamidi, Bresler and Sly \cite{bhamidi2011}. Proposition~\ref{prop:dobrushin} requires no symmetry and gives explicit constants; in this regime the degenerate behaviour analysed by Chatterjee and Diaconis \cite{chatterjee2013} does not occur. For edge-exchangeable models, Section~\ref{sec:phase_transitions} settles the question exactly at every coupling strength: under the same scaling the edge density of $\mathbb{P}_f$ obeys the mean-field equation (Theorem~\ref{thm:lln}). Beyond the range $C < 4$ the picture can change: in the third-order example of Figure~\ref{fig:mixture_k3}, where $|\mu_3| = 12/m^2$ corresponds to $C \approx 48$, a sparse and a near-complete phase coexist.
+The condition $K(f) < 4$ is sufficient, not necessary: the bound $|\Delta_e f(R \cup \{e'\}) - \Delta_e f(R)| \le A_{e,e'}$ ignores cancellations between coefficients of different signs. Item~1 of Corollary~\ref{cor:interaction_constant} also shows that the condition $C < 4$ of Theorem~\ref{thm:mean_field_convexity} is conservative, since $C < 8/\sqrt{e}$ suffices. For $k = 2$ that normalization with $C < 4$ allows only $|\hat{\mu}_2| < 2$ as $n \to \infty$, while $K(f) < 4$ allows $|\hat{\mu}_2| < 4$. The constant $4$ cannot be replaced by a larger one. For the $S_{E^*}$-invariant model with $k = 2$, $\hat{\mu}_2 < -4$ and $\mu_1 = -\hat{\mu}_2/2$, the function $g$ of Theorem~\ref{thm:lln} has two global maximizers (Section~\ref{sec:lln_clt}). Then $\Phi$ is not convex along the diagonal and the edge density has two coexisting values, while $K(f)$ exceeds $4$ by as little as we like. For repulsive coupling the condition is not needed: Corollary~\ref{prop:edge_density} holds for every $\hat{\mu}_2 \ge 0$. For the edge and triangle model of Table~\ref{tab:triangles} ($n = 100$), $K(f) = 196\, |\mu_{K_3}|$, so Proposition~\ref{prop:dobrushin} applies only for $|\mu_{K_3}| < 0.0204$. Every non-zero value in that table lies outside this range. At $\mu_{K_3} = -0.05$ the sampler still shows a single sparse state, and the metastable states appear at stronger coupling. For vertex-symmetric subgraph-count models, rapid mixing at weak coupling was proved by Bhamidi, Bresler and Sly \cite{bhamidi2011}. Proposition~\ref{prop:dobrushin} requires no symmetry and gives explicit constants; in this regime the degenerate behaviour analysed by Chatterjee and Diaconis \cite{chatterjee2013} does not occur. For fully edge-symmetric models, Section~\ref{sec:phase_transitions} settles the question exactly at every coupling strength: under the same scaling the edge density of $\mathbb{P}_f$ obeys the mean-field equation (Theorem~\ref{thm:lln}). Beyond the range $C < 4$ the picture can change: in the third-order example of Figure~\ref{fig:mixture_k3}, where $|\mu_3| = 12/m^2$ corresponds to $C \approx 48$, a sparse and a near-complete phase coexist.
 
 \begin{remark}[Approximate Counting]
 \label{rem:fpras}
@@ -586,16 +589,16 @@ For any edge $e \in E^*$, the multilinear marginal index $\mathcal{M}_e$ along t
 \mathcal{M}_e(p) = \frac{\partial F}{\partial x_e}(p \mathbf{1}) = \sum_{T \subseteq E^* : e \in T} \mu(T) p^{|T|-1}
 \]
 \end{definition}
-It is the expected energy change $\mathbb{E}[f(S \cup \{e\}) - f(S \setminus \{e\})]$ when the other edges are independent with probability $p$. It is not a probability; it enters the edge density through the mean-field equation of Proposition~\ref{prop:edge_density}.
+It is the expected energy change $\mathbb{E}[f(S \cup \{e\}) - f(S \setminus \{e\})]$ when the other edges are independent with probability $p$. It is not a probability; it enters the edge density through the mean-field equation of Corollary~\ref{prop:edge_density}. More generally, for every $f$ the critical points of the mean-field free energy $\Phi$ of Section~\ref{sec:ergm_degeneracy_avoidance} are the solutions of $x_e = \ell\big(-\frac{\partial F}{\partial x_e}(\mathbf{x})\big)$ for all $e$ (Proposition~\ref{prop:dobrushin}, item~1), so the gradient of the multilinear extension is exactly the field that the mean-field approximation applies to each edge.
 
-Under the edge-exchangeable symmetry $S_{E^*}$ formalized in Section~\ref{sec:support_collapse}, $\mu(T)$ simplifies to the cardinality-dependent parameter $\mu_j$ for $j = |T|$, reducing the gradient along the diagonal to:
+Under the full edge symmetry $S_{E^*}$ formalized in Section~\ref{sec:support_collapse}, $\mu(T)$ simplifies to the cardinality-dependent parameter $\mu_j$ for $j = |T|$, reducing the gradient along the diagonal to:
 \[
 \frac{\partial F}{\partial x_e}(p \mathbf{1}) = \sum_{j=1}^{k} \mu_j \binom{m-1}{j-1} p^{j-1}
 \]
 
 \subsection{Polynomial-Time Shapley Evaluation}
 \label{sec:shapley_computation}
-We regard $(E^*, f)$ as a cooperative game whose players are the edges of $K_n$. Since $f(\emptyset) = 0$, its Shapley value \cite{shapley1953} is defined, and the M\"obius coefficients $\mu(T)$ are the Harsanyi dividends of the game \cite{harsanyi1963}. Set functions with M\"obius support of order at most $k$ are the $k$-additive games of Grabisch \cite{grabisch1997}.
+We regard $(E^*, f)$ as a cooperative game whose players are the edges of $K_n$. Since $f(\emptyset) = 0$, its Shapley value \cite{shapley1953} is defined, and the M\"obius coefficients $\mu(T)$ are the Harsanyi dividends of the game \cite{harsanyi1963}. Set functions with M\"obius support of order at most $k$ are the $k$-additive games of Grabisch \cite{grabisch1997}. The formula of Theorem~\ref{thm:shapley} is the classical expression of the Shapley value through Harsanyi dividends \cite{harsanyi1963,grabisch1997}; we state it with its operation count on the edge lattice.
 
 \begin{theorem}[Polynomial-Time Shapley Computation]
 \label{thm:shapley}
@@ -643,7 +646,7 @@ H_{e, e'}(p \mathbf{1}) = \frac{\partial^2 F}{\partial x_e \partial x_{e'}} (p \
 
 \begin{theorem}[Spectral Curvature Decomposition]
 \label{thm:spectral_curvature}
-Under edge-exchangeable symmetry $S_{E^*}$, the Hessian $H(p \mathbf{1})$ is a symmetric matrix with zero diagonal and constant off-diagonal entries $h(p)$. The spectrum of $H(p \mathbf{1})$ consists of exactly two distinct eigenvalues:
+Under full edge symmetry $S_{E^*}$, the Hessian $H(p \mathbf{1})$ is a symmetric matrix with zero diagonal and constant off-diagonal entries $h(p)$. The spectrum of $H(p \mathbf{1})$ consists of exactly two distinct eigenvalues:
 \begin{enumerate}
     \item \textbf{Uniform-Direction Eigenvalue:} 
     \[
@@ -696,15 +699,15 @@ which do not depend on the choice of the pairs. Then $H_F(p\mathbf{1}) = a(p)\, 
 By $G_{\text{induced}}$-invariance, $H_{e,e'}(p\mathbf{1}) = \sum_{T \supseteq \{e,e'\}} \mu(T) p^{|T|-2}$ depends only on the orbit of the pair $\{e, e'\}$, and $S_n$ has exactly two orbits on pairs of distinct edges: pairs sharing a vertex and disjoint pairs. The diagonal vanishes because $F$ is multilinear. The line graph of $K_n$ is strongly regular with eigenvalues $2(n-2)$, $n-4$ and $-2$, of multiplicities $1$, $n-1$ and $n(n-3)/2$, the first with eigenvector $\mathbf{1}$ \cite{bollobas2001}. On $\mathbf{1}$, $\mathbf{J} - \mathbf{I} - A$ acts as $m - 1 - 2(n-2) = \binom{n-2}{2}$; on the other two eigenspaces, $\mathbf{J}$ vanishes and $\mathbf{J} - \mathbf{I} - A$ acts as $-1 - \theta$ for the eigenvalue $\theta$ of $A$.
 \end{proof}
 
-Under full edge-exchangeability $a = b = h$, and the proposition reduces to Theorem~\ref{thm:spectral_curvature}: $\lambda_1 = (m-1)h$ and $\lambda_2 = \lambda_3 = -h$. The spectral norm $\sigma_{\max}(H_F(p\mathbf{1})) = \max_i |\lambda_i|$ is therefore known exactly. Under the normalization of Theorem~\ref{thm:mean_field_convexity} it is $\mathcal{O}(1)$. With orbit coefficients fixed independently of $n$, a pair sharing a vertex spans $3$ vertices and a disjoint pair spans $4$, so an orbit whose graph has $v$ vertices contributes at most order $n^{v-3}$ to $a$ and $n^{v-4}$ to $b$, so $\lambda_1 = \mathcal{O}(n^{v-2})$ for the largest such $v$ (at most $2k$), and this order is attained when, for example, that orbit graph is a matching and no contributions cancel.
+Under full edge symmetry $a = b = h$, and the proposition reduces to Theorem~\ref{thm:spectral_curvature}: $\lambda_1 = (m-1)h$ and $\lambda_2 = \lambda_3 = -h$. The spectral norm $\sigma_{\max}(H_F(p\mathbf{1})) = \max_i |\lambda_i|$ is therefore known exactly. Under the normalization of Theorem~\ref{thm:mean_field_convexity} it is $\mathcal{O}(1)$. With orbit coefficients fixed independently of $n$, a pair sharing a vertex spans $3$ vertices and a disjoint pair spans $4$, so an orbit whose graph has $v$ vertices contributes at most order $n^{v-3}$ to $a$ and $n^{v-4}$ to $b$, so $\lambda_1 = \mathcal{O}(n^{v-2})$ for the largest such $v$ (at most $2k$), and this order is attained when, for example, that orbit graph is a matching and no contributions cancel.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     SECTION    6    PHASE TRANSITIONS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Edge-Exchangeable Models: Exact Theory}
+\section{Fully Edge-Symmetric Models: Exact Theory}
 \label{sec:phase_transitions}
-This section develops the exact theory of $S_{E^*}$-invariant (edge-exchangeable) $k$-order random graphs. They are precisely the mixtures of $G(n,M)$ models whose weights differ from the binomial ones by the exponential of a polynomial of degree $k$ in the edge count (Section~\ref{sec:gnm_mixtures}). Consequently they can be computed and sampled exactly (Section~\ref{sec:exact_computation}), their edge density obeys a law of large numbers and a central limit theorem whose limit is the mean-field equation (Section~\ref{sec:lln_clt}), and every threshold result for $G(n,M)$ transfers to them (Section~\ref{sec:transfer}). Section~\ref{sec:branching_process} treats sparse scalings. Motif-specific effects require the vertex-induced symmetry of Section~\ref{sec:k_order} and are treated in Section~\ref{sec:wedge_catalysis}.
+This section develops the exact theory of $S_{E^*}$-invariant (fully edge-symmetric) $k$-order random graphs. They are precisely the mixtures of $G(n,M)$ models whose weights differ from the binomial ones by the exponential of a polynomial of degree $k$ in the edge count (Section~\ref{sec:gnm_mixtures}). Consequently they can be computed and sampled exactly (Section~\ref{sec:exact_computation}), their edge density obeys a law of large numbers and a central limit theorem whose limit is the mean-field equation (Section~\ref{sec:lln_clt}), and every threshold result for $G(n,M)$ transfers to them (Section~\ref{sec:transfer}). Section~\ref{sec:branching_process} treats sparse scalings. Motif-specific effects require the vertex-induced symmetry of Section~\ref{sec:k_order} and are treated in Section~\ref{sec:wedge_catalysis}.
 
 \subsection{Mixtures of $G(n,M)$}
 \label{sec:gnm_mixtures}
@@ -722,9 +725,9 @@ and, conditional on $|S| = s$, the graph $S$ is uniformly distributed over the $
 By Lemma~\ref{lem:support_collapse}, $f(S) = \sum_{j=1}^{k} \mu_j \binom{|S|}{j}$, so $\mathbb{P}_f(S)$ depends on $S$ only through $|S|$. Summing over the $\binom{m}{s}$ subgraphs with $s$ edges gives $w(s)$, and all of them are equally likely given $|S| = s$.
 \end{proof}
 
-The converse identifies the edge-exchangeable $k$-order random graphs among all mixtures of $G(n,M)$.
+The converse identifies the fully edge-symmetric $k$-order random graphs among all mixtures of $G(n,M)$.
 
-\begin{theorem}[Characterization of Edge-Exchangeable Models]
+\begin{theorem}[Characterization of Fully Edge-Symmetric Models]
 \label{thm:gnm_converse}
 Let $\mathbb{P}$ be a probability measure on $2^{E^*}$ with $\mathbb{P}(S) > 0$ for every $S$. Then $\mathbb{P}$ is $S_{E^*}$-invariant if and only if it is a mixture of the models $G(n,M)$, $M = 0, \dots, m$, with weights $w(s) > 0$. In that case $\mathbb{P} = \mathbb{P}_f$ with $f(S) = \varphi(|S|)$, where
 \[
@@ -741,7 +744,7 @@ In particular, $f$ has order at most $k$ if and only if $\varphi$ coincides on $
 If $\mathbb{P}$ is $S_{E^*}$-invariant, it is constant on each class of subsets of equal size, because $S_{E^*}$ acts transitively on each class. So $\mathbb{P}$ is uniform given $|S| = s$, which is the mixture property with $w(s) = \mathbb{P}(|S| = s)$. Conversely, a mixture of $G(n,M)$ models gives $\mathbb{P}(S) = w(|S|) / \binom{m}{|S|}$, which is invariant. By Section~\ref{sec:gibbs_definition}, $\mathbb{P} = \mathbb{P}_f$ for $f(S) = \log \mathbb{P}(\emptyset) - \log \mathbb{P}(S) = \varphi(|S|)$. For $|T| = j$, the inversion formula gives $\mu(T) = \sum_{R \subseteq T} (-1)^{|T \setminus R|} \varphi(|R|) = \sum_{i=0}^{j} \binom{j}{i} (-1)^{j-i} \varphi(i) = \Delta^j \varphi(0)$. Grouping $f(S) = \sum_{T \subseteq S} \mu(T)$ by $|T|$ gives Newton's forward-difference formula $\varphi(s) = \sum_{j=0}^{s} \binom{s}{j} \Delta^j \varphi(0)$ for $0 \le s \le m$. If $\Delta^j \varphi(0) = 0$ for all $j > k$, this is a polynomial of degree at most $k$ in $s$. Conversely, if $\varphi = q$ on $\{0, \dots, m\}$ for a polynomial $q$ of degree at most $k$, then $\Delta^j \varphi(0) = \Delta^j q(0) = 0$ for $k < j \le m$, since $\Delta^j \varphi(0)$ uses only the values at $0, \dots, j$.
 \end{proof}
 
-Thus the edge-exchangeable $k$-order random graphs are exactly the mixtures of $G(n,M)$ with weights $w(s) \propto \binom{m}{s} e^{-q(s)}$ for a polynomial $q$ of degree at most $k$ with $q(0) = 0$. For $k = 1$ the weights are binomial and the mixture is $G(n,p)$, in agreement with Proposition~\ref{prop:er_baseline}.
+Thus the fully edge-symmetric $k$-order random graphs are exactly the mixtures of $G(n,M)$ with weights $w(s) \propto \binom{m}{s} e^{-q(s)}$ for a polynomial $q$ of degree at most $k$ with $q(0) = 0$. For $k = 1$ the weights are binomial and the mixture is $G(n,p)$, in agreement with Proposition~\ref{prop:er_baseline}.
 
 \subsection{Exact Computation and Sampling}
 \label{sec:exact_computation}
@@ -764,7 +767,7 @@ In the setting of Theorem~\ref{thm:gnm_mixture}:
 Items 1 and 2 restate Theorem~\ref{thm:gnm_mixture}. For item 3, given $|S| = s$ we have $\mathbb{P}(e \in S) = s/m$ and $\mathbb{P}(e, e' \in S) = s(s-1)/(m(m-1))$. Taking expectations, $m(m-1)\,\mathrm{Cov} = \mathbb{E}|S|^2 - \mathbb{E}|S| - \frac{m-1}{m}(\mathbb{E}|S|)^2 = \mathrm{Var}|S| + m\bar{p}^2 - m\bar{p}$.
 \end{proof}
 
-By item 2, edge-exchangeable models need no Markov chain sampling. The samplers of Section~\ref{sec:computational_mechanics} are needed only beyond edge exchangeability. If $\mu_j \le 0$ for all $j \ge 2$, then $f$ is submodular (Proposition~\ref{prop:submodular_symmetric}), so $\mathbb{P}_f$ is positively associated (Theorem~\ref{thm:fkg}), and by item 3 the edge count is over-dispersed. Attraction can only widen the law of $|S|$.
+By item 2, fully edge-symmetric models need no Markov chain sampling. The samplers of Section~\ref{sec:computational_mechanics} are needed only beyond full edge symmetry. If $\mu_j \le 0$ for all $j \ge 2$, then $f$ is submodular (Proposition~\ref{prop:submodular_symmetric}), so $\mathbb{P}_f$ is positively associated (Theorem~\ref{thm:fkg}), and by item 3 the edge count is over-dispersed. Attraction can only widen the law of $|S|$.
 
 \subsection{Law of Large Numbers and Central Limit Theorem}
 \label{sec:lln_clt}
@@ -820,7 +823,7 @@ When $\hat{\mu}_2 < -4$ (strong attraction), $g$ need not be concave. For exampl
 \begin{figure}[h!]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_mixture_k3.pdf}
-\caption{An edge-exchangeable model with $k = 3$, $\mu_2 = 0$ and $\mu_3 = -12/m^2$. (a) and (b): exact law of $|S|/m$ for $n = 100$, zoomed on the sparse and the dense mode, for the three values of $\mu_1$ at which the dense phase ($|S| \ge m/2$) carries probability $0.9$, $0.5$ and $0.1$. A change of $\mu_1$ by about $10^{-3}$ moves most of the mass from one mode to the other. (c): exact mean density $\mathbb{E}|S|/m$ for $n = 30, 100, 300$ near $\mu_1^c \approx 1.8686$, and the limit $\rho^*(\mu_1)$ of Theorem~\ref{thm:lln}, which jumps at $\mu_1^c$.}
+\caption{An fully edge-symmetric model with $k = 3$, $\mu_2 = 0$ and $\mu_3 = -12/m^2$. (a) and (b): exact law of $|S|/m$ for $n = 100$, zoomed on the sparse and the dense mode, for the three values of $\mu_1$ at which the dense phase ($|S| \ge m/2$) carries probability $0.9$, $0.5$ and $0.1$. A change of $\mu_1$ by about $10^{-3}$ moves most of the mass from one mode to the other. (c): exact mean density $\mathbb{E}|S|/m$ for $n = 30, 100, 300$ near $\mu_1^c \approx 1.8686$, and the limit $\rho^*(\mu_1)$ of Theorem~\ref{thm:lln}, which jumps at $\mu_1^c$.}
 \label{fig:mixture_k3}
 \end{figure}
 
@@ -841,7 +844,7 @@ For $G(n,p)$, $\sigma^2 = \rho^*(1-\rho^*)$ is the binomial value. Attractive hi
 
 \subsection{Transfer of Graph Properties}
 \label{sec:transfer}
-Because $\mathbb{P}_f$ is a mixture of $G(n,M)$ models, threshold results for $G(n,M)$ transfer to edge-exchangeable models, averaged over the law of the edge count.
+Because $\mathbb{P}_f$ is a mixture of $G(n,M)$ models, threshold results for $G(n,M)$ transfer to fully edge-symmetric models, averaged over the law of the edge count.
 
 \begin{theorem}[Transfer Principle]
 \label{thm:transfer}
@@ -881,9 +884,28 @@ The same argument applies to every increasing property with a known $G(n,M)$ thr
 
 \subsection{Sparse Scaling}
 \label{sec:branching_process}
-By Corollary~\ref{prop:shifted_percolation}, under full edge-exchangeability M\"obius coupling cannot move the percolation threshold expressed in the mean degree. It acts only through the law of the edge count, that is, through the relation between the coefficients $\mu_j$ and the edge density. Under the dense scaling of Section~\ref{sec:lln_clt} the mean degree is of order $n$, so those models are far above the percolation threshold.
+By Corollary~\ref{prop:shifted_percolation}, under full edge symmetry M\"obius coupling cannot move the percolation threshold expressed in the mean degree. It acts only through the law of the edge count, that is, through the relation between the coefficients $\mu_j$ and the edge density. Under the dense scaling of Section~\ref{sec:lln_clt} the mean degree is of order $n$, so those models are far above the percolation threshold.
 
-Reaching the threshold requires $\rho^* \sim 1/n$, that is $\mu_1 = \log n + \mathcal{O}(1)$; then $\hat{\mu}_2 \rho^* \to 0$, and the pairwise term has no effect on the threshold at this scale. A coupling that does act near the threshold must be of order $1/n$. For instance, with a repulsive coupling $\mu_2 = \hat{\mu}_2 / n$, $\hat{\mu}_2 \ge 0$, the sequence $\log w(s)$ is concave and its mode satisfies $\log\frac{m-s}{s} = \mu_1 + \hat{\mu}_2 s / n$ up to $\mathcal{O}(1/n)$, so the critical mean degree $c = 1$ is reached at $\mu_1 \approx \log(n-2) - \hat{\mu}_2 / 2$ instead of $\log(n-2)$. The threshold in the mean degree is still $c = 1$. An attractive coupling of this size ($\hat{\mu}_2 < 0$) is degenerate: the term $|\hat{\mu}_2| s^2 / (2n)$ grows like $n^3$ at $s \approx m$, so $w$ puts almost all its mass on near-complete graphs, and a sparse mode survives only as a metastable state.
+Reaching the threshold requires $\rho^* \sim 1/n$, that is $\mu_1 = \log n + \mathcal{O}(1)$; then $\hat{\mu}_2 \rho^* \to 0$, and the pairwise term of the dense scaling has no effect at this scale. A coupling that does act near the threshold must be of order $1/n$. For a repulsive coupling of this order the edge count concentrates, so Corollary~\ref{prop:shifted_percolation} applies.
+
+\begin{proposition}[Sparse Repulsive Scaling]
+\label{prop:sparse_repulsive}
+Let $k = 2$, fix $c > 0$ and $\hat{\mu}_2 \ge 0$, and let $\mu_2 = \hat{\mu}_2 / n$ and $\mu_1 = \log\frac{n-1}{c} - \frac{\hat{\mu}_2 c}{2}$. Then $2|S|/n \to c$ in probability. Consequently $|C_{\max}|/n \to \beta(c)$ in probability, and a giant component exists if and only if $c > 1$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:gnm_mixture}, $w(s+1)/w(s) = r(s) := \frac{m-s}{s+1} \exp\big(-\mu_1 - \hat{\mu}_2 s / n\big)$. Both factors decrease in $s$, so $\log r$ is decreasing. Let $s^* = cn/2$ and fix $\delta \in (0, \frac12)$. For $s = s^*(1+x)$ with $|x| \le 2\delta$ we have $m/s = (n-1)/(c(1+x))$, hence $\frac{m-s}{s+1} = \frac{n-1}{c(1+x)}(1 + \mathcal{O}(1/n))$ and
+\[
+\log r(s) = -\log(1+x) - \frac{\hat{\mu}_2 c\, x}{2} + \mathcal{O}(1/n).
+\]
+So there is $\eta > 0$ such that, for all large $n$, $\log r(s_+) \le -\eta$ at $s_+ = \lceil s^*(1+\delta) \rceil$ and $\log r(s_-) \ge \eta$ at $s_- = \lfloor s^*(1-\delta) \rfloor$. By monotonicity, $\log r(t) \le -\eta$ for all $t \ge s_+$ and $\log r(t) \ge \eta$ for all $t \le s_-$. For $s \ge s^*(1+2\delta)$ this gives $w(s) \le w(s_+) \prod_{t=s_+}^{s-1} r(t) \le e^{-\eta(\delta s^* - 1)}$, and for $s \le s^*(1-2\delta)$ similarly $w(s) \le w(s_-) \big/ \prod_{t=s}^{s_- - 1} r(t) \le e^{-\eta(\delta s^* - 1)}$. Summing over at most $m+1$ values of $s$,
+\[
+\mathbb{P}_f\Big( \Big| \frac{|S|}{s^*} - 1 \Big| \ge 2\delta \Big) \le (m+1)\, e^{\eta - \eta \delta c n / 2} \to 0 .
+\]
+The statement on the giant component is Corollary~\ref{prop:shifted_percolation}.
+\end{proof}
+
+At $c = 1$ the threshold is reached at $\mu_1 = \log(n-1) - \hat{\mu}_2/2$ instead of $\log(n-1)$: repulsion shifts the coefficient, while the threshold in the mean degree is still $c = 1$. An attractive coupling of this size ($\hat{\mu}_2 < 0$) is degenerate: the term $|\hat{\mu}_2| s^2 / (2n)$ grows like $n^3$ at $s \approx m$, so $w$ puts almost all its mass on near-complete graphs, and a sparse mode survives only as a metastable state. Motif-specific couplings, such as triangles, act at the dense scale only under an orbit-dependent scaling of the coefficients, which is developed in a companion paper \cite{rossi2026ii}.
 
 
 \subsection{Local Motif Effects: Exact Conditional Odds}
@@ -903,7 +925,7 @@ If $f$ is $G_{\text{induced}}$-invariant of order at most $k$, then $\Delta_e f(
 The two conditional probabilities are proportional to $\exp(-f(S \cup \{e\}))$ and $\exp(-f(S))$, which gives the ratio. The M\"obius expansion gives $\Delta_e f(S) = \sum_{T \subseteq S \cup \{e\},\, e \in T} \mu(T)$, and grouping the subsets $T$ by orbit gives the second formula. The triangles $T \ni e$ contained in $S \cup \{e\}$ are exactly the triangles closed by $e$, so they enter through the term $\mu_{K_3} N_{K_3}(e,S)$.
 \end{proof}
 
-Under full edge-exchangeability, $\Delta_e f(S)$ depends only on $|S|$, and by Theorem~\ref{thm:gnm_mixture} the clustering of $\mathbb{P}_f$ at a given edge count is exactly that of $G(n,M)$. Triangle catalysis is therefore a property of the vertex-induced model only.
+Under full edge symmetry, $\Delta_e f(S)$ depends only on $|S|$, and by Theorem~\ref{thm:gnm_mixture} the clustering of $\mathbb{P}_f$ at a given edge count is exactly that of $G(n,M)$. Triangle catalysis is therefore a property of the vertex-induced model only.
 
 \subsection{Degree Variance}
 \label{sec:degree_variance}
@@ -958,7 +980,7 @@ A(S \to S \Delta \{e\}) = \min\left(1, \exp\left( (-1)^{\mathbf{1}_{e \notin S}}
 
 \subsection{Numerical Experiments}
 \label{sec:percolation_validation}
-All numbers in this subsection are produced by the scripts in \texttt{code/paper-1} of the accompanying repository (\texttt{python run\_experiments.py}, fixed random seed), which also write every table below as a CSV file. Edge-exchangeable models are sampled exactly through Theorem~\ref{thm:gnm_mixture}: draw $|S|$ from $w$, then a uniform graph with $|S|$ edges. Vertex-induced models are sampled with the Metropolis--Hastings chain above.
+All numbers in this subsection are produced by the scripts in \texttt{code/paper-1} of the accompanying repository (\texttt{python run\_experiments.py}, fixed random seed), which also write every table below as a CSV file. Fully edge-symmetric models are sampled exactly through Theorem~\ref{thm:gnm_mixture}: draw $|S|$ from $w$, then a uniform graph with $|S|$ edges. Vertex-induced models are sampled with the Metropolis--Hastings chain above.
 
 \paragraph{Percolation (Corollary~\ref{prop:shifted_percolation}).}
 We take $k = 2$ with the repulsive pairwise coupling $\mu_2 = \hat{\mu}_2 / n$, $\hat{\mu}_2 \in \{0, 1, 2, 4\}$, and $n \in \{500, 2000, 8000\}$. For each $(n, \hat{\mu}_2)$ we scan $41$ values of $\mu_1$ in a window of width $2$ around the predicted critical value $\log(n-2) - \hat{\mu}_2/2$, with $200$ independent graphs per value. Figure~\ref{fig:percolation} plots $|C_{\max}|/n$ against the mean degree $2|S|/n$ for $n = 8000$: all four couplings fall on the single curve $\beta(c)$, as the corollary predicts. Table~\ref{tab:percolation} compares the predicted critical $\mu_1$ with the exact value at which $\mathbb{E}[2|S|/n] = 1$ (computed from $w$) and with the peak of the susceptibility $\chi = n\,\mathrm{Var}(|C_{\max}|/n)$. The predicted and exact values agree to within $0.002$. The susceptibility peaks at a mean degree slightly above $1$ that is the same for all couplings at a given $n$ and decreases with $n$ ($1.22$--$1.26$, $1.11$--$1.14$, $1.08$--$1.11$), the usual finite-size shift of the Erd\H{o}s--R\'enyi transition.
@@ -995,8 +1017,8 @@ $n$ & $\hat{\mu}_2$ & $\log(n-2) - \hat{\mu}_2/2$ & exact & $\chi$ peak & mean d
 \end{tabular}
 \end{table}
 
-\paragraph{Density transitions (Proposition~\ref{prop:edge_density}).}
-Figure~\ref{fig:density} shows the exact law of $|S|/m$ for $n = 100$, $\mu_2 = \hat{\mu}_2/m$ and $\mu_1 = -\hat{\mu}_2 (m-1)/(2m)$, which makes the law symmetric about $\frac{1}{2}$. For $\hat{\mu}_2 = -2$ it is concentrated at $\rho = 0.5$. At $\hat{\mu}_2 = -4$ it is flat-topped (two shallow modes at $0.488$ and $0.512$), and for $\hat{\mu}_2 = -6$ it is bimodal with modes at $0.071$ and $0.929$: the two coexisting densities of the first-order transition described after Proposition~\ref{prop:edge_density}.
+\paragraph{Density transitions (Corollary~\ref{prop:edge_density}).}
+Figure~\ref{fig:density} shows the exact law of $|S|/m$ for $n = 100$, $\mu_2 = \hat{\mu}_2/m$ and $\mu_1 = -\hat{\mu}_2 (m-1)/(2m)$, which makes the law symmetric about $\frac{1}{2}$. For $\hat{\mu}_2 = -2$ it is concentrated at $\rho = 0.5$. At $\hat{\mu}_2 = -4$ it is flat-topped (two shallow modes at $0.488$ and $0.512$), and for $\hat{\mu}_2 = -6$ it is bimodal with modes at $0.071$ and $0.929$: the two coexisting densities of the first-order transition described after Corollary~\ref{prop:edge_density}.
 
 \begin{figure}[h!]
 \centering
@@ -1081,7 +1103,7 @@ M\"obius inversion and uniqueness (Section~\ref{sec:mobius_inversion}) & \texttt
 Gibbs representation of full-support laws (Section~\ref{sec:gibbs_definition}) & \texttt{gibbs\_representation} \\
 Order one is edge independence (Proposition~\ref{prop:er_baseline}) & \texttt{hasOrderAtMost\_one\_iff\_independent} \\
 Invariance of M\"obius coefficients (Lemma~\ref{lem:mobius_invariance}) & \texttt{isInvariant\_iff\_mobius} \\
-Edge-exchangeable support collapse (Lemma~\ref{lem:support_collapse}) & \texttt{edgeExchangeable\_collapse} \\
+Fully edge-symmetric support collapse (Lemma~\ref{lem:support_collapse}) & \texttt{edgeExchangeable\_collapse} \\
 Topological blindness (Theorem~\ref{thm:topological_blindness}) & \texttt{isInvariant\_top\_iff} \\
 Symmetric submodularity criterion (Proposition~\ref{prop:submodular_symmetric}) & \texttt{isSubmodular\_symmetric\_iff} \\
 FKG lattice condition and positive association (Theorem~\ref{thm:fkg}) & \texttt{isSubmodular\_iff\_fkgLattice}, \\
@@ -1118,7 +1140,7 @@ The asymptotic results of Section~\ref{sec:phase_transitions} (Theorems~\ref{thm
 \subsection{Synthesis of Main Contributions}
 This work has established a unified mathematical framework bridging statistical mechanics over Boolean hypercubes $2^{E^*}$, variational mean-field theory, and polynomial-time cooperative game theory on edge networks $(E^*, f)$. By applying Jaynes' Maximum Entropy principle under $k$-order M\"obius interaction constraints, we constructed the canonical, least-biased Gibbs distribution over graph configurations without imposing ad-hoc structural dependencies.
 
-On the question of ERGM degeneracy, we proved that normalizing the M\"obius interaction coefficients according to the density scale $|\mu(T)| \le C / n^{2(|T|-1)}$ bounds the spectral norm of the energy Hessian by $\frac{\sqrt{e}}{2} C$, uniformly in $n$. For $C < 4$ this makes the mean-field free energy strictly convex, so the mean-field approximation has a single phase. For edge-exchangeable models the exact theory of Section~\ref{sec:phase_transitions} confirms this picture for $\mathbb{P}_f$ itself. For general $k$-order random graphs, Proposition~\ref{prop:dobrushin} turns this into statements about the Gibbs measure itself. Whenever the interaction constant $K(f)$ is below $4$, the edges satisfy Dobrushin's condition, correlations decay, and single-edge Glauber dynamics mixes in $\mathcal{O}(m \log m)$ steps. Under the orbit-dependent scaling $\mu_{\mathcal{O}} \propto n^{2 - v_{\mathcal{O}}}$ this covers triangle coefficients of order $1/n$ (Corollary~\ref{cor:interaction_constant}).
+On the question of ERGM degeneracy, we proved that normalizing the M\"obius interaction coefficients according to the density scale $|\mu(T)| \le C / n^{2(|T|-1)}$ bounds the spectral norm of the energy Hessian by $\frac{\sqrt{e}}{2} C$, uniformly in $n$. For $C < 4$ this makes the mean-field free energy strictly convex, so the mean-field approximation has a single phase. For fully edge-symmetric models the exact theory of Section~\ref{sec:phase_transitions} confirms this picture for $\mathbb{P}_f$ itself. For general $k$-order random graphs, Proposition~\ref{prop:dobrushin} turns this into statements about the Gibbs measure itself. Whenever the interaction constant $K(f)$ is below $4$, the edges satisfy Dobrushin's condition, correlations decay, and single-edge Glauber dynamics mixes in $\mathcal{O}(m \log m)$ steps. Under the orbit-dependent scaling $\mu_{\mathcal{O}} \propto n^{2 - v_{\mathcal{O}}}$ this covers triangle coefficients of order $1/n$ (Corollary~\ref{cor:interaction_constant}).
 
 \subsection{Game-Theoretic Allocation and Higher-Order Edge Centrality}
 From the perspective of cooperative network games, restricting interaction fields to order $k$ removes the exponential cost of the Shapley value, which in general sums over $m!$ orderings or $2^{m-1}$ coalitions of edges. For a $k$-order game it costs $\mathcal{O}(m^{k-1})$ per edge, and under symmetry it reduces to the closed form $f(E^*)/m$.
@@ -1126,12 +1148,13 @@ From the perspective of cooperative network games, restricting interaction field
 The gradient of the multilinear extension defines the multilinear marginal index $\mathcal{M}_e(p) = \frac{\partial F}{\partial x_e}(p \mathbf{1})$, the expected energy change from adding $e$ when the other edges are independent with probability $p$. Under either symmetry it takes the same value on every edge. For non-symmetric $k$-order models it becomes an edge-level centrality that decomposes into contributions of the motifs containing $e$, linking game-theoretic cost sharing to local motif geometry.
 
 \subsection{Symmetry Hierarchy and Physical Phase Boundaries}
-The symmetry hierarchy of Section~\ref{sec:k_order} (Table~\ref{tab:symmetry_hierarchy}) separates what the two symmetric classes can express. Full edge-exchangeability is an isotropic baseline that is topologically blind (Theorem~\ref{thm:topological_blindness}). Vertex symmetry restores sensitivity to shape through the subgraph counts of Theorem~\ref{thm:canonical_orbit}, with a number of parameters that does not grow with $n$.
-Under full edge-exchangeability the model is an exact mixture of $G(n,M)$ models (Theorem~\ref{thm:gnm_mixture}): M\"obius coupling leaves the percolation threshold in the mean degree at $c = 1$, changes the relation between the coefficients and the edge density, and modulates the degree variance through the variance of the edge count. Motif-specific effects such as triangle catalysis (Theorem~\ref{thm:triangle_catalysis}) require the vertex-induced symmetry, where an attractive triangle coefficient $\mu_{K_3} < 0$ multiplies the odds of each triangle-closing edge by $e^{|\mu_{K_3}|}$. The experiments of Section~\ref{sec:computational_mechanics} add a caution: with unscaled triangle coefficients the sparse, clustered states are only metastable, so motif effects at sparse densities depend on how the coefficients are scaled with $n$.
+The symmetry hierarchy of Section~\ref{sec:k_order} (Table~\ref{tab:symmetry_hierarchy}) separates what the two symmetric classes can express. Full edge symmetry is an isotropic baseline that is topologically blind (Theorem~\ref{thm:topological_blindness}). Vertex symmetry restores sensitivity to shape through the subgraph counts of Theorem~\ref{thm:canonical_orbit}, with a number of parameters that does not grow with $n$.
+Under full edge symmetry the model is an exact mixture of $G(n,M)$ models (Theorem~\ref{thm:gnm_mixture}): M\"obius coupling leaves the percolation threshold in the mean degree at $c = 1$, changes the relation between the coefficients and the edge density, and modulates the degree variance through the variance of the edge count. Motif-specific effects such as triangle catalysis (Theorem~\ref{thm:triangle_catalysis}) require the vertex-induced symmetry, where an attractive triangle coefficient $\mu_{K_3} < 0$ multiplies the odds of each triangle-closing edge by $e^{|\mu_{K_3}|}$. The experiments of Section~\ref{sec:computational_mechanics} add a caution: with unscaled triangle coefficients the sparse, clustered states are only metastable, so motif effects at sparse densities depend on how the coefficients are scaled with $n$. In the dense regime the scaling question is settled in a companion paper \cite{rossi2026ii}: under the orbit scaling $\mu_{\mathcal{O}} = \beta_{\mathcal{O}} n^{2 - v(\mathcal{O})}$, where $v(\mathcal{O})$ is the number of vertices of the orbit graph, every orbit contributes at the order of the entropy and the model has a graphon limit.
 
 \subsection{Future Research Horizons}
 Several promising directions emerge from this foundational framework:
 \begin{itemize}
+    \item \textbf{Dense Limits and Statistical Inference:} Graphon limits under the orbit scaling, the phase structure of attractive and repulsive models, estimation of the coefficients from one observed graph, and tests on real networks are developed in a companion paper \cite{rossi2026ii}.
     \item \textbf{Extension to Hypergraphs and Simplicial Complexes:} Generalizing $k$-order M\"obius expansions from the edge space of a graph to hyperedges and simplicial complexes, to model multi-body interactions in biological and physical systems.
     \item \textbf{Inhomogeneous and Community-Structured Coupling:} Relaxing global $S_n$-orbit invariance to localized or block-structured symmetry groups ($S_{n_1} \times S_{n_2}$), enabling the analysis of community-structured, spatial, or directed network games.
     \item \textbf{Mixing beyond Weak Coupling:} Proposition~\ref{prop:dobrushin} gives rapid mixing when $K(f) < 4$. Whether Glauber dynamics mixes rapidly in the whole region where the mean-field free energy has a unique minimizer, as Bhamidi, Bresler and Sly showed for vertex-symmetric subgraph-count models \cite{bhamidi2011}, is open for general $k$-order random graphs.
@@ -1147,7 +1170,7 @@ Several promising directions emerge from this foundational framework:
 This appendix records two open questions that the results of Sections~\ref{sec:phase_transitions} and~\ref{sec:computational_mechanics} leave.
 
 \subsection{A.1: Complexity of the Partition Function}
-Under either symmetry the Shapley value is the closed form $f(E^*)/m$ (Corollary~\ref{cor:shapley_symmetric}), so its computation poses no complexity question. For edge-exchangeable models the partition function is also easy: $Z_f$ is a single sum of $m+1$ terms (Theorem~\ref{thm:gnm_mixture}). The open problem is the vertex-invariant case.
+Under either symmetry the Shapley value is the closed form $f(E^*)/m$ (Corollary~\ref{cor:shapley_symmetric}), so its computation poses no complexity question. For fully edge-symmetric models the partition function is also easy: $Z_f$ is a single sum of $m+1$ terms (Theorem~\ref{thm:gnm_mixture}). The open problem is the vertex-invariant case.
 
 \begin{conjecture}[Partition Function of Vertex-Invariant Models]
 \label{conj:computational_barrier}
@@ -1157,7 +1180,7 @@ For fixed $k \ge 3$, computing $Z_f$, or the edge marginal $\mathbb{P}_f(e \in S
 A natural route is a reduction from subgraph counting, since $Z_f$ is a generating function for the joint counts of all graphs with at most $k$ edges. Approximation is easy at weak coupling: whenever $K(f) < 4$, $Z_f$ and the edge marginals admit fully polynomial randomized approximation schemes (Remark~\ref{rem:fpras}).
 
 \subsection{A.2: Discontinuous Percolation}
-For edge-exchangeable models the question of an explosive giant component is settled. By Corollary~\ref{prop:shifted_percolation}, whenever the mean degree concentrates, $|C_{\max}|/n$ is the continuous function $\beta(c)$. The only discontinuity is the density jump of Proposition~\ref{prop:edge_density} for $\hat{\mu}_2 < -4$, which occurs between dense states that both contain a giant component of size $(1 - o(1))n$. A sparse attractive coupling of order $1/n$ is degenerate (Section~\ref{sec:branching_process}). This is consistent with the theorem that Achlioptas-type explosive percolation processes have a continuous transition \cite{riordan2011}.
+For fully edge-symmetric models the question of an explosive giant component is settled. By Corollary~\ref{prop:shifted_percolation}, whenever the mean degree concentrates, $|C_{\max}|/n$ is the continuous function $\beta(c)$. The only discontinuity is the density jump of Corollary~\ref{prop:edge_density} for $\hat{\mu}_2 < -4$, which occurs between dense states that both contain a giant component of size $(1 - o(1))n$. A sparse attractive coupling of order $1/n$ is degenerate (Section~\ref{sec:branching_process}). This is consistent with the theorem that Achlioptas-type explosive percolation processes have a continuous transition \cite{riordan2011}.
 
 \begin{conjecture}[Continuity of the Giant Component]
 \label{conj:explosive_percolation}
