@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Inference for $k$-Order Random Graphs\\[2pt] \large Step I4: testing against Erd\H{o}s--R\'enyi from one graph}
+\author{Working note}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+From one graph one cannot test ``Erd\H{o}s--R\'enyi'' against all $k$-order models. One can only test ``no shape'', the hypothesis that every orbit coefficient depends on the orbit only through its number of edges. This hypothesis contains $G(n,p)$ and every edge-exchangeable model of Paper~1. Conditional on the edge count $M$, the null law is exactly $G(n,M)$ with no unknown parameter, so conditional tests are exact. For $k = 2$ the shape model given $M$ is a one-parameter exponential family in the wedge count, so the conditional wedge-count test (equivalently, the degree-variance test) is uniformly most powerful among conditional tests. Under the dense orbit scaling, wedge alternatives are detectable when $|\beta_{P_3}| \gg n^{-1/2}$ and undetectable when $|\beta_{P_3}| \ll n^{-1/2}$, with explicit power at the boundary. Seeded simulations at $n = 60, 120$ confirm the size and the boundary. Against triangle alternatives, the triangle and wedge statistics have about the same power at $p = 1/2$, because a triangle interaction shows up mostly as extra degree variance.
+\end{abstract}
+
+\section{What can be tested}
+
+The model is $\mathbb{P}(S) \propto \exp(-\sum_O \mu_O N_O(S))$ with the parameter vector $\mu = (\mu_O)$, written as $\mu_O = \lambda_{e(O)} + \gamma_O$ (I1--I2 note: $\lambda$ is the edge-count part, $\gamma$ the shape part, with $\gamma_{jK_2} = 0$).
+
+\begin{proposition}[Testable hypothesis]\label{prop:H0}
+Let $H_0^{\mathrm{ER}} = \{\mu_O = 0 \text{ for } e(O) \ge 2\}$ (Erd\H{o}s--R\'enyi) and $H_0 = \{\gamma = 0\}$ (no shape: $\mu_O$ depends only on $e(O)$). Then:
+\begin{enumerate}
+\item $H_0$ is the class of edge-exchangeable $k$-order models of Paper~1, and $H_0^{\mathrm{ER}} \subset H_0$;
+\item under every law in $H_0$, the conditional law of $S$ given $|S| = M$ is $G(n,M)$;
+\item consequently, for any statistic $t(S)$, the test that rejects when $t(S)$ exceeds the $(1-\alpha)$-quantile of $t$ under $G(n,|S|)$ has level at most $\alpha$ for every law in $H_0$, and it can be computed exactly or by Monte Carlo from $G(n,M)$ alone;
+\item no test based on one graph separates $H_0^{\mathrm{ER}}$ from $H_0 \setminus H_0^{\mathrm{ER}}$ beyond what the single number $|S|$ shows.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) and (2) are Proposition~3 of the I1--I2 note with $\gamma = 0$. (3) is the usual conditional-test argument: given $M$ the null law is fixed, so the conditional level is $\alpha$ for each $M$, hence also unconditionally. (4) Under $H_0$ the likelihood of $S$ factorises as $\mathbb{P}(|S| = M)\cdot \binom mM^{-1}$, so $|S|$ is sufficient for $H_0$.
+\end{proof}
+
+So ``is this graph Erd\H{o}s--R\'enyi?'' should be asked as ``does this graph have shape?''. Paper~1's edge-exchangeable models are exactly the null.
+
+\section{Order 2: an optimal test}
+
+For $k = 2$, the shape part is $\gamma = \mu_{P_3} - \mu_{2K_2}$, and given $|S| = M$,
+\[
+\mathbb{P}_\gamma(S \mid M) \propto \exp(-\gamma\, W(S)), \qquad W = N_{P_3} = \tfrac12\textstyle\sum_i d_i^2 - M .
+\]
+
+\begin{theorem}[UMP conditional test for $k = 2$]\label{thm:ump}
+For each $M$, $\{\mathbb{P}_\gamma(\cdot \mid M)\}_\gamma$ is a one-parameter exponential family with sufficient statistic $W$. Hence, for $H_0: \gamma = 0$ against $H_1: \gamma < 0$ (attractive wedges), the test that rejects for large $W$, calibrated under $G(n,M)$ (with randomisation on the boundary), is uniformly most powerful among level-$\alpha$ conditional tests. The same holds with ``small $W$'' for $\gamma > 0$, and the two-sided version is uniformly most powerful unbiased (Lehmann and Romano, \emph{Testing Statistical Hypotheses}, Ch.~3 and~4).
+\end{theorem}
+
+Since $\sum_i d_i^2 = 2W + 2M$, this is the same as the degree-variance test of the I3 note. We use the standardised form $Z_W = (W - \mathbb{E}[W \mid M])/\mathrm{sd}(W \mid M)$, where
+\[
+\mathbb{E}[W \mid M] = n\binom{n-1}{2}\frac{M(M-1)}{m(m-1)}
+\]
+under $G(n,M)$.
+
+\begin{proposition}[Detection boundary; heuristic]\label{prop:boundary}
+Under the dense scaling $\mu_{P_3} = \beta_w/n$, with $q = \rho^*(1-\rho^*)$ and $1 + \beta_w q > 0$, the mean of $Z_W$ under the alternative is approximately
+\[
+\Delta_n = \Big(\frac{1}{1+\beta_w q} - 1\Big)\sqrt{\frac n2}\ \approx\ -\beta_w\, q\, \sqrt{\frac n2}\quad (\beta_w \to 0),
+\]
+and $Z_W$ is approximately $N(\Delta_n, 1)$. So the one-sided level-$\alpha$ test has power about $\Phi(\Delta_n - z_\alpha)$. In particular, with $\beta_w = -c/\sqrt n$, the power tends to $\Phi(cq/\sqrt2 - z_\alpha)$: it tends to $1$ if $|\beta_w|\sqrt n \to \infty$ and to $\alpha$ if $|\beta_w|\sqrt n \to 0$.
+\end{proposition}
+
+\begin{proof}[Derivation]
+From the I3 note, the degree variance under the alternative is $nq/(1+\beta_w q)$ instead of $nq$, and $W - \mathbb{E}[W\mid M] = \frac12(\sum\delta_i^2 - \mathbb{E}_0\sum\delta_i^2)$ with $\delta_i = d_i - \bar d$. Under $G(n,M)$, $\sum\delta_i^2 \approx nq\,\chi^2_n$, so $\mathrm{sd}(W \mid M) \approx nq\sqrt{n/2}$, and the mean shift is $\frac12 n \cdot nq\,(\frac{1}{1+\beta_w q} - 1)$. Dividing gives $\Delta_n$.
+\end{proof}
+
+In terms of the unscaled coefficient, the wedge interaction is detectable from one graph exactly when $|\mu_{P_3}| \gg n^{-3/2}$. For comparison, the dense scaling $\mu_{P_3} \asymp n^{-1}$ of the limit notes is far inside the detectable region: there the predicted power tends to one.
+
+\section{Order 3: triangle alternatives}
+
+For triangles the natural conditional statistic is $Z_T = (T - \mathbb{E}[T\mid M])/\mathrm{sd}(T\mid M)$ with $\mathbb{E}[T \mid M] = \binom n3 \frac{M(M-1)(M-2)}{m(m-1)(m-2)}$. With $\mu_{K_3} = \beta_T/n$, the tilt $\exp(-\frac{\beta_T}{n} T)$ shifts $Z_T$ by about $-\frac{\beta_T}{n}\,\mathrm{sd}(T\mid M)$. At $p = 1/2$ the simulations give $\mathrm{sd}(T \mid M)/n^{3/2} \approx 0.099$ at $n = 60$ and $120$, so the shift is about $0.099\,c$ for $\beta_T = -c/\sqrt n$: the same $n^{-1/2}$ boundary as for wedges.
+
+Under $G(n,M)$ the two statistics are strongly correlated (correlation $0.86$ at $n = 60$ and $120$), because the part of the triangle count that varies given $M$ is dominated by degree fluctuations. So a test based on $T$ alone detects wedge alternatives too, and vice versa. To tell a triangle interaction from a wedge interaction, one must use the part of $T$ not explained by the degrees. This is the testing counterpart of the I3 outlook and remains to be done.
+
+\section{Simulation}
+
+Statistics $Z_W$ and $Z_T$ as above, with exact conditional means and with $\mathrm{sd}(\cdot \mid M)$ estimated from 2000 draws of $G(n, m/2)$. One-sided tests at $\alpha = 0.05$ reject for $Z > 1.645$. Alternatives at $\rho^* = 1/2$: wedge ($\mu_{K_2} = -\beta$, $\mu_{P_3} = \beta/n$) and triangle ($\mu_{K_2} = -\beta/4$, $\mu_{K_3} = \beta/n$), with $\beta = -c/\sqrt n$; 100 graphs per setting from 60 sweeps of seeded Glauber dynamics (script \texttt{I4\_test\_simulation.py}).
+
+\paragraph{Size.} Under $G(n,1/2)$ (1000 graphs, $p$ treated as unknown), the rejection rates are $0.045$ ($Z_W$) and $0.040$ ($Z_T$) at $n = 60$, and $0.064$ and $0.057$ at $n = 120$. These are within Monte Carlo error of $0.05$ (standard error $0.007$) or slightly above, as expected when the null standard deviation is estimated at $M = m/2$ rather than at the observed $M$.
+
+\begin{table}[h]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrcccccc}
+\toprule
+alternative & $n$ & $c$ & mean $Z_W$ & predicted $\Delta_n$ & power $Z_W$ & predicted power & mean $Z_T$ & power $Z_T$ \\
+\midrule
+wedge & 60 & 0 & 0.03 & 0 & 0.07 & 0.05 & $-0.04$ & 0.03 \\
+wedge & 60 & 8 & 1.60 & 1.91 & 0.45 & 0.60 & 1.30 & 0.39 \\
+wedge & 60 & 16 & 3.07 & (two phases) & 0.81 & -- & 1.58 & 0.44 \\
+wedge & 120 & 0 & $-0.11$ & 0 & 0.01 & 0.05 & $-0.03$ & 0.03 \\
+wedge & 120 & 8 & 1.51 & 1.73 & 0.41 & 0.53 & 1.19 & 0.36 \\
+wedge & 120 & 16 & 4.25 & 4.45 & 0.96 & 0.997 & 3.53 & 0.95 \\
+\midrule
+triangle & 60 & 8 & 0.65 & -- & 0.17 & -- & 0.78 & 0.20 \\
+triangle & 60 & 16 & 1.71 & -- & 0.56 & -- & 1.88 & 0.59 \\
+triangle & 120 & 8 & 0.59 & -- & 0.16 & -- & 0.62 & 0.16 \\
+triangle & 120 & 16 & 1.75 & -- & 0.51 & -- & 1.93 & 0.59 \\
+\bottomrule
+\end{tabular}
+\caption{Power of the conditional tests from one graph. ``Predicted'' uses Proposition~\ref{prop:boundary}. At $n = 60$, $c = 16$ gives $|\beta_w| = 2.07 > 2$, outside the single-phase region of L3 (for $k = 2$ that region is $|\beta_w| < 2$ when attractive), so no prediction is given. Triangle settings with $c = 0$ coincide with the wedge ones and are omitted.}
+\end{table}
+
+What the table supports:
+\begin{itemize}
+\item At fixed $c$, the power is about the same at $n = 60$ and $n = 120$ for $c = 8$, as the boundary $|\beta| \asymp n^{-1/2}$ predicts.
+\item The observed mean of $Z_W$ is 5--16\% below the Gaussian prediction, so the predicted power is optimistic at $c = 8$ ($0.53$ against $0.41$ at $n = 120$). Possible causes are incomplete Glauber mixing in 60 sweeps and the Gaussian approximation; not yet resolved.
+\item $Z_W$ is at least as powerful as $Z_T$ against wedge alternatives, as Theorem~\ref{thm:ump} requires. Against triangle alternatives, $Z_T$ is only slightly more powerful than $Z_W$ ($0.59$ against $0.51$--$0.56$ at $c = 16$).
+\end{itemize}
+
+\section{Summary of the inference steps}
+
+\begin{enumerate}
+\item The parameter vector is identifiable from the law (I1), but one graph informs only the shape part and one number from the edge-count part (I1--I2).
+\item The edge-count number is $\rho^*$, the limiting Erd\H{o}s--R\'enyi $p$, at rate $1/n$; shape parameters are estimable at rate $n^{-1/2}$ (I3, $k = 2$, heuristic).
+\item The right null hypothesis for one graph is ``no shape'', which includes all of Paper~1's edge-exchangeable models; conditional tests given $M$ are exact, optimal for $k = 2$, and detect shape coefficients of size $n^{-1/2}$ on the dense scale (I4).
+\end{enumerate}
+
+Open: a proof of the Gaussian approximation (a candidate route is the Dobrushin regime of the Paper~1 review), the separation of triangle from wedge effects, and a comparison with the ERGM-versus-Erd\H{o}s--R\'enyi tests of Bresler and Nagaraj (2018).
+
+\end{document}
