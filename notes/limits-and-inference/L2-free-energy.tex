@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.6cm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\cut}[1]{\lVert #1 \rVert_{\square}}
+\newcommand{\Wt}{\widetilde{\mathcal{W}}}
+
+\title{Limits of $k$-Order Random Graphs\\[2pt] \large Step L2: free energy, concentration and phase transitions}
+\author{Working note}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Under the dense orbit scaling of Step L1, the free energy $n^{-2}\log Z_n$ of a vertex-symmetric $k$-order random graph converges to $\psi(\beta) = \sup_W \{-T_\beta(W) - I(W)\}$, and the random graph lies within any cut distance $\eta$ of the maximisers except on an event of probability $e^{-\gamma n^2}$. Both follow from Theorem~3 of the L1 note and the results of Chatterjee and Diaconis. Two consequences are new in this setting. First, $\psi$ is convex in the orbit coefficients, and it is differentiable at $\beta$ exactly when all maximisers have the same orbit densities; at such $\beta$ the normalised mean of every orbit count converges to its density at the maximiser. Non-differentiability is the precise meaning of a phase transition. Second, coefficients that depend on $n$ and converge are covered, so the edge-exchangeable models of Paper~1, Section~6, are included, and their law of large numbers is recovered with the same exponential rate.
+\end{abstract}
+
+\section{Setting and the result we use}
+
+We keep the notation of the L1 note: orbits $O \in \mathcal{O}_k$ with $v(O)$ vertices and $e(O)$ edges, coefficients $\mu_O = \beta_O n^{2-v(O)}$, counts $N_O(S)$, empirical graphon $W_S$, and
+\[
+T_\beta(W) = \sum_{O} \frac{\beta_O}{|\Aut O|}\, t(O,W).
+\]
+The model is $\mathbb{P}_{n,\beta}(S) = e^{-f(S)}/Z_n(\beta)$ on the $2^{m}$ graphs $S \subseteq E^*$, with $f(S) = \sum_O \mu_O N_O(S)$. Write
+\[
+\psi_n(\beta) = \frac{1}{n^2}\log Z_n(\beta).
+\]
+$\Wt$ is the space of graphons up to measure-preserving relabelling, with the cut distance $\delta_\square$; it is compact (Lov\'asz and Szegedy). Following Chatterjee and Diaconis, put
+\[
+I(u) = \tfrac12 u\log u + \tfrac12 (1-u)\log(1-u), \qquad I(W) = \iint_{[0,1]^2} I\big(W(x,y)\big)\,dx\,dy ,
+\]
+a lower semicontinuous function on $\Wt$ (Chatterjee and Varadhan). Note $-I(\rho) = \frac12\eta(\rho)$, where $\eta$ is the binary entropy used in Paper~1.
+
+\begin{theorem}[Chatterjee and Diaconis 2013, Theorems 3.1 and 3.2]\label{thm:CD}
+Let $T$ be a bounded continuous function on $(\Wt,\delta_\square)$ and let $\mathbb{Q}_n(S) \propto \exp(n^2 T(W_S))$ on graphs on $[n]$. Then
+\[
+\lim_{n\to\infty} \frac{1}{n^2}\log \sum_{S} e^{n^2 T(W_S)} = \sup_{W \in \Wt} \big( T(W) - I(W) \big),
+\]
+the set $F^*$ of maximisers is non-empty and compact, and for every $\eta > 0$ there are $C,\gamma > 0$ with $\mathbb{Q}_n(\delta_\square(W_S, F^*) > \eta) \le C e^{-\gamma n^2}$ for all $n$.
+\end{theorem}
+
+\section{Free energy and concentration}
+
+We allow coefficients that depend on $n$, because the edge-exchangeable models of Paper~1 have them. Let $\beta^{(n)} \to \beta$ in $\mathbb{R}^{\mathcal{O}_k}$, and write $\mathbb{P}_n = \mathbb{P}_{n,\beta^{(n)}}$ and $Z_n = Z_n(\beta^{(n)})$.
+
+\begin{theorem}[Free energy and concentration]\label{thm:L2}
+Let $\Phi_\beta(W) = -T_\beta(W) - I(W)$ and $F^*_\beta = \arg\max_{\Wt} \Phi_\beta$. Then
+\begin{enumerate}
+\item $\displaystyle \lim_{n\to\infty} \frac{1}{n^2}\log Z_n = \psi(\beta) := \sup_{W \in \Wt} \Phi_\beta(W)$, and $F^*_\beta$ is non-empty and compact;
+\item for every $\eta > 0$ there is $\gamma > 0$ with $\mathbb{P}_n\big(\delta_\square(W_S, F^*_\beta) > \eta\big) \le e^{-\gamma n^2}$ for all large $n$;
+\item for every orbit $O$ and every $\eta > 0$ there is $\gamma > 0$ with
+\[
+\mathbb{P}_n\Big( \operatorname{dist}\Big( \frac{N_O(S)}{n^{v(O)}},\ \Big\{\frac{t(O,W)}{|\Aut O|} : W \in F^*_\beta\Big\}\Big) > \eta \Big) \le e^{-\gamma n^2}\quad\text{for all large } n.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\mathbb{Q}_n \propto \exp(-n^2 T_\beta(W_S))$, which is Theorem~\ref{thm:CD} with $T = -T_\beta$; $T_\beta$ is bounded and continuous by the L1 note, Theorem~3(2). By the L1 note, Theorem~3(1), applied with $\beta^{(n)}$, and since $|t(O,W)| \le 1$,
+\[
+\sup_S \big| f(S) - n^2 T_\beta(W_S) \big| \le K_1^{(n)} n + n^2 \sum_O \frac{|\beta^{(n)}_O - \beta_O|}{|\Aut O|} =: \varepsilon_n n^2, \qquad \varepsilon_n \to 0,
+\]
+where $K_1^{(n)}$ is $K_1$ for $\beta^{(n)}$ and stays bounded.
+
+(1) Termwise, $e^{-\varepsilon_n n^2} e^{-n^2 T_\beta(W_S)} \le e^{-f(S)} \le e^{\varepsilon_n n^2} e^{-n^2 T_\beta(W_S)}$. Summing over $S$, $|n^{-2}\log Z_n - n^{-2}\log Z^{\mathbb{Q}}_n| \le \varepsilon_n \to 0$, and Theorem~\ref{thm:CD} gives the limit.
+
+(2) For any set $A$ of graphs, the same bounds give $\mathbb{P}_n(A) \le e^{2\varepsilon_n n^2}\, \mathbb{Q}_n(A)$. With $A = \{\delta_\square(W_S,F^*_\beta) > \eta\}$ and $C, \gamma_0$ from Theorem~\ref{thm:CD}, $\mathbb{P}_n(A) \le C e^{-(\gamma_0 - 2\varepsilon_n) n^2} \le e^{-\gamma_0 n^2/2}$ once $\varepsilon_n < \gamma_0/8$ and $n$ is large.
+
+(3) By the L1 note, Lemma~2, $|N_O(S)/n^{v(O)} - t(O,W_S)/|\Aut O|| \le \binom{v(O)}{2}/n$. Since $t(O,\cdot)$ is $e(O)$-Lipschitz for $\delta_\square$, $\delta_\square(W_S,F^*_\beta) \le \eta'$ puts $t(O,W_S)/|\Aut O|$ within $e(O)\eta'$ of the set. Take $\eta' = \eta/(2e(O))$ in (2).
+\end{proof}
+
+\begin{corollary}[Law of large numbers]\label{cor:lln}
+If all maximisers have the same density vector $\tau = (t(O,W))_{O}$, $W \in F^*_\beta$ (in particular if $F^*_\beta$ is a single point), then $N_O(S)/n^{v(O)} \to \tau_O/|\Aut O|$ for every orbit, with probability $1 - e^{-\gamma n^2}$ for each $\eta$-neighbourhood. If $F^*_\beta = \{W^*\}$, then $W_S \to W^*$ in $\delta_\square$ in the same sense.
+\end{corollary}
+
+\section{Convexity and phase transitions}
+
+\begin{theorem}[Differentiability of the free energy]\label{thm:diff}
+\begin{enumerate}
+\item $\psi_n$ and $\psi$ are convex functions of $\beta \in \mathbb{R}^{\mathcal{O}_k}$, and
+\[
+\frac{\partial \psi_n}{\partial \beta_O}(\beta) = -\frac{\mathbb{E}_{n,\beta}[N_O(S)]}{n^{v(O)}} .
+\]
+\item For every $W \in F^*_\beta$, the vector $g(W) = \big(-t(O,W)/|\Aut O|\big)_O$ is a subgradient of $\psi$ at $\beta$.
+\item $\psi$ is differentiable at $\beta$ if and only if $g$ is constant on $F^*_\beta$. Then $\nabla\psi(\beta) = g(W)$ for any $W \in F^*_\beta$, and
+\[
+\lim_{n\to\infty} \frac{\mathbb{E}_{n,\beta}[N_O(S)]}{n^{v(O)}} = \frac{t(O,W)}{|\Aut O|}\qquad\text{for every orbit } O .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $n^2\psi_n(\beta) = \log \sum_S \exp\big(-\sum_O \beta_O n^{2-v(O)} N_O(S)\big)$ is a log-sum-exp of linear functions of $\beta$, hence convex, with the stated gradient. $\psi$ is a pointwise limit of convex functions (Theorem~\ref{thm:L2}(1)), hence convex. It is also a supremum of the affine functions $\beta \mapsto \Phi_\beta(W)$, which gives convexity directly.
+
+(2) Let $W \in F^*_\beta$. For any $\beta'$, $\psi(\beta') \ge \Phi_{\beta'}(W) = \Phi_\beta(W) + \langle \beta' - \beta, g(W)\rangle = \psi(\beta) + \langle \beta'-\beta, g(W)\rangle$.
+
+(3) If $W_1, W_2 \in F^*_\beta$ have $g(W_1) \ne g(W_2)$, both are subgradients by (2), so $\psi$ is not differentiable. Conversely, suppose $g \equiv \bar g$ on $F^*_\beta$. Fix a direction $d$ and $\varepsilon \downarrow 0$, and pick $W_\varepsilon \in F^*_{\beta+\varepsilon d}$ (non-empty by Theorem~\ref{thm:L2}(1)). Then
+\[
+\psi(\beta+\varepsilon d) = \Phi_{\beta}(W_\varepsilon) + \varepsilon\langle d, g(W_\varepsilon)\rangle \le \psi(\beta) + \varepsilon\langle d, g(W_\varepsilon)\rangle .
+\]
+By compactness of $\Wt$, every sequence $\varepsilon_j \downarrow 0$ has a subsequence along which $W_{\varepsilon_j} \to \bar W$. Since $\psi$ is convex and finite, it is continuous, so $\Phi_\beta(W_{\varepsilon_j}) \ge \psi(\beta + \varepsilon_j d) - \varepsilon_j |\langle d, g(W_{\varepsilon_j})\rangle| \to \psi(\beta)$; $\Phi_\beta$ is upper semicontinuous ($T_\beta$ continuous, $I$ lower semicontinuous), so $\Phi_\beta(\bar W) \ge \psi(\beta)$ and $\bar W \in F^*_\beta$. As $g$ is continuous, $g(W_{\varepsilon_j}) \to g(\bar W) = \bar g$. Hence the one-sided derivative satisfies $\psi'(\beta; d) \le \langle d, \bar g\rangle$, and (2) gives $\psi'(\beta; d) \ge \langle d, \bar g\rangle$. So $\psi'(\beta;\cdot)$ is linear and $\psi$ is differentiable with gradient $\bar g$.
+
+For the limit of the means: $\psi_n$ are convex, differentiable and converge pointwise to $\psi$, which is differentiable at $\beta$. By Griffiths' lemma (a standard fact of convex analysis: Rockafellar, \emph{Convex Analysis}, Theorem~24.5), $\nabla\psi_n(\beta) \to \nabla\psi(\beta)$, and (1) identifies the components.
+\end{proof}
+
+\begin{remark}[Phase transitions]
+Theorem~\ref{thm:diff} gives a precise definition: a \emph{phase transition} of the dense $k$-order model is a point where $\psi$ is not differentiable, equivalently where two maximisers have different orbit densities. Away from such points the orbit counts satisfy both a law of large numbers in probability (Corollary~\ref{cor:lln}) and in mean. At such points, the graph is close to one of several phases, but Theorem~\ref{thm:L2} does not say which, nor with what probability. In the attractive regime, Step L3 reduces the question to the one-variable function of Paper~1, Section~6, where the phases are the global maximisers of $g$.
+\end{remark}
+
+\section{Consistency with Paper 1}
+
+\begin{corollary}[Edge-exchangeable models]\label{cor:paper1}
+Let $\mu(T) = \hat\mu_{|T|}/m^{|T|-1}$ as in Paper~1, Section~6. Then $\beta^{(n)} \to \beta$ with $\beta_{jK_2} = 2^{j-1}\hat\mu_j$ and $\beta_O = 0$ otherwise (L1 note, Proposition~5), so Theorem~\ref{thm:L2} applies with
+\[
+\Phi_\beta(W) = -\sum_{j=1}^k \frac{\hat\mu_j}{2\,j!}\, t(K_2,W)^j - I(W).
+\]
+For fixed edge density $\rho = t(K_2,W)$, Jensen's inequality ($I$ is convex) gives $I(W) \ge I(\rho)$, with equality only for $W \equiv \rho$. Hence every maximiser is a constant graphon $\rho$ with $\rho$ a global maximiser of $\frac12 g(\rho)$, where $g$ is the function of Paper~1's law of large numbers. Theorem~\ref{thm:L2}(3) with $O = K_2$ then recovers that theorem: $|S|/m$ concentrates on the maximisers of $g$ with probability $1 - e^{-\gamma n^2}$, the same rate as Paper~1's $e^{-c\,m}$.
+\end{corollary}
+
+\begin{proof}
+Only the edge density enters $T_\beta$, so replacing $W$ by the constant $t(K_2,W)$ keeps $T_\beta$ and does not increase $I$; strict convexity of $I$ makes the inequality strict unless $W$ is a.e.\ constant. On constants, $\Phi_\beta(\rho) = \frac12\eta(\rho) - \sum_j \hat\mu_j \rho^j/(2\,j!) = \frac12 g(\rho)$. Finally $|S|/m = N_{K_2}(S)/m$ and $N_{K_2}/n^2 \to \rho/2$ with $m \sim n^2/2$.
+\end{proof}
+
+This corollary is a check that the L1 scaling and the graphon picture reproduce Paper~1 exactly. Step L3 extends its conclusion (constant maximisers) from the edge-exchangeable case to every attractive vertex-symmetric model.
+
+\begin{thebibliography}{9}
+\bibitem{CD13} S.~Chatterjee and P.~Diaconis, Estimating and understanding exponential random graph models, \emph{Ann. Statist.} 41 (2013), 2428--2461.
+\bibitem{CV11} S.~Chatterjee and S.~R.~S.~Varadhan, The large deviation principle for the Erd\H{o}s--R\'enyi random graph, \emph{European J. Combin.} 32 (2011), 1000--1017.
+\bibitem{LS07} L.~Lov\'asz and B.~Szegedy, Szemer\'edi's lemma for the analyst, \emph{Geom. Funct. Anal.} 17 (2007), 252--270.
+\bibitem{Roc70} R.~T.~Rockafellar, \emph{Convex Analysis}, Princeton University Press, 1970.
+\end{thebibliography}
+
+\end{document}
