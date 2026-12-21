@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Inference for $k$-Order Random Graphs\\[2pt] \large Step I5: the one-graph tests on real networks}
+\author{Working note}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We apply the exact conditional tests of the I4 note to four public networks (Zachary's karate club, the Florentine marriage network, the Les Mis\'erables co-appearance network and the \emph{C.~elegans} neural network) and add a second, degree-preserving rung. Rung~1 tests ``no shape'' (all orbit coefficients depend only on the number of edges; Erd\H{o}s--R\'enyi is the case with no interaction at all) given the edge count, with null $G(n,M)$. Rung~2 tests ``order~2 is enough'' given the degree sequence: we show that every model of order $k = 2$, and more generally every model whose energy is a function of the degrees, is uniform on graphs with the observed degrees, so the degree-preserving triangle test is exact for that whole class. Results: the Florentine network is consistent with no shape at all; karate rejects no shape but is consistent with order~2 (its triangles are what its degrees produce); Les Mis\'erables and \emph{C.~elegans} reject both, with $2.4$ and $1.6$ times the triangles that their degrees produce. A yeast protein-interaction network from BioGRID will be added.
+\end{abstract}
+
+\section{Two exact conditional tests}
+
+The model is $\mathbb{P}(S) \propto \exp(-\sum_O \mu_O N_O(S))$, with the orbit-parameter vector $\mu = (\mu_O)$ as in Paper~1. Write $M = |S|$, $W = N_{P_3}(S) = \sum_v \binom{d_v}{2}$ (wedges) and $T = N_{K_3}(S)$ (triangles).
+
+\paragraph{Rung 1: no shape, given $M$ (I4 note).} Under $H_0 = \{\mu_O \text{ depends only on } e(O)\}$, which contains Erd\H{o}s--R\'enyi $G(n,p)$ and every edge-exchangeable model of Paper~1, the law of $S$ given $M$ is $G(n,M)$ exactly. The statistics are $Z_W = (W - \mathbb{E}[W \mid M])/\mathrm{sd}_W$ and $Z_T$ likewise, with exact $G(n,M)$ means. Since $W = \tfrac12\sum_v d_v^2 - M$, the wedge test is a test of the degree variance.
+
+\paragraph{Rung 2: order 2 is enough, given the degrees.}
+\begin{proposition}\label{prop:deg}
+Let $d(S)$ be the degree sequence of $S$. If the energy $f(S) = \sum_O \mu_O N_O(S)$ is a function of $d(S)$, then the law of $S$ given $d(S) = d$ is uniform on simple graphs with degree sequence $d$. This holds for every model of order $k = 2$, and for order-3 models whose only order-3 orbit is the star $K_{1,3}$.
+\end{proposition}
+\begin{proof}
+$\mathbb{P}(S \mid d(S) = d) \propto \exp(-f(S))\,\mathbf 1\{d(S) = d\}$, and $f$ is constant on the event. For $k = 2$ the orbits are $K_2$, $P_3$ and $2K_2$, with $N_{K_2} = M = \tfrac12\sum_v d_v$, $N_{P_3} = \sum_v \binom{d_v}{2}$ and $N_{2K_2} = \binom{M}{2} - N_{P_3}$, all functions of $d$. Likewise $N_{K_{1,3}} = \sum_v \binom{d_v}{3}$.
+\end{proof}
+
+So the triangle test against the uniform law on graphs with the observed degrees is exact for the whole order-2 class, with every order-2 coefficient unknown. It asks whether an order-3 interaction (triangle, or the order-3 orbits $P_4$, $P_3 \sqcup K_2$, $3K_2$ that are not functions of the degrees) is needed. This separates a triangle effect from the wedge (degree) effect, which rung~1 cannot do: in I4 the two rung-1 statistics had correlation $0.86$ under $G(n,M)$.
+
+\paragraph{Computation.} Null distributions are seeded Monte Carlo: 2000 draws of $G(n,M)$ for rung~1; for rung~2, 1000 states of a double-edge-swap chain (burn-in $50M$ proposed swaps, $5M$ between recorded states). The swap chain is symmetric, so its stationary law is uniform on graphs with the given degrees (the space is connected under swaps). One-sided $p$-values are $(1 + \#\{\text{null} \ge \text{obs}\})/(1 + \text{reps})$, so the smallest possible values are $0.0005$ (rung~1) and $0.001$ (rung~2); we report $Z$ to show how far past that floor a result is. Script: \texttt{I5\_real\_networks.py}; output \texttt{i5\_results.csv}.
+
+\section{Data}
+All graphs are made simple and undirected (multi-edges merged, loops and directions dropped), and isolated vertices are removed.
+\begin{itemize}
+\item \textbf{Zachary karate club} ($n=34$, $M=78$) and \textbf{Les Mis\'erables} ($n=77$, $M=254$; weights ignored): copies shipped with NetworkX 3.7.
+\item \textbf{Florentine marriages} ($n=15$, $M=20$): NetworkX copy, which leaves out the isolated Pucci family.
+\item \textbf{\emph{C.~elegans} neural network} ($n=297$, $M=2148$ after symmetrising): Newman's \texttt{celegansneural.gml} (Watts--Strogatz data), copy in the igraph repository.
+\end{itemize}
+
+\section{Results}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& & & & \multicolumn{2}{c}{Rung 1 (given $M$)} & \multicolumn{4}{c}{Rung 2 (given degrees)} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-10}
+Network & $n$ & $M$ & density & $Z_W$ & $Z_T$ & $T$ & $\mathbb{E}_{\deg} T$ & $T/\mathbb{E}_{\deg}T$ & $p$ \\
+\midrule
+Florentine & 15 & 20 & 0.190 & $-0.10$ & $0.15$ & 3 & 2.48 & 1.21 & 0.48 \\
+Karate & 34 & 78 & 0.139 & $12.2$ & $8.0$ & 45 & 39.5 & 1.14 & 0.14 \\
+Les Mis\'erables & 77 & 254 & 0.087 & $31.5$ & $59.9$ & 467 & 196.4 & 2.38 & $0.001$ ($Z=22.4$) \\
+\emph{C.~elegans} & 297 & 2148 & 0.049 & $140.4$ & $122.8$ & 3241 & 2059.2 & 1.57 & $0.001$ ($Z=20.3$) \\
+\bottomrule
+\end{tabular}
+\caption{Rung-1 $p$-values are $0.55$ and $0.53$ for Florentine and at the floor $0.0005$ for the other three. Density is $\rho = M/\binom n2$, the Erd\H{o}s--R\'enyi $p$ that matches the edge count.}
+\label{tab:res}
+\end{table}
+
+\paragraph{Reading.}
+\begin{enumerate}
+\item \textbf{Florentine:} nothing is rejected. With $n = 15$ this is expected from the I4 power analysis: only $|\beta_{P_3}| \gg n^{-1/2}$ is detectable, and at $n=15$ the test has little power. The data are consistent with Erd\H{o}s--R\'enyi with $p \approx 0.19$, but they cannot show it is right.
+\item \textbf{Karate:} no shape is rejected by both statistics, but the triangles are what the degrees produce ($45$ against $39.5$, $p = 0.14$). An order-2 model (wedge coefficient, i.e.\ degree spread) fits the triangle count; no order-3 term is needed for it.
+\item \textbf{Les Mis\'erables and \emph{C.~elegans}:} both rungs reject. Given the degrees there are still $2.4$ and $1.6$ times the expected triangles, so these networks need an attractive order-3 coefficient (in the sign convention $\exp(-f)$, a negative triangle coefficient), not just degree spread.
+\end{enumerate}
+
+\begin{remark}[Degree spread and the dense theory]
+The I3/L4 notes predict, for a dense model with limiting density $\rho$ (the Erd\H{o}s--R\'enyi $p$) and $q = \rho(1-\rho)$, a degree variance $s^2 \approx nq/(1 + b_{\mathrm{eff}} q)$. The observed ratios $s^2/(nq)$ are $0.79$ (Florentine), $3.6$ (karate), $5.9$ (Les Mis\'erables) and $12.1$ (\emph{C.~elegans}). The last three are far above $1$, i.e.\ strongly attractive wedges. Solving for $b_{\mathrm{eff}}$ gives $-6.0$, $-10.5$ and $-19.7$ ($+1.7$ for Florentine). These numbers are descriptive only: these graphs are sparse (density $0.05$--$0.14$) with heavy-tailed degrees, outside the dense regime in which the formula was derived, and the edge-count part of the parameter vector is not estimable from one graph anyway (I3 note).
+\end{remark}
+
+\begin{remark}[What the tests do not show]
+A rejection says the observed graph is unlikely under the null class; it does not identify which orbit coefficients are non-zero. In particular rung~2 rejects for any order-3 orbit that is not a function of the degrees, not only the triangle; the triangle statistic is the natural one (it has the largest Glauber increment), but $P_4$ or $3K_2$ effects would also move it. Sparse networks such as these are the regime of Papers~3--4; a sparse version of the limit theory (plan item L5) is not done.
+\end{remark}
+
+\section{Still to do}
+Yeast protein--protein interactions from BioGRID (release 5.0.263): physical interactions with both partners in \emph{S.~cerevisiae} (taxon 559292), self-interactions dropped, optionally only pairs reported by at least two experiments, as a high-confidence set. The same script runs on the resulting edge list. Protein-interaction data have strong measurement bias (bait proteins, well-studied proteins and complex-purification methods all inflate degrees and triangles), so a rejection there says as much about the assays as about the biology.
+
+\end{document}
