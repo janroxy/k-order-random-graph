@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-We apply the exact conditional tests of the I4 note to four public networks (Zachary's karate club, the Florentine marriage network, the Les Mis\'erables co-appearance network and the \emph{C.~elegans} neural network) and add a second, degree-preserving rung. Rung~1 tests ``no shape'' (all orbit coefficients depend only on the number of edges; Erd\H{o}s--R\'enyi is the case with no interaction at all) given the edge count, with null $G(n,M)$. Rung~2 tests ``order~2 is enough'' given the degree sequence: we show that every model of order $k = 2$, and more generally every model whose energy is a function of the degrees, is uniform on graphs with the observed degrees, so the degree-preserving triangle test is exact for that whole class. Results: the Florentine network is consistent with no shape at all; karate rejects no shape but is consistent with order~2 (its triangles are what its degrees produce); Les Mis\'erables and \emph{C.~elegans} reject both, with $2.4$ and $1.6$ times the triangles that their degrees produce. A yeast protein-interaction network from BioGRID will be added.
+We apply the exact conditional tests of the I4 note to four classic networks (Zachary's karate club, the Florentine marriage network, the Les Mis\'erables co-appearance network and the \emph{C.~elegans} neural network) and to the yeast protein-interaction network from BioGRID, and add a second, degree-preserving rung. Rung~1 tests ``no shape'' (all orbit coefficients depend only on the number of edges; Erd\H{o}s--R\'enyi is the case with no interaction at all) given the edge count, with null $G(n,M)$. Rung~2 tests ``order~2 is enough'' given the degree sequence: we show that every model of order $k = 2$, and more generally every model whose energy is a function of the degrees, is uniform on graphs with the observed degrees, so the degree-preserving triangle test is exact for that whole class. Results: the Florentine network is consistent with no shape at all; karate rejects no shape but is consistent with order~2 (its triangles are what its degrees produce); Les Mis\'erables and \emph{C.~elegans} reject both, with $2.4$ and $1.6$ times the triangles that their degrees produce. The yeast network rejects both too: $3.8$ times the degree-expected triangles among interactions reported in at least two publications, and $1.2$ times in the full physical set, where a few very high-degree proteins from mass-spectrometry pull-downs already explain most triangles.
 \end{abstract}
 
 \section{Two exact conditional tests}
@@ -38,7 +38,7 @@ $\mathbb{P}(S \mid d(S) = d) \propto \exp(-f(S))\,\mathbf 1\{d(S) = d\}$, and $f
 
 So the triangle test against the uniform law on graphs with the observed degrees is exact for the whole order-2 class, with every order-2 coefficient unknown. It asks whether an order-3 interaction (triangle, or the order-3 orbits $P_4$, $P_3 \sqcup K_2$, $3K_2$ that are not functions of the degrees) is needed. This separates a triangle effect from the wedge (degree) effect, which rung~1 cannot do: in I4 the two rung-1 statistics had correlation $0.86$ under $G(n,M)$.
 
-\paragraph{Computation.} Null distributions are seeded Monte Carlo: 2000 draws of $G(n,M)$ for rung~1; for rung~2, 1000 states of a double-edge-swap chain (burn-in $50M$ proposed swaps, $5M$ between recorded states). The swap chain is symmetric, so its stationary law is uniform on graphs with the given degrees (the space is connected under swaps). One-sided $p$-values are $(1 + \#\{\text{null} \ge \text{obs}\})/(1 + \text{reps})$, so the smallest possible values are $0.0005$ (rung~1) and $0.001$ (rung~2); we report $Z$ to show how far past that floor a result is. Script: \texttt{I5\_real\_networks.py}; output \texttt{i5\_results.csv}.
+\paragraph{Computation.} Null distributions are seeded Monte Carlo. For the four classic networks: 2000 draws of $G(n,M)$ for rung~1; for rung~2, 1000 states of a double-edge-swap chain (burn-in $50M$ proposed swaps, $5M$ between recorded states). For the yeast networks, to keep the run time down: 200 draws and 200 states (burn-in $50M$, thinning $2M$) for the two-publication set, 100 and 100 (burn-in $20M$, thinning $M$) for the full set. The triangle count is updated at each accepted swap, and the burn-in traces level off within the first few multiples of $M$. The swap chain is symmetric, so its stationary law is uniform on graphs with the given degrees (the space is connected under swaps). One-sided $p$-values are $(1 + \#\{\text{null} \ge \text{obs}\})/(1 + \text{reps})$, so the smallest possible values are $0.0005$ and $0.001$ for the classic networks and $0.005$ and $0.0099$ for yeast; we report $Z$ to show how far past that floor a result is. Scripts: \texttt{I5\_real\_networks.py} (tests) and \texttt{I5\_biogrid\_yeast.py} (yeast edge lists); output \texttt{i5\_results.csv}. The whole run takes about 12 minutes on one core.
 
 \section{Data}
 All graphs are made simple and undirected (multi-edges merged, loops and directions dropped), and isolated vertices are removed.
@@ -46,12 +46,13 @@ All graphs are made simple and undirected (multi-edges merged, loops and directi
 \item \textbf{Zachary karate club} ($n=34$, $M=78$) and \textbf{Les Mis\'erables} ($n=77$, $M=254$; weights ignored): copies shipped with NetworkX 3.7.
 \item \textbf{Florentine marriages} ($n=15$, $M=20$): NetworkX copy, which leaves out the isolated Pucci family.
 \item \textbf{\emph{C.~elegans} neural network} ($n=297$, $M=2148$ after symmetrising): Newman's \texttt{celegansneural.gml} (Watts--Strogatz data), copy in the igraph repository.
+\item \textbf{Yeast protein interactions}: BioGRID release 5.0.263, organism file for \emph{S.~cerevisiae} S288c (public download). Rows with experimental-system type ``physical'', both proteins from taxon 559292, self-interactions dropped; proteins identified by BioGRID ID. This gives 279{,}557 records on 193{,}422 protein pairs. \emph{Two-publication set}: pairs reported in at least two distinct publications ($n=4322$, $M=28{,}110$), a simple high-confidence filter. \emph{Full set}: all pairs ($n=6072$, $M=193{,}422$). More than half of the records (153{,}745) are affinity capture with mass spectrometry, which links a bait protein to everything it pulls down; the largest degree is 3612 in the full set and 1136 in the two-publication set.
 \end{itemize}
 
 \section{Results}
 
 \begin{table}[h]
-\centering\footnotesize
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
 & & & & \multicolumn{2}{c}{Rung 1 (given $M$)} & \multicolumn{4}{c}{Rung 2 (given degrees)} \\
@@ -62,9 +63,11 @@ Florentine & 15 & 20 & 0.190 & $-0.10$ & $0.15$ & 3 & 2.48 & 1.21 & 0.48 \\
 Karate & 34 & 78 & 0.139 & $12.2$ & $8.0$ & 45 & 39.5 & 1.14 & 0.14 \\
 Les Mis\'erables & 77 & 254 & 0.087 & $31.5$ & $59.9$ & 467 & 196.4 & 2.38 & $0.001$ ($Z=22.4$) \\
 \emph{C.~elegans} & 297 & 2148 & 0.049 & $140.4$ & $122.8$ & 3241 & 2059.2 & 1.57 & $0.001$ ($Z=20.3$) \\
+Yeast, $\ge 2$ papers & 4322 & 28110 & 0.0030 & $3342$ & $6293$ & 111231 & 28932 & 3.84 & $0.005$ ($Z=187$) \\
+Yeast, all & 6072 & 193422 & 0.0105 & $15703$ & $12470$ & 2583718 & 2091189 & 1.24 & $0.0099$ ($Z=72$) \\
 \bottomrule
 \end{tabular}
-\caption{Rung-1 $p$-values are $0.55$ and $0.53$ for Florentine and at the floor $0.0005$ for the other three. Density is $\rho = M/\binom n2$, the Erd\H{o}s--R\'enyi $p$ that matches the edge count.}
+\caption{Rung-1 $p$-values are $0.55$ and $0.53$ for Florentine and at the Monte Carlo floor for all other networks. Density is $\rho = M/\binom n2$, the Erd\H{o}s--R\'enyi $p$ that matches the edge count.}
 \label{tab:res}
 \end{table}
 
@@ -73,17 +76,18 @@ Les Mis\'erables & 77 & 254 & 0.087 & $31.5$ & $59.9$ & 467 & 196.4 & 2.38 & $0.
 \item \textbf{Florentine:} nothing is rejected. With $n = 15$ this is expected from the I4 power analysis: only $|\beta_{P_3}| \gg n^{-1/2}$ is detectable, and at $n=15$ the test has little power. The data are consistent with Erd\H{o}s--R\'enyi with $p \approx 0.19$, but they cannot show it is right.
 \item \textbf{Karate:} no shape is rejected by both statistics, but the triangles are what the degrees produce ($45$ against $39.5$, $p = 0.14$). An order-2 model (wedge coefficient, i.e.\ degree spread) fits the triangle count; no order-3 term is needed for it.
 \item \textbf{Les Mis\'erables and \emph{C.~elegans}:} both rungs reject. Given the degrees there are still $2.4$ and $1.6$ times the expected triangles, so these networks need an attractive order-3 coefficient (in the sign convention $\exp(-f)$, a negative triangle coefficient), not just degree spread.
+\item \textbf{Yeast:} both rungs reject in both versions. The two-publication set has $3.8$ times the triangles its degrees produce, the strongest order-3 signal of all six networks. In the full set the excess is only $1.24$, though still $72$ null standard deviations: its hub proteins (pull-down baits with thousands of partners) already close many triangles under the degree-preserving null, so most of the full set's triangles are explained at order~2. Requiring a second publication removes many bait--prey pairs, and what is left is plausibly enriched for stable protein complexes, which are dense clusters and hence triangle-rich (we did not check this).
 \end{enumerate}
 
 \begin{remark}[Degree spread and the dense theory]
-The I3/L4 notes predict, for a dense model with limiting density $\rho$ (the Erd\H{o}s--R\'enyi $p$) and $q = \rho(1-\rho)$, a degree variance $s^2 \approx nq/(1 + b_{\mathrm{eff}} q)$. The observed ratios $s^2/(nq)$ are $0.79$ (Florentine), $3.6$ (karate), $5.9$ (Les Mis\'erables) and $12.1$ (\emph{C.~elegans}). The last three are far above $1$, i.e.\ strongly attractive wedges. Solving for $b_{\mathrm{eff}}$ gives $-6.0$, $-10.5$ and $-19.7$ ($+1.7$ for Florentine). These numbers are descriptive only: these graphs are sparse (density $0.05$--$0.14$) with heavy-tailed degrees, outside the dense regime in which the formula was derived, and the edge-count part of the parameter vector is not estimable from one graph anyway (I3 note).
+The I3/L4 notes predict, for a dense model with limiting density $\rho$ (the Erd\H{o}s--R\'enyi $p$) and $q = \rho(1-\rho)$, a degree variance $s^2 \approx nq/(1 + b_{\mathrm{eff}} q)$. The observed ratios $s^2/(nq)$ are $0.79$ (Florentine), $3.6$ (karate), $5.9$ (Les Mis\'erables), $12.1$ (\emph{C.~elegans}), $72$ (yeast, two publications) and $321$ (yeast, all). All but Florentine are far above $1$, i.e.\ strongly attractive wedges. Solving for $b_{\mathrm{eff}}$ gives $-6.0$, $-10.5$, $-19.7$, $-329$ and $-96$ ($+1.7$ for Florentine). These numbers are descriptive only: these graphs are sparse (density $0.003$--$0.19$) with heavy-tailed degrees, outside the dense regime in which the formula was derived, and the edge-count part of the parameter vector is not estimable from one graph anyway (I3 note).
 \end{remark}
 
 \begin{remark}[What the tests do not show]
 A rejection says the observed graph is unlikely under the null class; it does not identify which orbit coefficients are non-zero. In particular rung~2 rejects for any order-3 orbit that is not a function of the degrees, not only the triangle; the triangle statistic is the natural one (it has the largest Glauber increment), but $P_4$ or $3K_2$ effects would also move it. Sparse networks such as these are the regime of Papers~3--4; a sparse version of the limit theory (plan item L5) is not done.
 \end{remark}
 
-\section{Still to do}
-Yeast protein--protein interactions from BioGRID (release 5.0.263): physical interactions with both partners in \emph{S.~cerevisiae} (taxon 559292), self-interactions dropped, optionally only pairs reported by at least two experiments, as a high-confidence set. The same script runs on the resulting edge list. Protein-interaction data have strong measurement bias (bait proteins, well-studied proteins and complex-purification methods all inflate degrees and triangles), so a rejection there says as much about the assays as about the biology.
+\section{Caveat on protein-interaction data}
+Protein-interaction data carry strong measurement bias: bait proteins, well-studied proteins and complex-purification methods all inflate degrees and triangles. Rung~2 absorbs the degree part of that bias exactly (it conditions on the degrees), but not a method that reports whole complexes at once, which creates triangles directly. So the yeast rejection says as much about how interactions are measured as about the biology. The contrast between the two yeast versions shows how much the answer depends on the confidence filter.
 
 \end{document}
