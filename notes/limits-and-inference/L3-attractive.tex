@@ -25,7 +25,7 @@
 \maketitle
 
 \begin{abstract}
-In the attractive regime, where every orbit with at least two edges has a coefficient $\beta_O \le 0$, every maximiser of the variational problem of Step L2 is a constant graphon $\rho$, and $\rho$ is a global maximiser of the function $g$ of Paper~1, Section~6, with coefficients $\hat\mu_j = 2\,j!\,\sum_{e(O)=j}\beta_O/|\Aut O|$. So a dense attractive vertex-symmetric $k$-order random graph is, in cut distance and up to probability $e^{-\gamma n^2}$, an Erd\H{o}s--R\'enyi graph $G(n,\rho)$ with $\rho$ among the maximisers of $g$; its phases are the global maximisers of $g$ and its phase transitions are the points where $g$ has more than one. The limit sees the coefficients only through $k$ numbers $c_1,\dots,c_k$, one per edge count, not through the shape of the orbits. A seeded simulation with three different order-2 models sharing $c_1, c_2$ confirms the common limit.
+In the attractive regime, where every orbit with at least two edges has a coefficient $\beta_O \le 0$, every maximiser of the variational problem of Step L2 is a constant graphon $\rho$, and $\rho$ is a global maximiser of the function $g$ of Paper~1, Section~6, with coefficients $\hat\mu_j = 2\,j!\,\sum_{e(O)=j}\beta_O/|\Aut O|$. So a dense attractive vertex-symmetric $k$-order random graph is, in cut distance and up to probability $e^{-\gamma n^2}$, an Erd\H{o}s--R\'enyi graph $G(n,\rho)$, that is, with edge probability $p = \rho$, where $\rho$ is among the maximisers of $g$; its phases are the global maximisers of $g$ and its phase transitions are the points where $g$ has more than one. The limit sees the coefficients only through $k$ numbers $c_1,\dots,c_k$, one per edge count, not through the shape of the orbits. A seeded simulation with three different order-2 models sharing $c_1, c_2$ confirms the common limit.
 \end{abstract}
 
 \section{Statement}
@@ -101,6 +101,10 @@ Theorem~2 of the L2 note with $F^*_\beta$ from Theorem~\ref{thm:L3}(2). Since $\
 \end{proof}
 
 This is the precise sense of ``behaves like a mixture of Erd\H{o}s--R\'enyi graphs''. It holds in cut distance, not in total variation: it says nothing about structures that do not change orbit densities at order $n^{v(O)}$, and it does not give the weights of the phases when $|\mathcal{M}_\beta| \ge 2$. In the edge-exchangeable case, Paper~1 gives those weights exactly through its mixture representation.
+
+\begin{remark}[Parameter vector versus limiting scalar]
+Throughout, $\rho$ is the edge probability $p$ of the Erd\H{o}s--R\'enyi graph $G(n,p)$. The $k$-order model itself is not Erd\H{o}s--R\'enyi for any $n$: its law is fixed by the whole vector $\beta = (\beta_O)_{O \in \mathcal{O}_k}$ of orbit parameters, and its edges are dependent. Corollary~\ref{cor:mixture} says only that, in the limit, a typical graph is close in cut distance to $G(n,\rho)$ for a scalar $\rho = \rho^*(\beta)$ computed from that vector. Many vectors give the same $\rho^*$ (Corollary~\ref{cor:blind} below), which is why one large dense graph cannot reveal the whole vector.
+\end{remark}
 
 \begin{corollary}[Phases and phase transitions]\label{cor:phases}
 For attractive $\beta$, $\psi$ is differentiable at $\beta$ if and only if $g$ has a unique global maximiser. The phases are the global maximisers of $g$. In particular, by Paper~1's sufficient condition for concavity of $g$, there is a single phase whenever
