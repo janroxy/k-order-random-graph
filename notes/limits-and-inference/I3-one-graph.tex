@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\title{Inference for $k$-Order Random Graphs\\[2pt] \large Step I3: what one large dense graph reveals}
+\author{Working note}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We ask which orbit parameters can be estimated consistently from a single graph as $n \to \infty$ under the dense orbit scaling $\mu_O = \beta_O n^{2-v(O)}$. Three levels appear. (i) The edge density estimates the limiting Erd\H{o}s--R\'enyi edge probability $p = \rho^*(\beta)$ at rate $1/n$. (ii) Shape parameters, which compare orbits with the same number of edges, are invisible in the large-deviation limit (Step L3) but visible in the fluctuations: for $k = 2$, the wedge parameter $\beta_{P_3}$ changes the variance of the degrees by a factor $1/(1 + \beta_{P_3}\rho(1-\rho))$, and the sample degree variance gives an estimator with error of order $n^{-1/2}$. (iii) The edge-count part of the parameter vector, beyond the single number $\rho^*$, is not consistently estimable. Item (ii) is derived by a Gaussian approximation, not yet proved; seeded simulations at $n = 60, 120, 240$ match its predicted standard deviation to within 20\% in 10 of 12 settings. This corrects the plan, which expected that only $\rho^*$ would be estimable.
+\end{abstract}
+
+\section{Setting}
+
+The parameter is the vector $\beta = (\beta_O)_{O \in \mathcal{O}_k}$ of orbit coefficients, with $\mu_O = \beta_O n^{2-v(O)}$ and $\mathbb{P}(S) \propto e^{-f(S)}$, $f(S) = \sum_O \mu_O N_O(S)$. The scalar $\rho^*(\beta)$ is the limiting edge density, the $p$ of the Erd\H{o}s--R\'enyi graph that the model resembles at the large-deviation scale (Step L3). It is a function of the parameter vector, not a parameter. We observe one graph $S$ and let $n \to \infty$.
+
+From the I1--I2 note, writing $\mu_O = \lambda_{e(O)} + \gamma_O$, the law factorises into the law of the edge count $M = |S|$, which depends on $\lambda$ and $\gamma$, and the shape law given $M$, which depends on $\gamma$ only. One graph shows one value of $M$. We work in the single-phase regime, where $\rho^*$ is unique.
+
+\section{Level (i): the edge density}
+
+By Step L2, $\hat\rho = |S|/m$ concentrates at $\rho^*(\beta)$. In the single-phase regime $|S|$ fluctuates on the scale $n$, so $\hat\rho - \rho^* = O_P(1/n)$. In the simulations below the standard deviation of $\hat\rho$ is $0.016$, $0.006$, $0.003$ at $n = 60, 120, 240$ for model A. By Step L3 (attractive case), $\rho^*$ is the maximiser of Paper~1's $g$, which depends on $\beta$ only through $c_1,\dots,c_k$. So $\hat\rho$ gives one equation for $k$ unknowns.
+
+\section{Level (ii): the shape parameter for $k = 2$}
+
+For $k = 2$ the orbits are $K_2$, $P_3$ and $2K_2$, with $\mu_{K_2} = \beta_1$, $\mu_{P_3} = \beta_w/n$, $\mu_{2K_2} = \beta_m/n^2$. Since $N_{2K_2} = \binom M2 - N_{P_3}$ and $N_{P_3} = \frac12\sum_i d_i^2 - M$,
+\[
+\mathbb{P}(S \mid |S| = M) \ \propto\ \exp\Big( -\frac{\gamma}{2} \sum_{i=1}^n d_i^2 \Big) \quad \text{on graphs with } M \text{ edges}, \qquad \gamma = \frac{\beta_w}{n} - \frac{\beta_m}{n^2}.
+\]
+So the shape law is $G(n,M)$ tilted by the sum of squared degrees, with strength $n\gamma \to \beta_w$.
+
+\begin{proposition}[Degree variance; heuristic]\label{prop:degvar}
+Let $q = \rho^*(1-\rho^*)$ and assume $1 + \beta_w q > 0$. Then the sample variance $s^2$ of the degrees satisfies
+\[
+\frac{s^2}{n\,q} \longrightarrow \frac{1}{1 + \beta_w\, q}
+\]
+in probability, with fluctuations of order $n^{-1/2}$. Consequently
+\[
+\hat\beta_w = \frac{1}{\hat q}\Big(\frac{(n-2)\,\hat q}{s^2} - 1\Big), \qquad \hat q = \hat\rho(1-\hat\rho),
+\]
+is consistent for $\beta_w$, with standard deviation approximately $I_n^{-1/2}$, where
+\[
+I_n = \frac{n\,q^2}{2\,(1+\beta_w q)^2}.
+\]
+\end{proposition}
+
+\begin{proof}[Derivation]
+Under $G(n,M)$ with $M \approx \rho m$, the centred degrees $\delta_i = d_i - \bar d$ are approximately independent $N(0, \sigma^2)$, $\sigma^2 \approx nq$ (their exact covariance is $O(1)$ off the diagonal and they sum to zero, which changes $\sum\delta_i^2$ by a relative $O(1/n)$). Given $M$, $\sum d_i^2 = n\bar d^2 + \sum \delta_i^2$ with $\bar d = 2M/n$ fixed, so the tilt is $\exp(-\frac{\gamma}{2}\sum\delta_i^2)$. It multiplies each Gaussian density by $e^{-\gamma x^2/2}$, giving variance $\sigma^2/(1 + \gamma\sigma^2) \to nq/(1 + \beta_w q)$. With $Q = \sum \delta_i^2 \approx \sigma'^2 \chi^2_n$, $\sigma'^2 = nq/(1+\beta_w q)$, the Fisher information about $\beta_w$ in the tilt $\exp(-\frac{\beta_w}{2n} Q)$ is $\operatorname{Var}(Q)/(4n^2) = 2n\sigma'^4/(4n^2) = I_n$. The factor $n-2$ in the estimator matches the exact mean $\mathbb{E}\, s^2 \approx (n-2)q$ under $G(n,p)$.
+\end{proof}
+
+This agrees with Paper~1's degree-variance modulation, which is the edge-exchangeable analogue, and with the review's remark that under vertex symmetry the model is an ERGM: for $k = 2$ it is the edge--two-star model, whose degree variance is the natural statistic. A proof would need a central limit theorem for the degrees under the tilted measure, for instance through the high-temperature theory of the two-star model (Mukherjee and Xu) or a Dobrushin-type argument (see the remark at the end).
+
+\section{Level (iii): the edge-count part}
+
+The edge-count parameters enter the law of $M$ only. Given $\beta_w$ and $\rho^*$, the stationarity equation of Step L3 for $k = 2$ reads
+\[
+\beta_1 + \tfrac12\beta_m \rho^* = \log\frac{1-\rho^*}{\rho^*} - 2\beta_w\rho^* ,
+\]
+a line in the $(\beta_1, \beta_m)$ plane. All points on this line have the same $\rho^*$ and the same leading-order shape law.
+
+\begin{conjecture}\label{conj:line}
+In the single-phase regime, two parameter vectors on the same line have laws whose total variation distance stays bounded away from $1$ as $n \to \infty$. Hence no estimator of $(\beta_1, \beta_m)$ from one graph is consistent beyond the single linear combination above.
+\end{conjecture}
+
+The reason to expect this: along the line the parameters change the law of $M$ only at order $1$ in its mean and in its variance, while $M$ itself fluctuates on the scale $n$; one observation of $M$ cannot separate them with probability tending to one. The simulations below show the mean of $\hat\rho$ differing between two such models by $0.042$, $0.020$, $0.010$ at $n = 60, 120, 240$, that is by $2.3$, $2.7$ and $2.8$ standard deviations of $\hat\rho$. These are finite-$n$ corrections of order $1/n$, of the same order as the noise. The runs do not show whether the ratio stays bounded, so this remains a conjecture.
+
+\section{Simulation}
+
+Four settings: A ($\beta_1 = 0.5$, $\beta_w = -1$, $\beta_m = 0$); B (same line as A: $\beta_w = -1$, $\beta_m = -2$, $\beta_1 = 0.5 + \rho^*_A$); C ($\beta_1 = 0.5$, $\beta_w = +1$, repulsive wedges); D (Erd\H{o}s--R\'enyi, $\beta_1 = 0.5$). For each setting and $n$, 20 graphs, each from 60 sweeps of seeded Glauber dynamics started at $G(n,\rho^*)$; every estimate uses one graph (script \texttt{I3\_k2\_simulation.py}, data \texttt{i3\_k2\_sim.csv}).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrcccccc}
+\toprule
+ & $\beta_w$ & $n$ & $\rho^*$ & mean $\hat\rho$ & sd $\hat\rho$ & mean $\hat\beta_w$ (s.e.) & sd $\hat\beta_w$ & predicted sd \\
+\midrule
+A & $-1$ & 60  & 0.7185 & 0.7031 & 0.0162 & $-0.66$ (0.15) & 0.67 & 0.72 \\
+A & $-1$ & 120 & 0.7185 & 0.7104 & 0.0059 & $-0.85$ (0.11) & 0.49 & 0.51 \\
+A & $-1$ & 240 & 0.7185 & 0.7144 & 0.0032 & $-1.19$ (0.08) & 0.35 & 0.36 \\
+B & $-1$ & 60  & 0.7185 & 0.6614 & 0.0203 & $-0.73$ (0.12) & 0.54 & 0.72 \\
+B & $-1$ & 120 & 0.7185 & 0.6909 & 0.0084 & $-0.81$ (0.10) & 0.43 & 0.51 \\
+B & $-1$ & 240 & 0.7185 & 0.7043 & 0.0041 & $-1.18$ (0.07) & 0.31 & 0.36 \\
+C & $+1$ & 60  & 0.2636 & 0.2687 & 0.0079 & $1.40$ (0.28) & 1.25 & 1.12 \\
+C & $+1$ & 120 & 0.2636 & 0.2649 & 0.0049 & $1.64$ (0.23) & 1.01 & 0.79 \\
+C & $+1$ & 240 & 0.2636 & 0.2644 & 0.0018 & $0.88$ (0.12) & 0.54 & 0.56 \\
+D & $0$  & 60  & 0.3775 & 0.3801 & 0.0115 & $0.32$ (0.20) & 0.87 & 0.78 \\
+D & $0$  & 120 & 0.3775 & 0.3774 & 0.0049 & $0.30$ (0.12) & 0.52 & 0.55 \\
+D & $0$  & 240 & 0.3775 & 0.3775 & 0.0027 & $-0.04$ (0.08) & 0.35 & 0.39 \\
+\bottomrule
+\end{tabular}
+\caption{One-graph estimates for $k = 2$. ``Predicted sd'' is $I_n^{-1/2}$ from Proposition~\ref{prop:degvar}; ``s.e.'' is the standard error of the mean over 20 graphs.}
+\end{table}
+
+What the table supports:
+\begin{itemize}
+\item The spread of $\hat\beta_w$ falls like $n^{-1/2}$ and matches the predicted standard deviation within 20\% in 10 of the 12 rows (the exceptions are B at $n=60$, 25\% low, and C at $n = 120$, 28\% high).
+\item $\hat\beta_w$ separates the attractive ($-1$), neutral ($0$) and repulsive ($+1$) wedge settings at $n = 240$. The means are within $2.5$ standard errors of the true values, but a finite-$n$ bias of order $0.2$ is visible at $n \le 120$ and is not yet controlled.
+\item Models A and B, which share $\beta_w$ and $\rho^*$, give the same $\hat\beta_w$ distribution; their $\hat\rho$ differ only by finite-$n$ corrections of the same order as the noise.
+\end{itemize}
+
+\section{Outlook for $k = 3$}
+
+The same expansion, $d_i = n\rho + \delta_i$, shows which shape directions the degree variance sees. The 3-star term $\beta_{K_{1,3}} n^{-2}\sum_i\binom{d_i}{3}$ contains $\frac{\rho\,\beta_{K_{1,3}}}{2n}\sum_i\delta_i^2$, and the wedge-plus-edge term contains $\frac{\rho\,\beta_{P_3 \sqcup K_2}}{4n}\sum_i \delta_i^2$ through the identity of the I1--I2 note. So at leading order the degree variance estimates the combination
+\[
+b_{\mathrm{eff}} = \beta_{P_3} + \rho\,\beta_{K_{1,3}} + \tfrac{\rho}{2}\beta_{P_3 \sqcup K_2} + \dots,
+\]
+where the dots stand for contributions of the 3-path, not yet worked out. Separating the 3-star from the wedge needs a higher moment of the degrees, and the triangle needs the triangle count after removing what the degrees explain; both are expected to be estimable at rate $n^{-1/2}$ or slower. Working this out is the natural continuation, together with step I4 (testing against Erd\H{o}s--R\'enyi), for which Proposition~\ref{prop:degvar} already suggests the test: compare $s^2$ with $(n-2)\hat q$. Its detection boundary should be $|\beta_w| \asymp n^{-1/2}$.
+
+\begin{remark}[Link to the Dobrushin condition]
+The Perplexity review of Paper~1 points out that $R < 4$ is Dobrushin's uniqueness condition. Under the dense orbit scaling it becomes $\sum_O 2e(O)(e(O)-1)|\beta_O|/|\Aut O| < 4$, independent of $n$. In that regime, Dobrushin-type concentration (for example Chatterjee's exchangeable-pair method) should give the central limit theorem needed to make Proposition~\ref{prop:degvar} rigorous. This is a candidate route to a proof.
+\end{remark}
+
+\end{document}
