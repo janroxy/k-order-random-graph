@@ -11,6 +11,7 @@
 \newtheorem{theorem}[definition]{Theorem}
 \newtheorem{corollary}[definition]{Corollary}
 \newtheorem{conjecture}[definition]{Conjecture}
+\newtheorem{remark}[definition]{Remark}
 
 \title{$k$-Order Random Graphs: Interactions among Edge Subsets via M\"obius Inversion and Symmetry Orbits}
 \author{Giovanni Rossi\\ Independent researcher, Italy\thanks{Email: \texttt{roxyjean@gmail.com}. ORCID: \texttt{0000-0001-5215-4325}.}}
@@ -452,7 +453,104 @@ R &\le \max_{e_1} \sum_{e_2 \neq e_1} \left| \frac{\partial^2 F}{\partial x_{e_1
 This proves item 1. The Hessian of the free energy is $\nabla^2 \Phi(\mathbf{x}) = H_F(\mathbf{x}) + \mathbf{D}(\mathbf{x})$, where $\mathbf{D}(\mathbf{x}) = \text{diag}\left(\frac{1}{x_e(1-x_e)}\right) \succeq 4\mathbf{I}$. Hence $\nabla^2 \Phi(\mathbf{x}) \succeq (4 - C')\mathbf{I}$, which is positive definite when $C < 4$, since then $C' < 4$. A strictly convex function on the open convex set $(0,1)^m$ has at most one critical point, and $\Phi$ attains its minimum in the interior because $\partial \Phi / \partial x_e \to \mp\infty$ as $x_e \to 0$ or $1$. This proves item 2.
 \end{proof}
 
-Theorem~\ref{thm:mean_field_convexity} is a statement about the mean-field approximation, not about $\mathbb{P}_f$ itself: it does not by itself show that $\mathbb{P}_f$ is non-degenerate or that Markov chain samplers mix rapidly. The normalization places the model in the weak-coupling (high-temperature) regime of dense exponential random graph models, where Bhamidi, Bresler and Sly proved rapid mixing of Glauber dynamics for a related class of subgraph-count models \cite{bhamidi2011}, and where the degenerate behaviour analysed by Chatterjee and Diaconis \cite{chatterjee2013} does not occur. Extending such results to general $k$-order random graphs is left open (Section~\ref{sec:discussion_conclusion}). For edge-exchangeable models, Section~\ref{sec:phase_transitions} settles the question exactly: under the same scaling the edge density of $\mathbb{P}_f$ itself obeys the mean-field equation (Theorem~\ref{thm:lln}). Beyond the range $C < 4$ the picture can change: in the third-order example of Figure~\ref{fig:mixture_k3}, where $|\mu_3| = 12/m^2$ corresponds to $C \approx 48$, a sparse and a near-complete phase coexist.
+Theorem~\ref{thm:mean_field_convexity} concerns the mean-field approximation. The quantity that its proof bounds also controls the Gibbs measure $\mathbb{P}_f$ itself. For distinct edges $e \neq e'$ let
+\[
+A_{e,e'} = \sum_{T \supseteq \{e, e'\}} |\mu(T)|, \qquad
+K(f) = \max_{e \in E^*} \sum_{e' \neq e} A_{e,e'} = \max_{e \in E^*} \sum_{T \ni e} (|T| - 1)\, |\mu(T)| .
+\]
+We call $K(f)$ the \emph{interaction constant} of $f$. The matrix $A = (A_{e,e'})$ is symmetric, and the singleton coefficients $\mu(\{e\})$ do not enter $K(f)$. Write $\ell(t) = (1 + e^{-t})^{-1}$.
+
+\begin{proposition}[Weak Coupling: Dobrushin Condition and Rapid Mixing]
+\label{prop:dobrushin}
+Let $f: 2^{E^*} \to \mathbb{R}$ be normalized with $K(f) < 4$, and let $\alpha = K(f)/4 < 1$.
+\begin{enumerate}
+    \item \textbf{Mean field.} $\sigma_{\max}(H_F(\mathbf{x})) \le K(f)$ for every $\mathbf{x} \in [0,1]^m$, and $\nabla^2 \Phi(\mathbf{x}) \succeq (4 - K(f))\,\mathbf{I}$ on $(0,1)^m$. The unique minimizer $\mathbf{x}^*$ of $\Phi$ is the unique solution of $\mathbf{x} = G(\mathbf{x})$, where $G(\mathbf{x})_e = \ell\big(-\frac{\partial F}{\partial x_e}(\mathbf{x})\big)$. The map $G$ is an $\alpha$-contraction of $[0,1]^m$ in the sup norm, so its iterates converge geometrically to $\mathbf{x}^*$ from every starting point.
+    \item \textbf{Dobrushin condition.} Let $C_{e,e'}$ be the largest change of the conditional probability $\mathbb{P}_f(e \in S \mid S \setminus \{e\})$ when only the state of $e'$ changes. Then $C_{e,e'} \le A_{e,e'}/4$, so every row sum and every column sum of $C = (C_{e,e'})$ is at most $\alpha$.
+    \item \textbf{Rapid mixing.} The heat-bath Glauber chain, which picks an edge $e$ uniformly at random and resamples it from its conditional law given the other edges, has spectral gap at least $(1-\alpha)/m$ and mixing time
+    \[
+    t_{\mathrm{mix}}(\varepsilon) \le \Big\lceil \frac{m \ln(m/\varepsilon)}{1 - \alpha} \Big\rceil .
+    \]
+    The single-edge Metropolis chain of Section~\ref{sec:mh_sampling} also has spectral gap at least $(1-\alpha)/m$.
+    \item \textbf{Correlation decay.} Let $\bar{A} = A/4$. For all $e \neq e'$,
+    \[
+    \big| \mathbb{P}_f(e \in S \mid e' \in S) - \mathbb{P}_f(e \in S \mid e' \notin S) \big| \le \sum_{t \ge 1} (\bar{A}^t)_{e,e'},
+    \]
+    and
+    \[
+    \big| \mathrm{Cov}(\mathbf{1}_{e \in S}, \mathbf{1}_{e' \in S}) \big| \le \frac{1}{4} \sum_{t \ge 1} (\bar{A}^t)_{e,e'} ,
+    \]
+    and $\sum_{e' \neq e} \sum_{t \ge 1} (\bar{A}^t)_{e,e'} \le \alpha/(1-\alpha)$ for every $e$.
+\end{enumerate}
+All bounds depend on $f$ only through $K(f)$. In particular they hold uniformly in $n$ and do not depend on the coefficients $\mu(\{e\})$.
+\end{proposition}
+
+\begin{proof}
+\emph{Item 1.} For $e \neq e'$, $H_{e,e'}(\mathbf{x}) = \sum_{T \supseteq \{e,e'\}} \mu(T) \prod_{g \in T \setminus \{e,e'\}} x_g$, so $|H_{e,e'}(\mathbf{x})| \le A_{e,e'}$, and $H_{e,e}(\mathbf{x}) = 0$. The spectral norm of a symmetric matrix is at most its largest absolute row sum, which here is at most $K(f)$. As in the proof of Theorem~\ref{thm:mean_field_convexity}, $\nabla^2 \Phi = H_F + \mathbf{D}$ with $\mathbf{D} \succeq 4\mathbf{I}$, so $\Phi$ is strictly convex and has a unique interior minimizer. There $\frac{\partial F}{\partial x_e} + \log\frac{x_e}{1-x_e} = 0$ for every $e$, which is $\mathbf{x} = G(\mathbf{x})$. The Jacobian of $G$ has entries $-\ell'\big(-\frac{\partial F}{\partial x_e}\big) H_{e,e'}$, and $0 < \ell' \le \frac14$, so its absolute row sums are at most $\alpha$. The mean-value inequality on the convex set $[0,1]^m$ gives $\|G(\mathbf{x}) - G(\mathbf{y})\|_\infty \le \alpha \|\mathbf{x} - \mathbf{y}\|_\infty$, and $G$ maps $[0,1]^m$ into itself.
+
+\emph{Item 2.} By Theorem~\ref{thm:triangle_catalysis}, $\mathbb{P}_f(e \in S \mid S \setminus \{e\} = R) = \ell(-\Delta_e f(R))$ with $\Delta_e f(R) = \sum_{Q \subseteq R} \mu(Q \cup \{e\})$. For $e' \notin R$, $\Delta_e f(R \cup \{e'\}) - \Delta_e f(R) = \sum_{Q \subseteq R} \mu(Q \cup \{e, e'\})$, whose absolute value is at most $A_{e,e'}$. Since $\ell$ is $\frac14$-Lipschitz, $C_{e,e'} \le A_{e,e'}/4$. The row sums of $A$ are at most $K(f)$, and $A$ is symmetric.
+
+\emph{Item 3.} We use path coupling \cite{bubley1997} with the Hamming distance $\rho$ on $2^{E^*}$. Let $S, S'$ differ only at $e'$, and run one step of the chain from both with the same edge $e$ and the same uniform random variable. If $e = e'$, which has probability $1/m$, both copies resample $e'$ from the same conditional law and agree afterwards. If $e \neq e'$, a disagreement at $e$ arises with probability at most $C_{e,e'}$. Hence the expected distance after one step is at most
+\[
+1 - \frac{1}{m} + \frac{1}{m} \sum_{e \neq e'} C_{e,e'} \le 1 - \frac{1 - \alpha}{m},
+\]
+by the column-sum bound of item 2. By the path coupling theorem, chains started from any two states satisfy $\mathbb{E}\,\rho(X_t, Y_t) \le m\,(1 - (1-\alpha)/m)^t \le m\, e^{-(1-\alpha)t/m}$, and the total variation distance at time $t$ is at most $\mathbb{P}(X_t \neq Y_t) \le \mathbb{E}\,\rho(X_t, Y_t)$. This gives the mixing time. For a reversible chain, a coupling that contracts a metric by the factor $1 - \kappa$ in one step bounds every eigenvalue $\lambda \neq 1$ by $|\lambda| \le 1 - \kappa$ \cite[Ch.~13]{levin2017}, which gives the spectral gap. The Metropolis chain moves from $S$ to $S \,\Delta\, \{e\}$ with probability $\min(1, r)/m$, where $r = \mathbb{P}_f(S \,\Delta\, \{e\}) / \mathbb{P}_f(S)$, and the heat-bath chain with probability $r/((1+r)m) \le \min(1,r)/m$. Both chains are reversible with respect to $\mathbb{P}_f$, so the Dirichlet form of the Metropolis chain dominates that of the heat-bath chain \cite{peskun1973}, and its spectral gap is at least as large.
+
+\emph{Item 4.} Fix $e'$. The conditional laws $\mathbb{P}_f(\cdot \mid e' \in S)$ and $\mathbb{P}_f(\cdot \mid e' \notin S)$ are Gibbs measures on the subsets of $E^* \setminus \{e'\}$. Their single-edge conditional laws differ only through the state of $e'$, so at an edge $g$ they differ in total variation by at most $C_{g,e'} \le \bar{A}_{g,e'}$, and the Dobrushin matrix of each is bounded entrywise by $\bar{A}$. Dobrushin's comparison theorem \cite{dobrushin1970}, \cite[Theorem~8.20]{georgii2011}, applied to the indicator of $e$, gives
+\[
+\big| \mathbb{P}_f(e \in S \mid e' \in S) - \mathbb{P}_f(e \in S \mid e' \notin S) \big| \le \sum_{g} \Big( \sum_{t \ge 0} \bar{A}^t \Big)_{e,g} \bar{A}_{g,e'} = \sum_{t \ge 1} (\bar{A}^t)_{e,e'} .
+\]
+The covariance equals $\mathbb{P}_f(e' \in S)\, \mathbb{P}_f(e' \notin S)$ times this difference, and $p(1-p) \le \frac14$. Finally, the row sums of $\bar{A}^t$ are at most $\alpha^t$.
+\end{proof}
+
+\begin{corollary}[Explicit Interaction Constants]
+\label{cor:interaction_constant}
+\begin{enumerate}
+    \item If $|\mu(T)| \le C / n^{2(|T|-1)}$ for $2 \le |T| \le k$, as in Theorem~\ref{thm:mean_field_convexity}, then $K(f) \le \frac{\sqrt{e}}{2}\, C$. So Proposition~\ref{prop:dobrushin} applies whenever $C < 8/\sqrt{e} \approx 4.85$, and item~2 of Theorem~\ref{thm:mean_field_convexity} is a special case of its item~1.
+    \item If $f$ is $G_{\text{induced}}$-invariant with orbit coefficients $\mu_{\mathcal{O}}$, and orbit $\mathcal{O}$ has $j_{\mathcal{O}}$ edges and $v_{\mathcal{O}}$ vertices, then
+    \[
+    K(f) = \sum_{\mathcal{O}} w_{\mathcal{O}}\, |\mu_{\mathcal{O}}|, \qquad
+    w_{\mathcal{O}} = \frac{2\, j_{\mathcal{O}} (j_{\mathcal{O}} - 1)\, (n-2)_{v_{\mathcal{O}} - 2}}{|\mathrm{Aut}(H_{\mathcal{O}})|},
+    \]
+    where $(x)_r = x(x-1)\cdots(x-r+1)$. Table~\ref{tab:interaction_weights} lists the weights for $k \le 3$.
+    \item If, in addition, $|\mu_{\mathcal{O}}| \le |c_{\mathcal{O}}|\, n^{2 - v_{\mathcal{O}}}$ for constants $c_{\mathcal{O}}$, then
+    \[
+    K(f) \le 2 \sum_{\mathcal{O}} \frac{j_{\mathcal{O}} (j_{\mathcal{O}} - 1)\, |c_{\mathcal{O}}|}{|\mathrm{Aut}(H_{\mathcal{O}})|},
+    \]
+    which does not depend on $n$. For example, a triangle coefficient $\mu_{K_3} = c/n$ alone gives $K(f) = 2(n-2)|c|/n$, so Proposition~\ref{prop:dobrushin} applies for $|c| \le 2$. The normalization of Theorem~\ref{thm:mean_field_convexity} allows only $\mu_{K_3} = \mathcal{O}(n^{-4})$.
+    \item If $f$ is $S_{E^*}$-invariant, then $K(f) = \sum_{j=2}^{k} (j-1) |\mu_j| \binom{m-1}{j-1}$. For $k = 2$ and $\mu_2 = \hat{\mu}_2/m$ this is $K(f) = |\hat{\mu}_2|\,(m-1)/m$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Item 1: $(j-1)\binom{m-1}{j-1} = (m-1)\binom{m-2}{j-2} \le m^{j-1}/(j-2)!$, and the sum is bounded as in the proof of Theorem~\ref{thm:mean_field_convexity}. Item 2: $G_{\text{induced}}$ acts transitively on $E^*$, so every edge lies in $j_{\mathcal{O}} |\mathcal{O}| / m$ members of $\mathcal{O}$, with $|\mathcal{O}| = (n)_{v_{\mathcal{O}}} / |\mathrm{Aut}(H_{\mathcal{O}})|$ (Corollary~\ref{cor:shapley_symmetric}) and $(n)_v / m = 2 (n-2)_{v-2}$. Item 3: $(n-2)_{v-2} \le n^{v-2}$. Item 4: an edge lies in $\binom{m-1}{j-1}$ subsets of size $j$.
+\end{proof}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Interaction weights $w_{\mathcal{O}}$ of Corollary~\ref{cor:interaction_constant}, so that $K(f) = \sum_{\mathcal{O}} w_{\mathcal{O}} |\mu_{\mathcal{O}}|$, for the orbits with two or three edges.}
+\label{tab:interaction_weights}
+\begin{tabular}{lcccc}
+\hline
+Orbit graph $H_{\mathcal{O}}$ & $j_{\mathcal{O}}$ & $v_{\mathcal{O}}$ & $|\mathrm{Aut}(H_{\mathcal{O}})|$ & $w_{\mathcal{O}}$ \\
+\hline
+$P_3$ (wedge) & 2 & 3 & 2 & $2(n-2)$ \\
+$2K_2$ & 2 & 4 & 8 & $(n-2)(n-3)/2$ \\
+$K_3$ & 3 & 3 & 6 & $2(n-2)$ \\
+$K_{1,3}$ & 3 & 4 & 6 & $2(n-2)(n-3)$ \\
+$P_4$ & 3 & 4 & 2 & $6(n-2)(n-3)$ \\
+$P_3 \sqcup K_2$ & 3 & 5 & 4 & $3(n-2)(n-3)(n-4)$ \\
+$3K_2$ & 3 & 6 & 48 & $(n-2)(n-3)(n-4)(n-5)/4$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The condition $K(f) < 4$ is sufficient, not necessary: the bound $|\Delta_e f(R \cup \{e'\}) - \Delta_e f(R)| \le A_{e,e'}$ ignores cancellations between coefficients of different signs. The constant $4$ cannot be replaced by a larger one. For the $S_{E^*}$-invariant model with $k = 2$, $\hat{\mu}_2 < -4$ and $\mu_1 = -\hat{\mu}_2/2$, the function $g$ of Theorem~\ref{thm:lln} has two global maximizers (Section~\ref{sec:lln_clt}). Then $\Phi$ is not convex along the diagonal and the edge density has two coexisting values, while $K(f)$ exceeds $4$ by as little as we like. For repulsive coupling the condition is not needed: Corollary~\ref{prop:edge_density} holds for every $\hat{\mu}_2 \ge 0$. For the edge and triangle model of Table~\ref{tab:triangles} ($n = 100$), $K(f) = 196\, |\mu_{K_3}|$, so Proposition~\ref{prop:dobrushin} applies only for $|\mu_{K_3}| < 0.0204$. Every non-zero value in that table lies outside this range. At $\mu_{K_3} = -0.05$ the sampler still shows a single sparse state, and the metastable states appear at stronger coupling. For vertex-symmetric subgraph-count models, rapid mixing at weak coupling was proved by Bhamidi, Bresler and Sly \cite{bhamidi2011}. Proposition~\ref{prop:dobrushin} requires no symmetry and gives explicit constants; in this regime the degenerate behaviour analysed by Chatterjee and Diaconis \cite{chatterjee2013} does not occur. For edge-exchangeable models, Section~\ref{sec:phase_transitions} settles the question exactly at every coupling strength: under the same scaling the edge density of $\mathbb{P}_f$ obeys the mean-field equation (Theorem~\ref{thm:lln}). Beyond the range $C < 4$ the picture can change: in the third-order example of Figure~\ref{fig:mixture_k3}, where $|\mu_3| = 12/m^2$ corresponds to $C \approx 48$, a sparse and a near-complete phase coexist.
+
+\begin{remark}[Approximate Counting]
+\label{rem:fpras}
+Proposition~\ref{prop:dobrushin} also gives approximate counting; we only sketch the standard argument \cite{jerrum1986,stefankovic2009}. Let $f_t(S) = \sum_{e \in S} \mu(\{e\}) + t \sum_{T \subseteq S,\, |T| \ge 2} \mu(T)$ for $t \in [0,1]$. Then $K(f_t) = t\,K(f) < 4$, so item~3 applies to every $f_t$, and $Z_{f_0} = \prod_{e} (1 + e^{-\mu(\{e\})})$ is explicit. Since $\sum_{T} |T|(|T|-1) |\mu(T)| \le m\,K(f)$, the non-modular part of $f$ is bounded by $m K(f)/2$ in absolute value. With $m$ equal steps in $t$, each ratio $Z_{f_{t+1/m}} / Z_{f_t}$ is the expectation under $\mathbb{P}_{f_t}$ of a random variable with values in $[e^{-K(f)/2}, e^{K(f)/2}]$. The product of sample means therefore estimates $Z_f$ within relative error $\varepsilon$ with high probability from a number of samples polynomial in $m$ and $1/\varepsilon$, each drawn with $\mathcal{O}(m \log m)$ steps of item~3, each step costing one evaluation of $\Delta_e f$ (Proposition~\ref{prop:local_update_complexity}). Fixing one edge present or absent gives a set function on $E^* \setminus \{e\}$ whose interaction constant is again at most $K(f)$. So the odds $\mathbb{P}_f(e \in S) / \mathbb{P}_f(e \notin S)$, a ratio of two such partition functions, are approximated in the same way. This is a fully polynomial randomized approximation scheme for $Z_f$ and for the edge marginals whenever $K(f) < 4$.
+\end{remark}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     SECTION    5  MLE AND SHAPLEY
@@ -1012,7 +1110,7 @@ These checks cover particular instances, so they complement the proofs but do no
 
 \subsection{Results Not Formally Verified}
 
-The asymptotic results of Section~\ref{sec:phase_transitions} (Theorems~\ref{thm:lln}, \ref{thm:clt} and~\ref{thm:transfer} with their corollaries, and the sparse scaling of Section~\ref{sec:branching_process}), the mean-field analysis of Section~\ref{sec:max_entropy_degeneracy}, the multilinear Hessian results of Section~\ref{sec:hessian_curvature}, and the subgraph-count representation of Theorem~\ref{thm:canonical_orbit} with its dimension count rely on the proofs written in this paper only. Formalizing them would require a theory of graphs up to isomorphism and of limit theorems that goes beyond the present development.
+The asymptotic results of Section~\ref{sec:phase_transitions} (Theorems~\ref{thm:lln}, \ref{thm:clt} and~\ref{thm:transfer} with their corollaries, and the sparse scaling of Section~\ref{sec:branching_process}), the mean-field analysis and the weak-coupling results of Section~\ref{sec:max_entropy_degeneracy} (Theorem~\ref{thm:mean_field_convexity}, Proposition~\ref{prop:dobrushin} and Corollary~\ref{cor:interaction_constant}), the multilinear Hessian results of Section~\ref{sec:hessian_curvature}, and the subgraph-count representation of Theorem~\ref{thm:canonical_orbit} with its dimension count rely on the proofs written in this paper only. Formalizing them would require a theory of graphs up to isomorphism and of limit theorems that goes beyond the present development.
 
 \section{Discussion and Conclusion}
 \label{sec:discussion_conclusion}
@@ -1020,7 +1118,7 @@ The asymptotic results of Section~\ref{sec:phase_transitions} (Theorems~\ref{thm
 \subsection{Synthesis of Main Contributions}
 This work has established a unified mathematical framework bridging statistical mechanics over Boolean hypercubes $2^{E^*}$, variational mean-field theory, and polynomial-time cooperative game theory on edge networks $(E^*, f)$. By applying Jaynes' Maximum Entropy principle under $k$-order M\"obius interaction constraints, we constructed the canonical, least-biased Gibbs distribution over graph configurations without imposing ad-hoc structural dependencies.
 
-On the question of ERGM degeneracy, we proved that normalizing the M\"obius interaction coefficients according to the density scale $|\mu(T)| \le C / n^{2(|T|-1)}$ bounds the spectral norm of the energy Hessian by $\frac{\sqrt{e}}{2} C$, uniformly in $n$. For $C < 4$ this makes the mean-field free energy strictly convex, so the mean-field approximation has a single phase. For edge-exchangeable models the exact theory of Section~\ref{sec:phase_transitions} confirms this picture for $\mathbb{P}_f$ itself. For general $k$-order random graphs, turning it into statements about the exact Gibbs measure and its samplers, as known for weakly coupled ERGMs \cite{bhamidi2011}, remains to be done.
+On the question of ERGM degeneracy, we proved that normalizing the M\"obius interaction coefficients according to the density scale $|\mu(T)| \le C / n^{2(|T|-1)}$ bounds the spectral norm of the energy Hessian by $\frac{\sqrt{e}}{2} C$, uniformly in $n$. For $C < 4$ this makes the mean-field free energy strictly convex, so the mean-field approximation has a single phase. For edge-exchangeable models the exact theory of Section~\ref{sec:phase_transitions} confirms this picture for $\mathbb{P}_f$ itself. For general $k$-order random graphs, Proposition~\ref{prop:dobrushin} turns this into statements about the Gibbs measure itself. Whenever the interaction constant $K(f)$ is below $4$, the edges satisfy Dobrushin's condition, correlations decay, and single-edge Glauber dynamics mixes in $\mathcal{O}(m \log m)$ steps. Under the orbit-dependent scaling $\mu_{\mathcal{O}} \propto n^{2 - v_{\mathcal{O}}}$ this covers triangle coefficients of order $1/n$ (Corollary~\ref{cor:interaction_constant}).
 
 \subsection{Game-Theoretic Allocation and Higher-Order Edge Centrality}
 From the perspective of cooperative network games, restricting interaction fields to order $k$ removes the exponential cost of the Shapley value, which in general sums over $m!$ orderings or $2^{m-1}$ coalitions of edges. For a $k$-order game it costs $\mathcal{O}(m^{k-1})$ per edge, and under symmetry it reduces to the closed form $f(E^*)/m$.
@@ -1036,7 +1134,7 @@ Several promising directions emerge from this foundational framework:
 \begin{itemize}
     \item \textbf{Extension to Hypergraphs and Simplicial Complexes:} Generalizing $k$-order M\"obius expansions from the edge space of a graph to hyperedges and simplicial complexes, to model multi-body interactions in biological and physical systems.
     \item \textbf{Inhomogeneous and Community-Structured Coupling:} Relaxing global $S_n$-orbit invariance to localized or block-structured symmetry groups ($S_{n_1} \times S_{n_2}$), enabling the analysis of community-structured, spatial, or directed network games.
-    \item \textbf{Rigorous MCMC Mixing Bounds:} Establishing explicit spectral gap lower bounds and rapid mixing times for single-edge flip Metropolis-Hastings chains operating within the strictly convex free energy regime $\nabla^2 \Phi(\mathbf{x}) \succ 0$.
+    \item \textbf{Mixing beyond Weak Coupling:} Proposition~\ref{prop:dobrushin} gives rapid mixing when $K(f) < 4$. Whether Glauber dynamics mixes rapidly in the whole region where the mean-field free energy has a unique minimizer, as Bhamidi, Bresler and Sly showed for vertex-symmetric subgraph-count models \cite{bhamidi2011}, is open for general $k$-order random graphs.
 \end{itemize}
 
 %   SECTION 10
@@ -1053,10 +1151,10 @@ Under either symmetry the Shapley value is the closed form $f(E^*)/m$ (Corollary
 
 \begin{conjecture}[Partition Function of Vertex-Invariant Models]
 \label{conj:computational_barrier}
-For fixed $k \ge 3$, computing $Z_f$, or the edge marginal $\mathbb{P}_f(e \in S)$, exactly for $G_{\text{induced}}$-invariant $k$-order random graphs with rational coefficients is $\#\mathrm{P}$-hard. In the weak-coupling regime of Theorem~\ref{thm:mean_field_convexity}, both admit fully polynomial randomized approximation schemes.
+For fixed $k \ge 3$, computing $Z_f$, or the edge marginal $\mathbb{P}_f(e \in S)$, exactly for $G_{\text{induced}}$-invariant $k$-order random graphs with rational coefficients is $\#\mathrm{P}$-hard.
 \end{conjecture}
 
-A natural route to the first part is a reduction from subgraph counting, since $Z_f$ is a generating function for the joint counts of all graphs with at most $k$ edges. The second part is suggested by rapid mixing of Glauber dynamics for weakly coupled exponential random graph models \cite{bhamidi2011}.
+A natural route is a reduction from subgraph counting, since $Z_f$ is a generating function for the joint counts of all graphs with at most $k$ edges. Approximation is easy at weak coupling: whenever $K(f) < 4$, $Z_f$ and the edge marginals admit fully polynomial randomized approximation schemes (Remark~\ref{rem:fpras}).
 
 \subsection{A.2: Discontinuous Percolation}
 For edge-exchangeable models the question of an explosive giant component is settled. By Corollary~\ref{prop:shifted_percolation}, whenever the mean degree concentrates, $|C_{\max}|/n$ is the continuous function $\beta(c)$. The only discontinuity is the density jump of Proposition~\ref{prop:edge_density} for $\hat{\mu}_2 < -4$, which occurs between dense states that both contain a giant component of size $(1 - o(1))n$. A sparse attractive coupling of order $1/n$ is degenerate (Section~\ref{sec:branching_process}). This is consistent with the theorem that Achlioptas-type explosive percolation processes have a continuous transition \cite{riordan2011}.
