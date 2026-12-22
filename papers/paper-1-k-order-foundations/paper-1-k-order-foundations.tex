@@ -18,6 +18,11 @@
 \author{Giovanni Rossi\\ Independent researcher, Italy\thanks{Email: \texttt{roxyjean@gmail.com}. ORCID: \texttt{0000-0001-5215-4325}.}}
 \date{Version 1, December 2026}
 
+% No inline formula is ever broken across two lines.
+\relpenalty=10000
+\binoppenalty=10000
+\emergencystretch=3em
+
 \begin{document}
 
 \maketitle
@@ -415,7 +420,11 @@ Formulating the constrained optimization problem via Lagrange multipliers $\lamb
 \[
 \mathcal{L}(P, \lambda_0, \mu) = -\sum_{S \subseteq E^*} P(S) \log P(S) - \lambda_0 \left( \sum_{S \subseteq E^*} P(S) - 1 \right) - \sum_{T \in X^*} \mu(T) \left( \sum_{S \supseteq T} P(S) - \alpha_T \right)
 \]
-Exchanging the order of summation in the constraint term yields $\sum_{T \in X^*} \mu(T) \sum_{S \supseteq T} P(S) = \sum_{S \subseteq E^*} P(S) \sum_{T \subseteq S, T \in X^*} \mu(T)$. Differentiating with respect to $P(S)$ and setting to zero:
+Exchanging the order of summation in the constraint term yields
+\[
+\sum_{T \in X^*} \mu(T) \sum_{S \supseteq T} P(S) = \sum_{S \subseteq E^*} P(S) \sum_{T \subseteq S, T \in X^*} \mu(T).
+\]
+Differentiating with respect to $P(S)$ and setting to zero:
 \[
 \frac{\partial \mathcal{L}}{\partial P(S)} = -\log P(S) - 1 - \lambda_0 - \sum_{T \subseteq S, T \in X^*} \mu(T) = 0
 \]
@@ -445,12 +454,12 @@ The second partial derivatives for distinct edges $e_1 \neq e_2$ are given by:
 \frac{\partial^2 F}{\partial x_{e_1} \partial x_{e_2}} = \sum_{T \supseteq \{e_1, e_2\}, |T| \le k} \mu(T) \prod_{e \in T \setminus \{e_1, e_2\}} x_e
 \]
 Since every $x_e \in [0,1]$, each product above is at most $1$ in absolute value. For fixed cardinality $|T| = j \in \{2, \dots, k\}$, the number of edge subsets $T \subseteq E^*$ containing both $e_1$ and $e_2$ is $\binom{m-2}{j-2}$. The diagonal of $H_F$ vanishes because $F$ is multilinear, so by Gershgorin's Circle Theorem~\cite{gershgorin1931} every eigenvalue of the symmetric matrix $H_F(\mathbf{x})$ lies in $[-R, R]$, where $R$ is the largest absolute row sum. Using $(m-1)\binom{m-2}{j-2} \le m^{j-1}/(j-2)!$ and $m \le n^2/2$:
-\begin{align*}
-R &\le \max_{e_1} \sum_{e_2 \neq e_1} \left| \frac{\partial^2 F}{\partial x_{e_1} \partial x_{e_2}} \right|
+\begin{multline*}
+R \le \max_{e_1} \sum_{e_2 \neq e_1} \left| \frac{\partial^2 F}{\partial x_{e_1} \partial x_{e_2}} \right|
 \le \sum_{j=2}^{k} (m-1)\binom{m-2}{j-2} \frac{C}{n^{2(j-1)}} \\
-&\le C \sum_{j=2}^{k} \frac{2^{-(j-1)}}{(j-2)!}
+\le C \sum_{j=2}^{k} \frac{2^{-(j-1)}}{(j-2)!}
 \le \frac{C}{2} \sum_{i \ge 0} \frac{2^{-i}}{i!} = \frac{\sqrt{e}}{2}\, C = C'.
-\end{align*}
+\end{multline*}
 This proves item 1. The Hessian of the free energy is $\nabla^2 \Phi(\mathbf{x}) = H_F(\mathbf{x}) + \mathbf{D}(\mathbf{x})$, where $\mathbf{D}(\mathbf{x}) = \text{diag}\left(\frac{1}{x_e(1-x_e)}\right) \succeq 4\mathbf{I}$. Hence $\nabla^2 \Phi(\mathbf{x}) \succeq (4 - C')\mathbf{I}$, which is positive definite when $C < 4$, since then $C' < 4$. A strictly convex function on the open convex set $(0,1)^m$ has at most one critical point, and $\Phi$ attains its minimum in the interior because $\partial \Phi / \partial x_e \to \mp\infty$ as $x_e \to 0$ or $1$. This proves item 2.
 \end{proof}
 
@@ -488,7 +497,15 @@ All bounds depend on $f$ only through $K(f)$. In particular they hold uniformly 
 \begin{proof}
 \emph{Item 1.} For $e \neq e'$, $H_{e,e'}(\mathbf{x}) = \sum_{T \supseteq \{e,e'\}} \mu(T) \prod_{g \in T \setminus \{e,e'\}} x_g$, so $|H_{e,e'}(\mathbf{x})| \le A_{e,e'}$, and $H_{e,e}(\mathbf{x}) = 0$. The spectral norm of a symmetric matrix is at most its largest absolute row sum, which here is at most $K(f)$. As in the proof of Theorem~\ref{thm:mean_field_convexity}, $\nabla^2 \Phi = H_F + \mathbf{D}$ with $\mathbf{D} \succeq 4\mathbf{I}$, so $\Phi$ is strictly convex and has a unique interior minimizer. There $\frac{\partial F}{\partial x_e} + \log\frac{x_e}{1-x_e} = 0$ for every $e$, which is $\mathbf{x} = G(\mathbf{x})$. The Jacobian of $G$ has entries $-\ell'\big(-\frac{\partial F}{\partial x_e}\big) H_{e,e'}$, and $0 < \ell' \le \frac14$, so its absolute row sums are at most $\alpha$. The mean-value inequality on the convex set $[0,1]^m$ gives $\|G(\mathbf{x}) - G(\mathbf{y})\|_\infty \le \alpha \|\mathbf{x} - \mathbf{y}\|_\infty$, and $G$ maps $[0,1]^m$ into itself.
 
-\emph{Item 2.} By Theorem~\ref{thm:triangle_catalysis}, $\mathbb{P}_f(e \in S \mid S \setminus \{e\} = R) = \ell(-\Delta_e f(R))$ with $\Delta_e f(R) = \sum_{Q \subseteq R} \mu(Q \cup \{e\})$. For $e' \notin R$, $\Delta_e f(R \cup \{e'\}) - \Delta_e f(R) = \sum_{Q \subseteq R} \mu(Q \cup \{e, e'\})$, whose absolute value is at most $A_{e,e'}$. Since $\ell$ is $\frac14$-Lipschitz, $C_{e,e'} \le A_{e,e'}/4$. The row sums of $A$ are at most $K(f)$, and $A$ is symmetric.
+\emph{Item 2.} By Theorem~\ref{thm:triangle_catalysis},
+\[
+\mathbb{P}_f(e \in S \mid S \setminus \{e\} = R) = \ell(-\Delta_e f(R)) \quad \text{with} \quad \Delta_e f(R) = \sum_{Q \subseteq R} \mu(Q \cup \{e\}).
+\]
+For $e' \notin R$,
+\[
+\Delta_e f(R \cup \{e'\}) - \Delta_e f(R) = \sum_{Q \subseteq R} \mu(Q \cup \{e, e'\}),
+\]
+whose absolute value is at most $A_{e,e'}$. Since $\ell$ is $\frac14$-Lipschitz, $C_{e,e'} \le A_{e,e'}/4$. The row sums of $A$ are at most $K(f)$, and $A$ is symmetric.
 
 \emph{Item 3.} We use path coupling \cite{bubley1997} with the Hamming distance $\rho$ on $2^{E^*}$. Let $S, S'$ differ only at $e'$, and run one step of the chain from both with the same edge $e$ and the same uniform random variable. If $e = e'$, which has probability $1/m$, both copies resample $e'$ from the same conditional law and agree afterwards. If $e \neq e'$, a disagreement at $e$ arises with probability at most $C_{e,e'}$. Hence the expected distance after one step is at most
 \[
@@ -546,7 +563,11 @@ $3K_2$ & 3 & 6 & 48 & $(n-2)(n-3)(n-4)(n-5)/4$ \\
 \end{tabular}
 \end{table}
 
-The condition $K(f) < 4$ is sufficient, not necessary: the bound $|\Delta_e f(R \cup \{e'\}) - \Delta_e f(R)| \le A_{e,e'}$ ignores cancellations between coefficients of different signs. Item~1 of Corollary~\ref{cor:interaction_constant} also shows that the condition $C < 4$ of Theorem~\ref{thm:mean_field_convexity} is conservative, since $C < 8/\sqrt{e}$ suffices. For $k = 2$ that normalization with $C < 4$ allows only $|\hat{\mu}_2| < 2$ as $n \to \infty$, while $K(f) < 4$ allows $|\hat{\mu}_2| < 4$. The constant $4$ cannot be replaced by a larger one. For the $S_{E^*}$-invariant model with $k = 2$, $\hat{\mu}_2 < -4$ and $\mu_1 = -\hat{\mu}_2/2$, the function $g$ of Theorem~\ref{thm:lln} has two global maximizers (Section~\ref{sec:lln_clt}). Then $\Phi$ is not convex along the diagonal and the edge density has two coexisting values, while $K(f)$ exceeds $4$ by as little as we like. For repulsive coupling the condition is not needed: Corollary~\ref{prop:edge_density} holds for every $\hat{\mu}_2 \ge 0$. For the edge and triangle model of Table~\ref{tab:triangles} ($n = 100$), $K(f) = 196\, |\mu_{K_3}|$, so Proposition~\ref{prop:dobrushin} applies only for $|\mu_{K_3}| < 0.0204$. Every non-zero value in that table lies outside this range. At $\mu_{K_3} = -0.05$ the sampler still shows a single sparse state, and the metastable states appear at stronger coupling. For vertex-symmetric subgraph-count models, rapid mixing at weak coupling was proved by Bhamidi, Bresler and Sly \cite{bhamidi2011}. Proposition~\ref{prop:dobrushin} requires no symmetry and gives explicit constants; in this regime the degenerate behaviour analysed by Chatterjee and Diaconis \cite{chatterjee2013} does not occur. For fully edge-symmetric models, Section~\ref{sec:phase_transitions} settles the question exactly at every coupling strength: under the same scaling the edge density of $\mathbb{P}_f$ obeys the mean-field equation (Theorem~\ref{thm:lln}). Beyond the range $C < 4$ the picture can change: in the third-order example of Figure~\ref{fig:mixture_k3}, where $|\mu_3| = 12/m^2$ corresponds to $C \approx 48$, a sparse and a near-complete phase coexist.
+The condition $K(f) < 4$ is sufficient, not necessary: the bound
+\[
+|\Delta_e f(R \cup \{e'\}) - \Delta_e f(R)| \le A_{e,e'}
+\]
+ignores cancellations between coefficients of different signs. Item~1 of Corollary~\ref{cor:interaction_constant} also shows that the condition $C < 4$ of Theorem~\ref{thm:mean_field_convexity} is conservative, since $C < 8/\sqrt{e}$ suffices. For $k = 2$ that normalization with $C < 4$ allows only $|\hat{\mu}_2| < 2$ as $n \to \infty$, while $K(f) < 4$ allows $|\hat{\mu}_2| < 4$. The constant $4$ cannot be replaced by a larger one. For the $S_{E^*}$-invariant model with $k = 2$, $\hat{\mu}_2 < -4$ and $\mu_1 = -\hat{\mu}_2/2$, the function $g$ of Theorem~\ref{thm:lln} has two global maximizers (Section~\ref{sec:lln_clt}). Then $\Phi$ is not convex along the diagonal and the edge density has two coexisting values, while $K(f)$ exceeds $4$ by as little as we like. For repulsive coupling the condition is not needed: Corollary~\ref{prop:edge_density} holds for every $\hat{\mu}_2 \ge 0$. For the edge and triangle model of Table~\ref{tab:triangles} ($n = 100$), $K(f) = 196\, |\mu_{K_3}|$, so Proposition~\ref{prop:dobrushin} applies only for $|\mu_{K_3}| < 0.0204$. Every non-zero value in that table lies outside this range. At $\mu_{K_3} = -0.05$ the sampler still shows a single sparse state, and the metastable states appear at stronger coupling. For vertex-symmetric subgraph-count models, rapid mixing at weak coupling was proved by Bhamidi, Bresler and Sly \cite{bhamidi2011}. Proposition~\ref{prop:dobrushin} requires no symmetry and gives explicit constants; in this regime the degenerate behaviour analysed by Chatterjee and Diaconis \cite{chatterjee2013} does not occur. For fully edge-symmetric models, Section~\ref{sec:phase_transitions} settles the question exactly at every coupling strength: under the same scaling the edge density of $\mathbb{P}_f$ obeys the mean-field equation (Theorem~\ref{thm:lln}). Beyond the range $C < 4$ the picture can change: in the third-order example of Figure~\ref{fig:mixture_k3}, where $|\mu_3| = 12/m^2$ corresponds to $C \approx 48$, a sparse and a near-complete phase coexist.
 
 \begin{remark}[Approximate Counting]
 \label{rem:fpras}
@@ -771,7 +792,10 @@ In the setting of Theorem~\ref{thm:gnm_mixture}:
 \end{proposition}
 
 \begin{proof}
-Items 1 and 2 restate Theorem~\ref{thm:gnm_mixture}. For item 3, given $|S| = s$ we have $\mathbb{P}(e \in S) = s/m$ and $\mathbb{P}(e, e' \in S) = s(s-1)/(m(m-1))$. Taking expectations, $m(m-1)\,\mathrm{Cov} = \mathbb{E}|S|^2 - \mathbb{E}|S| - \frac{m-1}{m}(\mathbb{E}|S|)^2 = \mathrm{Var}|S| + m\bar{p}^2 - m\bar{p}$.
+Items 1 and 2 restate Theorem~\ref{thm:gnm_mixture}. For item 3, given $|S| = s$ we have $\mathbb{P}(e \in S) = s/m$ and $\mathbb{P}(e, e' \in S) = s(s-1)/(m(m-1))$. Taking expectations,
+\[
+m(m-1)\,\mathrm{Cov} = \mathbb{E}|S|^2 - \mathbb{E}|S| - \frac{m-1}{m}(\mathbb{E}|S|)^2 = \mathrm{Var}|S| + m\bar{p}^2 - m\bar{p}.  \qedhere
+\]
 \end{proof}
 
 By item 2, fully edge-symmetric models need no Markov chain sampling. The samplers of Section~\ref{sec:computational_mechanics} are needed only beyond full edge symmetry. If $\mu_j \le 0$ for all $j \ge 2$, then $f$ is submodular (Proposition~\ref{prop:submodular_symmetric}), so $\mathbb{P}_f$ is positively associated (Theorem~\ref{thm:fkg}), and by item 3 the edge count is over-dispersed. Attraction can only widen the law of $|S|$.
@@ -805,7 +829,15 @@ because $g$ is then strictly concave.
 \end{theorem}
 
 \begin{proof}
-Let $h(s) = \log\binom{m}{s} - \sum_{j} \mu_j \binom{s}{j}$, so that $w(s) = e^{h(s)}/Z_f$. Uniformly in $0 \le s \le m$, $\log\binom{m}{s} = m\,\eta(s/m) + \mathcal{O}(\log m)$, and, since $\binom{s}{j} = s^j/j! + \mathcal{O}(s^{j-1})$, also $\mu_j \binom{s}{j} = m\,\hat{\mu}_j (s/m)^j / j! + \mathcal{O}(1)$. Hence $h(s) = m\,g(s/m) + \mathcal{O}(\log m)$ uniformly. The derivative $g'(\rho) = \log\frac{1-\rho}{\rho} - \sum_j \hat{\mu}_j \rho^{j-1}/(j-1)!$ tends to $+\infty$ at $0$ and to $-\infty$ at $1$, so the maximizers are interior and satisfy $g' = 0$, which is the mean-field equation. The gradient of Section~\ref{sec:gradient_mechanics} is $\frac{\partial F}{\partial x_e}(\rho\mathbf{1}) = \sum_j \mu_j \binom{m-1}{j-1} \rho^{j-1}$, and $\mu_j \binom{m-1}{j-1} = \frac{\hat{\mu}_j}{(j-1)!}(1 + \mathcal{O}(1/m))$. By compactness, $c := \max g - \max\{g(\rho) : \mathrm{dist}(\rho, \mathcal{M}) \ge \delta\} > 0$. Taking $s_0$ the integer nearest to $m\rho^*$ for some $\rho^* \in \mathcal{M}$ gives $Z_f \ge e^{h(s_0)} \ge e^{m \max g - \mathcal{O}(\log m)}$, while the $s$ with $\mathrm{dist}(s/m, \mathcal{M}) \ge \delta$ contribute at most
+Let $h(s) = \log\binom{m}{s} - \sum_{j} \mu_j \binom{s}{j}$, so that $w(s) = e^{h(s)}/Z_f$. Uniformly in $0 \le s \le m$,
+\[
+\log\binom{m}{s} = m\,\eta(s/m) + \mathcal{O}(\log m) \quad \text{and} \quad \mu_j \binom{s}{j} = m\,\hat{\mu}_j \frac{(s/m)^j}{j!} + \mathcal{O}(1),
+\]
+the latter since $\binom{s}{j} = s^j/j! + \mathcal{O}(s^{j-1})$. Hence $h(s) = m\,g(s/m) + \mathcal{O}(\log m)$ uniformly. The derivative $g'(\rho) = \log\frac{1-\rho}{\rho} - \sum_j \hat{\mu}_j \rho^{j-1}/(j-1)!$ tends to $+\infty$ at $0$ and to $-\infty$ at $1$, so the maximizers are interior and satisfy $g' = 0$, which is the mean-field equation. The gradient of Section~\ref{sec:gradient_mechanics} is
+\[
+\frac{\partial F}{\partial x_e}(\rho\mathbf{1}) = \sum_j \mu_j \binom{m-1}{j-1} \rho^{j-1}, \quad \text{and} \quad \mu_j \binom{m-1}{j-1} = \frac{\hat{\mu}_j}{(j-1)!}(1 + \mathcal{O}(1/m)).
+\]
+By compactness, $c := \max g - \max\{g(\rho) : \mathrm{dist}(\rho, \mathcal{M}) \ge \delta\} > 0$. Taking $s_0$ the integer nearest to $m\rho^*$ for some $\rho^* \in \mathcal{M}$ gives $Z_f \ge e^{h(s_0)} \ge e^{m \max g - \mathcal{O}(\log m)}$, while the $s$ with $\mathrm{dist}(s/m, \mathcal{M}) \ge \delta$ contribute at most
 \[
 \sum_{s:\ \mathrm{dist}(s/m, \mathcal{M}) \ge \delta} e^{h(s)} \le (m+1)\, e^{m(\max g - c) + \mathcal{O}(\log m)}.
 \]
@@ -844,7 +876,11 @@ Then $\mathbb{E}|S|/m \to \rho^*$, and $(|S| - \mathbb{E}|S|)/\sqrt{m}$ converge
 \end{theorem}
 
 \begin{proof}
-With $h$ as in the proof of Theorem~\ref{thm:lln}, the second differences are exact: $h(s+1) - 2h(s) + h(s-1) = \log\frac{s(m-s)}{(s+1)(m-s+1)} - \sum_{j \ge 2} \mu_j \binom{s-1}{j-2}$. For $s/m$ in a compact subset of $(0,1)$ this equals $g''(s/m)/m + \mathcal{O}(1/m^2)$ uniformly. Choose $\delta > 0$ with $g'' \le g''(\rho^*)/2$ on $[\rho^* - \delta, \rho^* + \delta]$. On $I = [m(\rho^* - \delta), m(\rho^* + \delta)]$ the sequence $h$ is then concave with second differences at most $-c/m$, $c > 0$. Let $s_0$ maximize $h$ on $I$. By Theorem~\ref{thm:lln}, the mass outside $I$ is exponentially small, and $s_0/m \to \rho^*$ because $\delta$ is arbitrary. Concavity gives $|h(s_0 + 1) - h(s_0)| = \mathcal{O}(1/m)$, hence $h(s_0 + x\sqrt{m}) - h(s_0) = -x^2/(2\sigma^2) + o(1)$ uniformly for $x$ in compact sets, and $h(s) - h(s_0) \le -c(s - s_0)^2/(2m) + \mathcal{O}(|s - s_0|/m)$ on $I$. The first estimate gives convergence of the law of $(|S| - s_0)/\sqrt{m}$ to $N(0, \sigma^2)$ (a Riemann sum for the Gaussian density). The second, together with the exponential bound outside $I$, gives uniformly bounded moments of every order, hence convergence of all moments. In particular $\mathbb{E}|S| - s_0 = o(\sqrt{m})$, which allows recentring at $\mathbb{E}|S|$. The covariance limit follows from Proposition~\ref{prop:exact_computation}, item 3.
+With $h$ as in the proof of Theorem~\ref{thm:lln}, the second differences are exact:
+\[
+h(s+1) - 2h(s) + h(s-1) = \log\frac{s(m-s)}{(s+1)(m-s+1)} - \sum_{j \ge 2} \mu_j \binom{s-1}{j-2}.
+\]
+For $s/m$ in a compact subset of $(0,1)$ this equals $g''(s/m)/m + \mathcal{O}(1/m^2)$ uniformly. Choose $\delta > 0$ with $g'' \le g''(\rho^*)/2$ on $[\rho^* - \delta, \rho^* + \delta]$. On $I = [m(\rho^* - \delta), m(\rho^* + \delta)]$ the sequence $h$ is then concave with second differences at most $-c/m$, $c > 0$. Let $s_0$ maximize $h$ on $I$. By Theorem~\ref{thm:lln}, the mass outside $I$ is exponentially small, and $s_0/m \to \rho^*$ because $\delta$ is arbitrary. Concavity gives $|h(s_0 + 1) - h(s_0)| = \mathcal{O}(1/m)$, hence $h(s_0 + x\sqrt{m}) - h(s_0) = -x^2/(2\sigma^2) + o(1)$ uniformly for $x$ in compact sets, and $h(s) - h(s_0) \le -c(s - s_0)^2/(2m) + \mathcal{O}(|s - s_0|/m)$ on $I$. The first estimate gives convergence of the law of $(|S| - s_0)/\sqrt{m}$ to $N(0, \sigma^2)$ (a Riemann sum for the Gaussian density). The second, together with the exponential bound outside $I$, gives uniformly bounded moments of every order, hence convergence of all moments. In particular $\mathbb{E}|S| - s_0 = o(\sqrt{m})$, which allows recentring at $\mathbb{E}|S|$. The covariance limit follows from Proposition~\ref{prop:exact_computation}, item 3.
 \end{proof}
 
 For $G(n,p)$, $\sigma^2 = \rho^*(1-\rho^*)$ is the binomial value. Attractive higher-order coefficients, which make the sum in the formula for $1/\sigma^2$ negative, increase the fluctuations of the edge count and correlate the edges positively. Repulsive ones decrease the fluctuations and correlate the edges negatively.
@@ -862,7 +898,7 @@ For each $n$, let $\mathbb{P}_f$ be as in Theorem~\ref{thm:gnm_mixture} and let 
 \end{theorem}
 
 \begin{proof}
-Adding a uniformly random new edge to $G(n,s)$ gives $G(n,s+1)$, so $s \mapsto a_n(s) := \mathbb{P}(G(n,s) \in \mathcal{A}_n)$ is non-decreasing, and so is $\varphi$. By Theorem~\ref{thm:gnm_mixture}, $\mathbb{P}_f(S \in \mathcal{A}_n) = \sum_{s} w(s)\, a_n(s)$. Fix $\varepsilon > 0$ and continuity points $x_0 < \dots < x_r$ of the distribution function $F$ of $X$, with $F(x_0) < \varepsilon$, $1 - F(x_r) < \varepsilon$ and $\varphi(x_i) - \varphi(x_{i-1}) < \varepsilon$. Split the sum into $s \le M_n(x_0)$, the bands $M_n(x_{i-1}) < s \le M_n(x_i)$, and $s > M_n(x_r)$. On the $i$-th band, $a_n(M_n(x_{i-1})) \le a_n(s) \le a_n(M_n(x_i))$. Letting $n \to \infty$, the sum is at least $\sum_i (F(x_i) - F(x_{i-1}))\varphi(x_{i-1}) - \varepsilon$ and at most $\sum_i (F(x_i) - F(x_{i-1}))\varphi(x_i) + 2\varepsilon$ in the limit. Both bounds are within $3\varepsilon$ of $\mathbb{E}\,\varphi(X)$, because $0 \le \varphi \le 1$ and $\varphi$ varies by less than $\varepsilon$ on each band.
+Let $a_n(s) := \mathbb{P}(G(n,s) \in \mathcal{A}_n)$. Adding a uniformly random new edge to $G(n,s)$ gives $G(n,s+1)$, so $a_n$ is non-decreasing in $s$, and so is $\varphi$. By Theorem~\ref{thm:gnm_mixture}, $\mathbb{P}_f(S \in \mathcal{A}_n) = \sum_{s} w(s)\, a_n(s)$. Fix $\varepsilon > 0$ and continuity points $x_0 < \dots < x_r$ of the distribution function $F$ of $X$, with $F(x_0) < \varepsilon$, $1 - F(x_r) < \varepsilon$ and $\varphi(x_i) - \varphi(x_{i-1}) < \varepsilon$. Split the sum into $s \le M_n(x_0)$, the bands $M_n(x_{i-1}) < s \le M_n(x_i)$, and $s > M_n(x_r)$. On the $i$-th band, $a_n(M_n(x_{i-1})) \le a_n(s) \le a_n(M_n(x_i))$. Letting $n \to \infty$, the sum is at least $\sum_i (F(x_i) - F(x_{i-1}))\varphi(x_{i-1}) - \varepsilon$ and at most $\sum_i (F(x_i) - F(x_{i-1}))\varphi(x_i) + 2\varepsilon$ in the limit. Both bounds are within $3\varepsilon$ of $\mathbb{E}\,\varphi(X)$, because $0 \le \varphi \le 1$ and $\varphi$ varies by less than $\varepsilon$ on each band.
 \end{proof}
 
 \begin{corollary}[Giant Component]
