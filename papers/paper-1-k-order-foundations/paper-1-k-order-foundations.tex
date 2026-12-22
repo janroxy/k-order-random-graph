@@ -218,6 +218,8 @@ Let $S_n$ act on the vertex set $V = \{1, \dots, n\}$. The homomorphism $\rho: S
 
 For $T \subseteq E^*$, let $H(T)$ be the graph formed by the edges of $T$ and their endpoints. Two $j$-edge subsets lie in the same $G_{\text{induced}}$-orbit exactly when the graphs they span are isomorphic. So $\Omega_j(S_n) := \Omega_j(G_{\text{induced}})$ is in bijection with the isomorphism classes of graphs with $j$ edges, no isolated vertices and at most $n$ vertices. We write $H_{\mathcal{O}}$ for the graph of orbit $\mathcal{O}$ and $v_{\mathcal{O}}$ for its number of vertices.
 
+We write $x^{\underline{r}} = x(x-1)\cdots(x-r+1)$ for the falling factorial, in the notation of Graham, Knuth and Patashnik \cite[Section~2.6]{graham1994}.
+
 \begin{theorem}[Canonical $k$-Order Orbit Representation]
 \label{thm:canonical_orbit}
 Let $f: 2^{E^*} \to \mathbb{R}$ be a normalized $G_{\text{induced}}$-invariant set function of order at most $k$. Then $f$ has a unique representation
@@ -226,13 +228,13 @@ f(S) = \sum_{j=1}^{k} \sum_{\mathcal{O} \in \Omega_j(S_n)} \mu_{\mathcal{O}}\, N
 \]
 where $N_{\mathcal{O}}(S)$ is the number of subgraphs of $S$ isomorphic to $H_{\mathcal{O}}$. The orbit $\mathcal{O}$ has
 \[
-|\mathcal{O}| = N_{\mathcal{O}}(E^*) = \frac{(n)_{v_{\mathcal{O}}}}{|\mathrm{Aut}(H_{\mathcal{O}})|}, \qquad (n)_v = n(n-1)\cdots(n-v+1),
+|\mathcal{O}| = N_{\mathcal{O}}(E^*) = \frac{n^{\underline{v_{\mathcal{O}}}}}{|\mathrm{Aut}(H_{\mathcal{O}})|},
 \]
 elements.
 \end{theorem}
 
 \begin{proof}
-The representation and its uniqueness are Proposition~\ref{prop:invariant_dimension} for $G = G_{\text{induced}}$, since $N_{\mathcal{O}}(S)$ counts the $T \in \mathcal{O}$ with $T \subseteq S$, that is, the copies of $H_{\mathcal{O}}$ in $S$. For the orbit size, each of the $(n)_{v_{\mathcal{O}}}$ injective maps from the vertices of $H_{\mathcal{O}}$ into $V$ gives a copy of $H_{\mathcal{O}}$ in $K_n$, and each copy arises from exactly $|\mathrm{Aut}(H_{\mathcal{O}})|$ such maps.
+The representation and its uniqueness are Proposition~\ref{prop:invariant_dimension} for $G = G_{\text{induced}}$, since $N_{\mathcal{O}}(S)$ counts the $T \in \mathcal{O}$ with $T \subseteq S$, that is, the copies of $H_{\mathcal{O}}$ in $S$. For the orbit size, each of the $n^{\underline{v_{\mathcal{O}}}}$ injective maps from the vertices of $H_{\mathcal{O}}$ into $V$ gives a copy of $H_{\mathcal{O}}$ in $K_n$, and each copy arises from exactly $|\mathrm{Aut}(H_{\mathcal{O}})|$ such maps.
 \end{proof}
 
 A $G_{\text{induced}}$-invariant $k$-order random graph is therefore the exponential family whose sufficient statistics are the subgraph counts $N_{\mathcal{O}}$ of all graphs with at most $k$ edges (Section~\ref{sec:paradigm_comparison}). Table~\ref{tab:orbits_k3} lists these graphs for $k \le 3$.
@@ -246,16 +248,16 @@ A $G_{\text{induced}}$-invariant $k$-order random graph is therefore the exponen
 \hline
 $j$ & Orbit graph $H_{\mathcal{O}}$ & $v_{\mathcal{O}}$ & $|\mathrm{Aut}(H_{\mathcal{O}})|$ & $|\mathcal{O}|$ & $|\mathcal{O}|$ at $n = 6$ \\
 \hline
-1 & edge $K_2$ & 2 & 2 & $(n)_2/2$ & 15 \\
+1 & edge $K_2$ & 2 & 2 & $n^{\underline{2}}/2$ & 15 \\
 \hline
-2 & wedge (path $P_3$) & 3 & 2 & $(n)_3/2$ & 60 \\
-  & two disjoint edges $2K_2$ & 4 & 8 & $(n)_4/8$ & 45 \\
+2 & wedge (path $P_3$) & 3 & 2 & $n^{\underline{3}}/2$ & 60 \\
+  & two disjoint edges $2K_2$ & 4 & 8 & $n^{\underline{4}}/8$ & 45 \\
 \hline
-3 & triangle $K_3$ & 3 & 6 & $(n)_3/6$ & 20 \\
-  & star $K_{1,3}$ & 4 & 6 & $(n)_4/6$ & 60 \\
-  & path $P_4$ & 4 & 2 & $(n)_4/2$ & 180 \\
-  & wedge and disjoint edge $P_3 \cup K_2$ & 5 & 4 & $(n)_5/4$ & 180 \\
-  & three disjoint edges $3K_2$ & 6 & 48 & $(n)_6/48$ & 15 \\
+3 & triangle $K_3$ & 3 & 6 & $n^{\underline{3}}/6$ & 20 \\
+  & star $K_{1,3}$ & 4 & 6 & $n^{\underline{4}}/6$ & 60 \\
+  & path $P_4$ & 4 & 2 & $n^{\underline{4}}/2$ & 180 \\
+  & wedge and disjoint edge $P_3 \cup K_2$ & 5 & 4 & $n^{\underline{5}}/4$ & 180 \\
+  & three disjoint edges $3K_2$ & 6 & 48 & $n^{\underline{6}}/48$ & 15 \\
 \hline
 \end{tabular}
 \end{table}
@@ -527,9 +529,9 @@ The covariance equals $\mathbb{P}_f(e' \in S)\, \mathbb{P}_f(e' \notin S)$ times
     \item If $f$ is $G_{\text{induced}}$-invariant with orbit coefficients $\mu_{\mathcal{O}}$, and orbit $\mathcal{O}$ has $j_{\mathcal{O}}$ edges and $v_{\mathcal{O}}$ vertices, then
     \[
     K(f) = \sum_{\mathcal{O}} w_{\mathcal{O}}\, |\mu_{\mathcal{O}}|, \qquad
-    w_{\mathcal{O}} = \frac{2\, j_{\mathcal{O}} (j_{\mathcal{O}} - 1)\, (n-2)_{v_{\mathcal{O}} - 2}}{|\mathrm{Aut}(H_{\mathcal{O}})|},
+    w_{\mathcal{O}} = \frac{2\, j_{\mathcal{O}} (j_{\mathcal{O}} - 1)\, (n-2)^{\underline{v_{\mathcal{O}} - 2}}}{|\mathrm{Aut}(H_{\mathcal{O}})|},
     \]
-    where $(x)_r = x(x-1)\cdots(x-r+1)$. Table~\ref{tab:interaction_weights} lists the weights for $k \le 3$.
+    where $x^{\underline{r}}$ is the falling factorial of Section~\ref{sec:admissible_subgroup}. Table~\ref{tab:interaction_weights} lists the weights for $k \le 3$.
     \item If, in addition, $|\mu_{\mathcal{O}}| \le |c_{\mathcal{O}}|\, n^{2 - v_{\mathcal{O}}}$ for constants $c_{\mathcal{O}}$, then
     \[
     K(f) \le 2 \sum_{\mathcal{O}} \frac{j_{\mathcal{O}} (j_{\mathcal{O}} - 1)\, |c_{\mathcal{O}}|}{|\mathrm{Aut}(H_{\mathcal{O}})|},
@@ -540,7 +542,7 @@ The covariance equals $\mathbb{P}_f(e' \in S)\, \mathbb{P}_f(e' \notin S)$ times
 \end{corollary}
 
 \begin{proof}
-Item 1: $(j-1)\binom{m-1}{j-1} = (m-1)\binom{m-2}{j-2} \le m^{j-1}/(j-2)!$, and the sum is bounded as in the proof of Theorem~\ref{thm:mean_field_convexity}. Item 2: $G_{\text{induced}}$ acts transitively on $E^*$, so every edge lies in $j_{\mathcal{O}} |\mathcal{O}| / m$ members of $\mathcal{O}$, with $|\mathcal{O}| = (n)_{v_{\mathcal{O}}} / |\mathrm{Aut}(H_{\mathcal{O}})|$ (Corollary~\ref{cor:shapley_symmetric}) and $(n)_v / m = 2 (n-2)_{v-2}$. Item 3: $(n-2)_{v-2} \le n^{v-2}$. Item 4: an edge lies in $\binom{m-1}{j-1}$ subsets of size $j$.
+Item 1: $(j-1)\binom{m-1}{j-1} = (m-1)\binom{m-2}{j-2} \le m^{j-1}/(j-2)!$, and the sum is bounded as in the proof of Theorem~\ref{thm:mean_field_convexity}. Item 2: $G_{\text{induced}}$ acts transitively on $E^*$, so every edge lies in $j_{\mathcal{O}} |\mathcal{O}| / m$ members of $\mathcal{O}$, with $|\mathcal{O}| = n^{\underline{v_{\mathcal{O}}}} / |\mathrm{Aut}(H_{\mathcal{O}})|$ (Corollary~\ref{cor:shapley_symmetric}) and $n^{\underline{v}} / m = 2 (n-2)^{\underline{v-2}}$. Item 3: $(n-2)^{\underline{v-2}} \le n^{v-2}$. Item 4: an edge lies in $\binom{m-1}{j-1}$ subsets of size $j$.
 \end{proof}
 
 \begin{table}[h!]
@@ -553,12 +555,12 @@ Item 1: $(j-1)\binom{m-1}{j-1} = (m-1)\binom{m-2}{j-2} \le m^{j-1}/(j-2)!$, and 
 Orbit graph $H_{\mathcal{O}}$ & $j_{\mathcal{O}}$ & $v_{\mathcal{O}}$ & $|\mathrm{Aut}(H_{\mathcal{O}})|$ & $w_{\mathcal{O}}$ \\
 \hline
 $P_3$ (wedge) & 2 & 3 & 2 & $2(n-2)$ \\
-$2K_2$ & 2 & 4 & 8 & $(n-2)(n-3)/2$ \\
+$2K_2$ & 2 & 4 & 8 & $(n-2)^{\underline{2}}/2$ \\
 $K_3$ & 3 & 3 & 6 & $2(n-2)$ \\
-$K_{1,3}$ & 3 & 4 & 6 & $2(n-2)(n-3)$ \\
-$P_4$ & 3 & 4 & 2 & $6(n-2)(n-3)$ \\
-$P_3 \sqcup K_2$ & 3 & 5 & 4 & $3(n-2)(n-3)(n-4)$ \\
-$3K_2$ & 3 & 6 & 48 & $(n-2)(n-3)(n-4)(n-5)/4$ \\
+$K_{1,3}$ & 3 & 4 & 6 & $2(n-2)^{\underline{2}}$ \\
+$P_4$ & 3 & 4 & 2 & $6(n-2)^{\underline{2}}$ \\
+$P_3 \sqcup K_2$ & 3 & 5 & 4 & $3(n-2)^{\underline{3}}$ \\
+$3K_2$ & 3 & 6 & 48 & $(n-2)^{\underline{4}}/4$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -641,7 +643,7 @@ If $f$ is invariant under $S_{E^*}$, or under the vertex-induced group $G_{\text
 \[
 \phi_e(f) = \frac{1}{m} \sum_{j=1}^{k} \sum_{\mathcal{O} \in \Omega_j(S_n)} \mu_{\mathcal{O}}\, |\mathcal{O}| \quad \text{under } S_n,
 \]
-where $|\mathcal{O}| = n! / \big((n - v_{\mathcal{O}})!\, |\mathrm{Aut}(H_{\mathcal{O}})|\big)$ for the graph $H_{\mathcal{O}}$ with $v_{\mathcal{O}}$ vertices that represents the orbit. For fixed $k$ both expressions cost $\mathcal{O}(1)$ arithmetic operations in $n$.
+where $|\mathcal{O}| = n^{\underline{v_{\mathcal{O}}}} / |\mathrm{Aut}(H_{\mathcal{O}})|$ for the graph $H_{\mathcal{O}}$ with $v_{\mathcal{O}}$ vertices that represents the orbit. For fixed $k$ both expressions cost $\mathcal{O}(1)$ arithmetic operations in $n$.
 \end{corollary}
 
 \begin{proof}
