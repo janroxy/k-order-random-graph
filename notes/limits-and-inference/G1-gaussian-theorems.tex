@@ -23,6 +23,7 @@
 
 \begin{document}
 \sloppy
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=3em
 \maketitle
 
 \begin{abstract}
@@ -295,20 +296,42 @@ Theorems~\ref{thm:ccltw}, \ref{thm:zw}, \ref{thm:line} and Corollaries~\ref{cor:
 
 What is missing is one lemma: Theorem~\ref{thm:ccltw} (a CLT for the wedge count given the edge count) without positivity, together with the local limit theorem for the edge count used in Step~3. \cite{LLL} proves unconditional normal approximation for subgraph counts in $\mathcal{D}$ but not the conditional statement. The proofs in \cite{FLSW,FLSZ} use positive association; replacing it by Dobrushin-region tools (correlation decay and spectral gap from Paper~1, Proposition~4.3; log-Sobolev or higher-order concentration inequalities for weakly dependent spins) is the open step. The second Perplexity prompt asks for exactly this. Beyond uniqueness (two phases), only the $k = 2$ unconditional result of \cite{MX} is available.
 
-The simulations of Section~\ref{sec:numerics} point to a second, different extension, for the results given the edge count.
+The simulations of Section~\ref{sec:numerics} and the one-vertex computation in Remark~\ref{rem:onevertex} point to a second, different extension, for the results given the edge count.
 
-\begin{conjecture}[Given the edge count, stability at fixed density is enough]\label{conj:fixed}
-Let the coefficients have any signs and let $M/N \to \rho \in (0,1)$. Suppose that the constant graphon $\rho$ is the unique maximiser of the variational problem of the L-notes restricted to graphons of edge density $\rho$, and that $1 + 2qD(\rho) > 0$. Then the conclusions of Theorem~\ref{thm:ccltw}, of Corollary~\ref{cor:degvar} given $M$, and of Theorem~\ref{thm:zw} hold.
+\begin{conjecture}[Given the edge count]\label{conj:fixed}
+Let the coefficients have any signs, let $M/N \to \rho \in (0,1)$, and use $p = M/N$ in all formulas. Suppose that for every density $\rho'$ in a neighbourhood of $\rho$:
+\begin{enumerate}
+\item[(a)] the constant graphon $\rho'$ is the unique maximiser of the variational problem of the L-notes restricted to graphons of edge density $\rho'$; and
+\item[(b)] the one-vertex potential of Remark~\ref{rem:onevertex} satisfies $U_{\rho'}(r) > 0$ for every $r \ne \rho'$, and $1 + 2qD(\rho') > 0$.
+\end{enumerate}
+Then the conclusions of Theorem~\ref{thm:ccltw}, of Corollary~\ref{cor:degvar} given $M$, and of Theorem~\ref{thm:zw} hold.
 \end{conjecture}
 
-The condition $1 + 2qD(\rho) > 0$ is the local stability of the constant graphon among graphons of the same density (L4 note). When the attraction comes only through wedges ($E = 0$, $D < 0$), it is weaker than the condition $\varphi'(\rho) < 1$, that is $1 + 4qD > 0$, used in Assumption~\ref{ass:A}: conditioning on $M$ removes the edge-density direction, which becomes critical first. The two settings of Section~\ref{sec:numerics} with $\varphi' = 1$ and $\varphi' = 3/2$ have $1 + 2qD = 1/2 > 0$ (whether the constant is the unique maximiser at fixed density there is not checked), and in both the simulations approach the formulas, with errors falling like $n^{-0.94}$ and $n^{-0.98}$. A proof cannot pass through Lemma~\ref{lem:window}, which uses the model without conditioning; it needs a central limit theorem proved directly for the law given $M$.
+\begin{remark}[The one-vertex potential]\label{rem:onevertex}
+Condition (a) controls deviations that cost of order $n^2$. One vertex whose neighbourhood density is $r$ instead of $\rho$ costs only of order $n$, yet it changes $W$ by order $n^2$, far more than the standard deviation $s_n$, which is of order $n^{3/2}$. To first order its cost, in units of $n$, is
+\[
+U_\rho(r) = \mathrm{KL}(r \,\|\, \rho) - \sum_{O} \beta^F_O \Big[\sum_{u \in V(O)} \big(r^{d_u}\rho^{e(O) - d_u} - \rho^{e(O)}\big) - 2e(O)\rho^{e(O)-1}(r - \rho)\Big],
+\]
+where $d_u$ is the degree of $u$ in $O$, $\mathrm{KL}(r\,\|\,\rho) = r\log(r/\rho) + (1-r)\log((1-r)/(1-\rho))$, and $\beta^F_O = -\beta_O/|\Aut O|$ as in Lemma~\ref{lem:dict}. It is the rate at which the variational objective drops, as $\varepsilon \to 0$, when a set of vertices of measure $\varepsilon$ gets neighbourhood density $r$ and the rest of the graphon keeps the total density at $\rho$. I checked this formula numerically against exact step-graphon densities. For $k \le 3$,
+\[
+U_\rho(r) = \mathrm{KL}(r \,\|\, \rho) + (r - \rho)^2 \Big[D(\rho) + \frac{(r - \rho)\,\beta_{K_{1,3}}}{6}\Big],
+\]
+and $U_\rho''(\rho) = (1 + 2qD)/q$, so the condition $1 + 2qD > 0$ is the curvature of $U_\rho$ at $\rho$.
 
-\paragraph{Status of the sources.} The three Fang et al.\ and Liu et al.\ papers are recent arXiv preprints; I read the statements of \cite[Theorem~1.1, Propositions~1.1--1.2]{FLSW} and the definition of their model, and took the rest from their abstracts and from Perplexity's report. Their journal status must be checked before Paper~II cites them. The variance formula \cite[(1.10)]{FLSW}, which I have not read, is used only in Step~3 of the proof of Theorem~\ref{thm:line}; the simulations of Section~\ref{sec:numerics} agree with Perplexity's reading of it.
+\emph{Why (b) is needed.} For the two-star ($k = 2$), (b) reads $\beta_{P_3} > -2c_\rho$, where $c_\rho = \log(\rho/(1-\rho))/(2\rho - 1)$ and $c_{1/2} = 2$, because $c_\rho = \min_{r \ne \rho} \mathrm{KL}(r\,\|\,\rho)/(r-\rho)^2$, attained at $r = 1 - \rho$ \cite[Lemma~3.1]{FLW}. Fang, Liu and Wang \cite[Proposition~1.1]{FLW} prove that (a) holds exactly when $\beta_{P_3} \ge -2c_\rho$ (their $\beta$ is $-\beta_{P_3}/2$). At $\beta_{P_3} = -2c_\rho$ with $\rho \ne 1/2$, condition (a) holds and $1 + 2qD > 0$ (because $c_\rho < 1/(2q)$ for $\rho \ne 1/2$), but $U_\rho(1-\rho) = 0$. Vertices of degree about $(1-\rho)n$ then cost $o(n)$, and the wedge count should not be Gaussian. An earlier version of this conjecture assumed only (a) and $1 + 2qD > 0$, and so missed this case; Perplexity pointed it out. Condition (a) is still needed on its own: repulsive triangles keep $U_\rho$ positive but break uniqueness at fixed density (L4 note).
+
+\emph{What is new in it.} For the two-star, Theorem~\ref{thm:ccltw} reaches at most $-c_\rho < \beta_{P_3} < 0$, the region where the model without conditioning has one phase \cite{FLW}. The conjecture adds the band $-2c_\rho < \beta_{P_3} \le -c_\rho$, where Fang, Liu and Wang list a central limit theorem under the fixed-edge measure as an open problem, and all $\beta_{P_3} > 0$, for which no result given the edge count is known (Conjecture~\ref{conj:mixed} covers $0 < \beta_{P_3} < 2$). When the attraction comes only through wedges, (b) is weaker than the condition $\varphi'(\rho) < 1$ of Assumption~\ref{ass:A}: conditioning on $M$ removes the edge-density direction, which becomes critical first.
+\end{remark}
+
+The two settings of Section~\ref{sec:numerics} that lie outside Assumption~\ref{ass:A} satisfy (b). For $\beta_{P_3} = -2$ at $\rho = 1/2$, (a) holds as well, by \cite[Proposition~1.1]{FLW}. For $\beta_{P_4} = -2$ at $\rho = 1/2$, $U_{1/2}(r) = \mathrm{KL}(r\,\|\,\tfrac12) - (r - \tfrac12)^2 \ge (r-\tfrac12)^2$, but (a) has not been checked. In both, the simulations approach the formulas, with errors falling like $n^{-0.94}$ and $n^{-0.98}$. A proof cannot pass through Lemma~\ref{lem:window}, which uses the model without conditioning; it needs a central limit theorem proved directly for the law given $M$.
+
+\paragraph{Status of the sources.} The three Fang et al.\ and Liu et al.\ papers are recent arXiv preprints; I read the statements of \cite[Theorem~1.1, Propositions~1.1--1.2]{FLSW} and the definition of their model, and took the rest from their abstracts and from Perplexity's report. Their journal status must be checked before Paper~II cites them. The variance formula \cite[(1.10)]{FLSW}, which I have not read, is used only in Step~3 of the proof of Theorem~\ref{thm:line}; the simulations of Section~\ref{sec:numerics} agree with Perplexity's reading of it. For \cite{FLW} I read the model, Proposition~1.1, Lemma~3.1, the hypotheses of Theorem~2.1 and the open problems in the introduction.
 
 \begin{thebibliography}{9}
 \bibitem{FLSW} X.~Fang, S.-H.~Liu, Z.~Su, X.~Wang, Conditional central limit theorems for exponential random graphs, arXiv:2506.15159.
 \bibitem{FLSZ} X.~Fang, S.-H.~Liu, Q.-M.~Shao, Y.-K.~Zhao, Normal approximation for exponential random graphs, arXiv:2404.01666.
 \bibitem{LLL} H.-L.~Liu, S.-H.~Liu, D.~Lu, Fluctuations of subgraph counts in exponential random graphs, arXiv:2610.28078.
+\bibitem{FLW} X.~Fang, S.-H.~Liu, X.~Wang, Mixing time of conditional two star exponential random graphs, arXiv:2609.14335.
 \bibitem{MX} S.~Mukherjee, Y.~Xu, Statistics of the two-star ERGM, arXiv:1310.4526.
 \end{thebibliography}
 
