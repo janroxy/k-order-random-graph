@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-The I3 and I4 notes derived the degree-variance estimator, its spread and the power of the conditional wedge test from a Gaussian heuristic, and stated the non-estimability of the edge-count part as a conjecture. For attractive models in the single-phase (subcritical) region, all of these now follow from a recent conditional central limit theorem of Fang, Liu, Su and Wang for the two-star count given the edge count. We give the exact translation between our orbit coefficients and their parameters (it has no error term), restate the I3 results as theorems for every order $k$, correct the I4 statement (under the alternative the test statistic has variance $\tau^2$, not $1$), and prove the edge-count conjecture of I3 in this region. Repulsive and mixed-sign models remain open; we isolate the one missing lemma. Seeded simulations (Section~\ref{sec:numerics}) agree with every formula here. They also suggest that the results given the edge count hold more widely: for repulsive coefficients, and at densities where the model without conditioning is critical. We state this as a second conjecture.
+The I3 and I4 notes derived the degree-variance estimator, its spread and the power of the conditional wedge test from a Gaussian heuristic, and stated the non-estimability of the edge-count part as a conjecture. For attractive models in the single-phase (subcritical) region, all of these now follow from a recent conditional central limit theorem of Fang, Liu, Su and Wang for the two-star count given the edge count. We give the exact translation between our orbit coefficients and their parameters (it has no error term), restate the I3 results as theorems for every order $k$, correct the I4 statement (under the alternative the test statistic has variance $\tau^2$, not $1$), and prove the edge-count conjecture of I3 in this region. Repulsive and mixed-sign models remain open; we give a proof plan for the Dobrushin region, and show that, given the edge count, disconnected orbits reduce to connected ones, so the conditional results allow disconnected orbits of any sign. Seeded simulations (Section~\ref{sec:numerics}) agree with every formula here. They also suggest that the results given the edge count hold more widely: for repulsive coefficients, and at densities where the model without conditioning is critical. We state this as a second conjecture.
 \end{abstract}
 
 \section{The model and the translation}
@@ -298,7 +298,19 @@ because each pair of edges of $O$ is either a wedge or a pair of disjoint edges,
 Theorems~\ref{thm:ccltw}, \ref{thm:zw}, \ref{thm:line} and Corollaries~\ref{cor:degvar}, \ref{cor:est} hold, with the same formulas, for coefficients of either sign in the absolute Dobrushin region $\sum_{O} 2e(O)(e(O)-1)|\beta_O|/|\Aut O| < 4$ (the weak-coupling condition of Paper~1, Proposition~4.3, under orbit scaling; it is the region $\mathcal{D}$ of \cite{LLL}).
 \end{conjecture}
 
-What is missing is one lemma: Theorem~\ref{thm:ccltw} (a CLT for the wedge count given the edge count) without positivity, together with the local limit theorem for the edge count used in Step~3. \cite{LLL} proves unconditional normal approximation for subgraph counts in $\mathcal{D}$ but not the conditional statement. The proofs in \cite{FLSW,FLSZ} use positive association; replacing it by Dobrushin-region tools (correlation decay and spectral gap from Paper~1, Proposition~4.3; log-Sobolev or higher-order concentration inequalities for weakly dependent spins) is the open step. The second Perplexity prompt asks for exactly this. Beyond uniqueness (two phases), only the $k = 2$ unconditional result of \cite{MX} is available.
+What is missing is Theorem~\ref{thm:ccltw} without positivity, together with the local limit theorem for the edge count used in Step~3 of the proof of Theorem~\ref{thm:line}. \cite{LLL} proves unconditional normal approximation for subgraph counts in $\mathcal{D}$, but not the conditional statement, and \cite{FLW} lists the conditional statement as open even for the attractive two-star. Beyond uniqueness (two phases), only the $k = 2$ unconditional result of \cite{MX} is available.
+
+\paragraph{A proof plan in $\mathcal{D}$.} Positivity enters \cite{FLSW} in three places, which I located in the paper: the variance bounds of their Lemma~3.3 (through positive association, Newman's covariance inequality and the covariance bounds of Ganguly and Nam \cite{GN}); the input $|p - \tilde p| \le C/\sqrt n$ to their Proposition~1.1, where $\tilde p = \mathbb{E}\, Y_{ij}$; and the moment bounds of their Section~4, which rest on the same covariance bounds. The plan below, proposed by Perplexity and checked against the sources where stated, replaces each of them.
+\begin{enumerate}
+\item \emph{Concentration.} In $\mathcal{D}$, Sambale and Sinulis \cite[Theorems~2.1, 3.1, 3.7]{SS} prove a modified log-Sobolev inequality (hence a Poincar\'e inequality) and higher-order concentration bounds for coefficients of any sign, with constants uniform on compact sets. Their condition $\sum_i |\beta^F_i|\, e_i(e_i - 1) < 2$ is exactly $\mathcal{D}$. They assume that every $H_i$ is connected; Lemma~\ref{lem:connected} below removes this restriction for every statement given $M$.
+\item \emph{Edge count.} \cite[Theorem~2.2]{LLL} gives $d_{\mathrm{Kol}} + d_W \le C/n$ for the standardised edge count, uniformly on compact subsets of $\mathcal{D}$, for any signs.
+\item \emph{Covariances.} The bounds $|\mathrm{Cov}(Y_g, Y_h)| = O(n^{v(g \cap h) - 2})$ for subgraph indicators, which \cite{FLSW} take from \cite{GN}, should follow from F\"ollmer's covariance estimate under Dobrushin's condition \cite{Fo}: the influence of one edge on another is $O(1/n)$ if they share a vertex and $O(1/n^2)$ otherwise, and the powers of this influence matrix keep these orders. New, but short.
+\item \emph{The mean edge probability.} Concentration and $\sup|\varphi'_\beta| \le D(\beta) < 1$ on $\mathcal{D}$ (\cite{LLL}, Section~1) should give $\tilde p = \varphi_\beta(\tilde p) + O(n^{-1/2})$, hence $|p - \tilde p| \le C/\sqrt n$; the rest of \cite[Section~3.1]{FLSW}, which improves this to $C/n$, uses no signs. New; not worked out.
+\item \emph{Moment bounds.} Redo \cite[Section~4]{FLSW} with steps~1 and~3, bounding in absolute value the covariance sums that positivity made one-signed. This is the main work.
+\item \emph{Local limit theorem.} The one-step probabilities $Q_{\pm 1}$ of Glauber dynamics satisfy $|\partial_g Q_{\pm 1}| \le C/N$ deterministically, so the Poincar\'e inequality of step~1 gives $\mathrm{Var}\, Q_{\pm 1} = O(n^{-2})$ without positive association, which is what \cite[Lemma~3.3]{FLSW} needs. The criterion that \cite{FLSW} quote from R\"ollin and Ross as their (3.11) bounds the local distance by $c$ times $d_{\mathrm{Kol}}^{1/2}$ times the square root of a smoothness term of order $n^{-2}$; with step~2 it gives $d_{\mathrm{loc}} \le C n^{-3/2}$, better than the $n^{-9/8}$ of \cite[Proposition~1.2]{FLSW}.
+\item \emph{Conclusion.} The exchangeable-pair argument of \cite[Proposition~2.1]{FLSW} uses no signs once steps~1--6 hold.
+\end{enumerate}
+Steps~1 and~2 are in the literature, steps~3, 4 and~6 are short, and step~5 is the real work; I have not read \cite[Section~4]{FLSW} closely enough to say how long it is. Theorem~\ref{thm:line} also needs step~6 for a model that contains $2K_2$, which is not connected. The influence of one edge on another has the same orders for disconnected orbits, so I expect step~1 to hold for them too, but I have not checked it. The formulas stay meaningful without signs: on $\mathcal{D}$, $2q|D| \le \tfrac14 \sum_O e(O)(e(O)-1)|\beta_O|/|\Aut O| < \tfrac12$, because $N_{P_3}(O) \le e(O)(e(O)-1)/2$ and $p^{e-1}(1-p) \le 1/4$, so $1 + 2qD > 1/2$ and $\tau < 2$.
 
 The simulations of Section~\ref{sec:numerics} and the one-vertex computation in Remark~\ref{rem:onevertex} point to a second, different extension, for the results given the edge count.
 
@@ -329,14 +341,50 @@ and $U_\rho''(\rho) = (1 + 2qD)/q$, so the condition $1 + 2qD > 0$ is the curvat
 
 The two settings of Section~\ref{sec:numerics} that lie outside Assumption~\ref{ass:A} satisfy (b). For $\beta_{P_3} = -2$ at $\rho = 1/2$, (a) holds as well, by \cite[Proposition~1.1]{FLW}. For $\beta_{P_4} = -2$ at $\rho = 1/2$, $U_{1/2}(r) = \mathrm{KL}(r\,\|\,\tfrac12) - (r - \tfrac12)^2 \ge (r-\tfrac12)^2$, but (a) has not been checked. In both, the simulations approach the formulas, with errors falling like $n^{-0.94}$ and $n^{-0.98}$. A proof cannot pass through Lemma~\ref{lem:window}, which uses the model without conditioning; it needs a central limit theorem proved directly for the law given $M$.
 
-\paragraph{Status of the sources.} The three Fang et al.\ and Liu et al.\ papers are recent arXiv preprints; I read the statements of \cite[Theorem~1.1, Propositions~1.1--1.2]{FLSW} and the definition of their model, and took the rest from their abstracts and from Perplexity's report. Their journal status must be checked before Paper~II cites them. The variance formula \cite[(1.10)]{FLSW}, which I have not read, is used only in Step~3 of the proof of Theorem~\ref{thm:line}; the simulations of Section~\ref{sec:numerics} agree with Perplexity's reading of it. For \cite{FLW} I read the model, Proposition~1.1, Lemma~3.1, the hypotheses of Theorem~2.1 and the open problems in the introduction.
+\paragraph{Disconnected orbits given the edge count.} The orbits $2K_2$, $P_3 \sqcup K_2$ and $3K_2$ are not connected, which matters for step~1 above and for Assumption~\ref{ass:A}. Given $M$, they reduce to connected orbits.
+
+\begin{lemma}[Given $M$, only connected orbits matter]\label{lem:connected}
+Let $k \le 3$. Every graph with $M$ edges satisfies
+\begin{align*}
+N_{2K_2} &= \tbinom{M}{2} - N_{P_3}, \\
+N_{P_3 \sqcup K_2} &= (M - 2)\, N_{P_3} - 3N_{K_3} - 3N_{K_{1,3}} - 2N_{P_4}, \\
+N_{3K_2} &= \tbinom{M}{3} - (M - 2)\, N_{P_3} + 2N_{K_3} + 2N_{K_{1,3}} + N_{P_4}.
+\end{align*}
+Hence, given $|S| = M$, the model has the same law as the model with orbits $K_2, P_3, K_3, K_{1,3}, P_4$ only and coefficients
+\begin{align*}
+\beta'_{P_3} &= \beta_{P_3} - \frac{\beta_{2K_2}}{n} + \frac{M - 2}{n^2}\Big(\beta_{P_3 \sqcup K_2} - \frac{\beta_{3K_2}}{n}\Big), \\
+\beta'_{K_3} &= \beta_{K_3} - \frac{3\beta_{P_3 \sqcup K_2}}{n^2} + \frac{2\beta_{3K_2}}{n^3}, \\
+\beta'_{K_{1,3}} &= \beta_{K_{1,3}} - \frac{3\beta_{P_3 \sqcup K_2}}{n} + \frac{2\beta_{3K_2}}{n^2}, \\
+\beta'_{P_4} &= \beta_{P_4} - \frac{2\beta_{P_3 \sqcup K_2}}{n} + \frac{\beta_{3K_2}}{n^2}.
+\end{align*}
+If $M/N \to \rho$, then $\beta'_{P_3} \to \beta_{P_3} + \tfrac{\rho}{2}\beta_{P_3 \sqcup K_2}$, the other three tend to the original coefficients, and $D(M/N)$ is the same for the two models up to $O(1/n)$.
+\end{lemma}
+
+\begin{proof}
+Two edges form a wedge or a disjoint pair. A wedge and a further edge are disjoint or form a triangle, a 3-star or a 3-path, which contain $3$, $3$ and $2$ wedges. Every set of three edges is one of the five orbits with three edges, so $\sum_{e(O) = 3} N_O = \binom M3$, which gives the third identity. The first two are the identities of the I1--I2 note, and all three were checked there on all $2^{15}$ graphs with $6$ vertices. Substituting them into $\sum_O \mu_O N_O$ with $\mu_O = \beta_O n^{2 - v(O)}$ leaves a function of $M$, which cancels in the law given $M$, plus $\sum_O \beta'_O n^{2 - v(O)} N_O$ over the connected orbits. The limits follow from $(M-2)/n^2 \to \rho/2$, and they agree with the term $\tfrac{\rho}{2}\beta_{P_3 \sqcup K_2}$ of $2D$.
+\end{proof}
+
+\begin{corollary}\label{cor:connected}
+Let $k \le 3$ and $M/N \to \rho$. Suppose that the connected model of Lemma~\ref{lem:connected}, with the limits of its coefficients and with $\beta_{K_2}$ chosen so that $\rho$ is a fixed point of $\varphi$, satisfies Assumption~\ref{ass:A}: its coefficients $\beta'_O$ are negative (or zero, and dropped), and it is subcritical. Then Theorem~\ref{thm:ccltw}, Theorem~\ref{thm:zw} and Corollary~\ref{cor:degvar} given $M$ hold with the same formulas, uniformly over $|M - N\rho| \le Kn$. The coefficients of $2K_2$, $P_3 \sqcup K_2$ and $3K_2$ may have any sign.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:connected}, for each $M$ the law given $M$ is that of a connected model whose coefficients differ from their limits by $O(1/n)$. Assumption~\ref{ass:A} allows coefficients that depend on $n$ inside a compact set, so Theorem~\ref{thm:ccltw} applies to it, with the same constant for every $M$ in the window. Changing the coefficients by $O(1/n)$ changes $D$ and $\tau$ by $O(1/n)$, which moves $m_n(M)$ by $O(n)$ and $s_n(M)$ by a factor $1 + O(1/n)$, both below the precision of Theorem~\ref{thm:ccltw}. Theorem~\ref{thm:zw} and Corollary~\ref{cor:degvar} given $M$ follow from Theorem~\ref{thm:ccltw} as before.
+\end{proof}
+
+So a repulsive $2K_2$, $P_3 \sqcup K_2$ or $3K_2$ coefficient, added to attractive connected ones, is covered given $M$. For Conjecture~\ref{conj:mixed} given $M$, the Dobrushin sum is needed only over connected orbits, with the coefficients $\beta'_O$: for $\beta_{P_3 \sqcup K_2} = \pm 2$ at $\rho = 1/2$ (Section~\ref{sec:numerics}) it is $1$ instead of $6$. Lemma~\ref{lem:connected} does not change Theorem~\ref{thm:line}, which is about the law of $M$ itself. For $k \ge 4$ the reduction fails as stated: the number of pairs of disjoint wedges is quadratic in $N_{P_3}$. I expect it to extend to orbits with at most one component that is not a single edge.
+
+\paragraph{Status of the sources.} As of 22 December 2026, \cite{MX} is published in Bernoulli and \cite{FLSZ} in Probability Theory and Related Fields (I confirmed both DOIs); \cite{FLSW}, \cite{FLW} and \cite{LLL} are arXiv preprints. For \cite{FLSW} I read the statements of Theorem~1.1 and Propositions~1.1--1.2, the definition of their model, and the places where positivity enters (Lemma~3.3, the bound (1.9), Lemma~4.1); the rest I took from their abstract and from Perplexity's reports. The variance formula \cite[(1.10)]{FLSW}, which I have not read, is used only in Step~3 of the proof of Theorem~\ref{thm:line}; the simulations of Section~\ref{sec:numerics} agree with Perplexity's reading of it. For \cite{FLW} I read the model, Proposition~1.1, Lemma~3.1, the hypotheses of Theorem~2.1 and the open problems in the introduction. For \cite{SS} I read the model and Theorems~2.1, 3.1 and 3.6--3.7; for \cite{LLL}, the region $\mathcal{D}$ and Theorem~2.2. I have not read \cite{GN} or \cite{Fo}: the first is used as \cite{FLSW} cite it, and the form of F\"ollmer's estimate in step~3 is from memory.
 
 \begin{thebibliography}{9}
 \bibitem{FLSW} X.~Fang, S.-H.~Liu, Z.~Su, X.~Wang, Conditional central limit theorems for exponential random graphs, arXiv:2506.15159.
-\bibitem{FLSZ} X.~Fang, S.-H.~Liu, Q.-M.~Shao, Y.-K.~Zhao, Normal approximation for exponential random graphs, arXiv:2404.01666.
+\bibitem{FLSZ} X.~Fang, S.-H.~Liu, Q.-M.~Shao, Y.-K.~Zhao, Normal approximation for exponential random graphs, Probab.\ Theory Related Fields (2025), doi:10.1007/s00440-025-01397-2; arXiv:2404.01666.
 \bibitem{LLL} H.-L.~Liu, S.-H.~Liu, D.~Lu, Fluctuations of subgraph counts in exponential random graphs, arXiv:2610.28078.
 \bibitem{FLW} X.~Fang, S.-H.~Liu, X.~Wang, Mixing time of conditional two star exponential random graphs, arXiv:2609.14335.
-\bibitem{MX} S.~Mukherjee, Y.~Xu, Statistics of the two-star ERGM, arXiv:1310.4526.
+\bibitem{MX} S.~Mukherjee, Y.~Xu, Statistics of the two-star ERGM, Bernoulli 29 (2023), no.~1, doi:10.3150/21-BEJ1448; arXiv:1310.4526.
+\bibitem{SS} H.~Sambale, A.~Sinulis, Logarithmic Sobolev inequalities for finite spin systems and applications, Bernoulli 26 (2020), no.~3, doi:10.3150/19-BEJ1172; arXiv:1807.07765.
+\bibitem{GN} S.~Ganguly, K.~Nam, Sub-critical exponential random graphs: concentration of measure and some applications, arXiv:1909.11080.
+\bibitem{Fo} H.~F\"ollmer, A covariance estimate for Gibbs measures, J.\ Funct.\ Anal.\ 46 (1982), 387--395.
 \end{thebibliography}
 
 \end{document}
