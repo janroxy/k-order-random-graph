@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{geometry}
 \usepackage{array}
-\geometry{margin=1in}
+\geometry{hmargin=1.7cm,vmargin=2.2cm}
 \usepackage{graphicx}
 
 \newtheorem{definition}{Definition}[section]
@@ -366,7 +366,11 @@ A sufficient condition for submodularity is that $\mu_j \le 0$ for all $2 \le j 
 By Lemma~\ref{lem:support_collapse}, the marginal $f(S \cup \{e\}) - f(S) = \sum_{j=1}^{k} \mu_j \binom{s}{j-1}$, $e \notin S$, depends only on $s = |S|$, with $0 \le s \le m-1$. Submodularity says that this marginal is non-increasing in $s$, and by Pascal's rule its increment from $s$ to $s+1$ is $\sum_{j=2}^{k} \mu_j \binom{s}{j-2}$. If all $\mu_j \le 0$ for $j \ge 2$, every increment is non-positive.
 \end{proof}
 
-Whereas the order bound limits which subsets carry interactions ($\mu_f(R) = 0$ for $|R| > k$), submodularity constrains their signs: it requires the cumulative marginal synergies $f(T \cup \{e\}) - f(T) - f(S \cup \{e\}) + f(S) = \sum_{R \subseteq T,\, R \not\subseteq S} \mu_f(R \cup \{e\})$ to be non-positive for all $S \subseteq T$ and $e \notin T$.
+Whereas the order bound limits which subsets carry interactions ($\mu_f(R) = 0$ for $|R| > k$), submodularity constrains their signs: it requires the cumulative marginal synergies
+\[
+f(T \cup \{e\}) - f(T) - f(S \cup \{e\}) + f(S) = \sum_{R \subseteq T,\, R \not\subseteq S} \mu_f(R \cup \{e\})
+\]
+to be non-positive for all $S \subseteq T$ and $e \notin T$.
 
 \begin{theorem}[FKG Monotone Correlation Bounds]
 \label{thm:fkg}
@@ -442,7 +446,11 @@ A central limitation in classical Exponential Random Graph Models (ERGMs) is \em
 Let $F: [0,1]^{m} \to \mathbb{R}$ be the continuous multilinear extension of a $k$-order set function $f$ on $m = \binom{n}{2}$ edges. Suppose the M\"obius interaction coefficients satisfy the density normalization bound $|\mu(T)| \le \frac{C}{n^{2(|T|-1)}}$ for all $2 \le |T| \le k$, with a constant $C > 0$. Then:
 \begin{enumerate}
     \item The spectral norm of the energy Hessian $H_F(\mathbf{x}) = \nabla^2 F(\mathbf{x})$ is bounded uniformly across the hypercube: $\sigma_{\max}(H_F(\mathbf{x})) \le C' := \frac{\sqrt{e}}{2}\, C$, for every $n$ and every $k$.
-    \item If $C < 4$, the mean-field free energy $\Phi(\mathbf{x})$ has a strictly positive-definite Hessian $\nabla^2 \Phi(\mathbf{x}) \succeq (4 - C')\,\mathbf{I} \succ 0$ throughout the interior $(0,1)^m$. Hence $\Phi$ is strictly convex and the mean-field approximation of $\mathbb{P}_f$ has a unique minimizer: it shows no coexisting phases.
+    \item If $C < 4$, the mean-field free energy $\Phi(\mathbf{x})$ has a strictly positive-definite Hessian
+    \[
+    \nabla^2 \Phi(\mathbf{x}) \succeq (4 - C')\,\mathbf{I} \succ 0
+    \]
+    throughout the interior $(0,1)^m$. Hence $\Phi$ is strictly convex and the mean-field approximation of $\mathbb{P}_f$ has a unique minimizer: it shows no coexisting phases.
 \end{enumerate}
 \end{theorem}
 
@@ -456,13 +464,17 @@ The second partial derivatives for distinct edges $e_1 \neq e_2$ are given by:
 \frac{\partial^2 F}{\partial x_{e_1} \partial x_{e_2}} = \sum_{T \supseteq \{e_1, e_2\}, |T| \le k} \mu(T) \prod_{e \in T \setminus \{e_1, e_2\}} x_e
 \]
 Since every $x_e \in [0,1]$, each product above is at most $1$ in absolute value. For fixed cardinality $|T| = j \in \{2, \dots, k\}$, the number of edge subsets $T \subseteq E^*$ containing both $e_1$ and $e_2$ is $\binom{m-2}{j-2}$. The diagonal of $H_F$ vanishes because $F$ is multilinear, so by Gershgorin's Circle Theorem~\cite{gershgorin1931} every eigenvalue of the symmetric matrix $H_F(\mathbf{x})$ lies in $[-R, R]$, where $R$ is the largest absolute row sum. Using $(m-1)\binom{m-2}{j-2} \le m^{j-1}/(j-2)!$ and $m \le n^2/2$:
-\begin{multline*}
+\[
 R \le \max_{e_1} \sum_{e_2 \neq e_1} \left| \frac{\partial^2 F}{\partial x_{e_1} \partial x_{e_2}} \right|
-\le \sum_{j=2}^{k} (m-1)\binom{m-2}{j-2} \frac{C}{n^{2(j-1)}} \\
+\le \sum_{j=2}^{k} (m-1)\binom{m-2}{j-2} \frac{C}{n^{2(j-1)}}
 \le C \sum_{j=2}^{k} \frac{2^{-(j-1)}}{(j-2)!}
 \le \frac{C}{2} \sum_{i \ge 0} \frac{2^{-i}}{i!} = \frac{\sqrt{e}}{2}\, C = C'.
-\end{multline*}
-This proves item 1. The Hessian of the free energy is $\nabla^2 \Phi(\mathbf{x}) = H_F(\mathbf{x}) + \mathbf{D}(\mathbf{x})$, where $\mathbf{D}(\mathbf{x}) = \text{diag}\left(\frac{1}{x_e(1-x_e)}\right) \succeq 4\mathbf{I}$. Hence $\nabla^2 \Phi(\mathbf{x}) \succeq (4 - C')\mathbf{I}$, which is positive definite when $C < 4$, since then $C' < 4$. A strictly convex function on the open convex set $(0,1)^m$ has at most one critical point, and $\Phi$ attains its minimum in the interior because $\partial \Phi / \partial x_e \to \mp\infty$ as $x_e \to 0$ or $1$. This proves item 2.
+\]
+This proves item 1. The Hessian of the free energy is
+\[
+\nabla^2 \Phi(\mathbf{x}) = H_F(\mathbf{x}) + \mathbf{D}(\mathbf{x}), \quad \text{where} \quad \mathbf{D}(\mathbf{x}) = \text{diag}\left(\frac{1}{x_e(1-x_e)}\right) \succeq 4\mathbf{I}.
+\]
+Hence $\nabla^2 \Phi(\mathbf{x}) \succeq (4 - C')\mathbf{I}$, which is positive definite when $C < 4$, since then $C' < 4$. A strictly convex function on the open convex set $(0,1)^m$ has at most one critical point, and $\Phi$ attains its minimum in the interior because $\partial \Phi / \partial x_e \to \mp\infty$ as $x_e \to 0$ or $1$. This proves item 2.
 \end{proof}
 
 Theorem~\ref{thm:mean_field_convexity} concerns the mean-field approximation. The quantity that its proof bounds also controls the Gibbs measure $\mathbb{P}_f$ itself. For distinct edges $e \neq e'$ let
