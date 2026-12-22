@@ -2,6 +2,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{geometry}
+\usepackage{array}
 \geometry{margin=1in}
 \usepackage{graphicx}
 
@@ -638,11 +639,20 @@ Under either symmetry the Shapley value cannot distinguish one edge from another
 While the gradient $\nabla F(\mathbf{x})$ yields first-order marginals, the geometric interaction curvature across $[0, 1]^{m}$ is governed by the Hessian matrix $H(\mathbf{x}) = \nabla^2 F(\mathbf{x}) \in \mathbb{R}^{m \times m}$.
 
 \begin{proposition}[Hessian Matrix Structure]
-Since $F(\mathbf{x})$ is multilinear, all diagonal entries vanish identically: $H_{e,e}(\mathbf{x}) = \frac{\partial^2 F}{\partial x_e^2} = 0$. For distinct edges $e \neq e'$, the off-diagonal entry along the main diagonal $\mathbf{x} = p \mathbf{1}$ is:
+\label{prop:hessian_structure}
+Let $f$ be a set function of order at most $k$. The diagonal entries of the Hessian of $F$ vanish identically: $H_{e,e}(\mathbf{x}) = \frac{\partial^2 F}{\partial x_e^2}(\mathbf{x}) = 0$. If, in addition, $f$ is $S_{E^*}$-invariant, with $\mu(T) = \mu_{|T|}$, then for distinct edges $e \neq e'$ the off-diagonal entry at $\mathbf{x} = p \mathbf{1}$ is the same for every pair:
 \[
 H_{e, e'}(p \mathbf{1}) = \frac{\partial^2 F}{\partial x_e \partial x_{e'}} (p \mathbf{1}) = \sum_{j=2}^{k} \mu_j \binom{m-2}{j-2} p^{j-2} \equiv h(p)
 \]
 \end{proposition}
+
+\begin{proof}
+In the expansion $F(\mathbf{x}) = \sum_{T} \mu(T) \prod_{g \in T} x_g$ of Section~\ref{sec:multilinear_extension}, each variable $x_e$ appears in a monomial with degree at most one, so differentiating twice in $x_e$ gives zero. For $e \neq e'$, only the monomials with $e, e' \in T$ survive differentiation in both variables:
+\[
+\frac{\partial^2 F}{\partial x_e \partial x_{e'}}(\mathbf{x}) = \sum_{T \supseteq \{e, e'\}} \mu(T) \prod_{g \in T \setminus \{e, e'\}} x_g .
+\]
+At $\mathbf{x} = p\mathbf{1}$, a set $T$ with $|T| = j$ contributes $\mu_j\, p^{j-2}$. There are $\binom{m-2}{j-2}$ such sets, since the other $j-2$ edges of $T$ are chosen among the $m-2$ edges different from $e$ and $e'$. Summing over $j = 2, \dots, k$ gives $h(p)$.
+\end{proof}
 
 \begin{theorem}[Spectral Curvature Decomposition]
 \label{thm:spectral_curvature}
@@ -1083,40 +1093,48 @@ For $\mu_{K_3} \in \{0, -0.05\}$ both starts give the same sparse state. From $\
 \section{Certified Results}
 \label{sec:certified}
 
-The finite results of this paper are checked at two levels beyond the written proofs. Sixteen statements are formally verified in the proof assistant Lean~4, and the orbit counts and several exact identities are certified by exhaustive computation in exact arithmetic. This section lists what is covered and what is not. The Lean development and the scripts are archived together on Zenodo (DOI \texttt{10.5281/zenodo.25101146}).
+Every theorem, proposition, lemma and corollary of this paper is meant to be read and judged from the text alone. This section records two additional checks: a formal verification of selected finite results in the proof assistant Lean~4, and exhaustive computations in exact arithmetic. It also states what these checks do not cover.
 
 \subsection{Formal Verification in Lean}
 \label{sec:lean}
 
-The Lean development is available at \texttt{github.com/\allowbreak janroxy/\allowbreak k-order-\allowbreak random-\allowbreak graphs-\allowbreak lean}. It uses Lean and Mathlib in version \texttt{v4.35.0-rc2}. It follows the layout of the Palomar registry. The file \texttt{Challenge.lean} contains the definitions and the statements only, so that a reader can audit them without reading any proof. The file \texttt{Solution.lean} restates them and proves them. The tool Comparator checks that every proved statement is exactly the corresponding statement of \texttt{Challenge.lean} and that the proofs use only the three standard axioms of Lean (propositional extensionality, the axiom of choice and quotient soundness).
+Owing to the complexity of the mathematical framework and the interdependence of several results, selected arguments have also been formally verified in Lean. This supplementary validation is intended to provide additional assurance of mathematical correctness, rather than to replace the analytical proofs or their independent assessment by human readers.
 
-All statements are proved for an arbitrary finite ground set $E$ in place of the edge set of $K_n$. This includes the setting of the paper, with $E$ the edges of $K_n$ and $S_n$ acting through its induced permutations. The energy convention is the one of Definition~\ref{def:gibbs}, $P_f(S) = e^{-f(S)}/Z_f$. Table~\ref{tab:lean} lists the correspondence.
+The verification covers thirty-eight statements, listed in Table~\ref{tab:lean}. They are proved for an arbitrary finite ground set $E$. The paper is the case where $E$ is the edge set of $K_n$ and $S_n$ acts through the permutations of the edges that it induces. The energy convention is that of Definition~\ref{def:gibbs}, $\mathbb{P}_f(S) = e^{-f(S)}/Z_f$.
 
-\begin{table}[htbp]
+{\sloppy The development is available at \texttt{github.com/\allowbreak janroxy/\allowbreak k-order-\allowbreak random-\allowbreak graphs-\allowbreak lean} and uses Lean and Mathlib in version \texttt{v4.35.0-rc2}. The file \texttt{Challenge.lean} contains only the definitions and the statements, so a reader can compare them with the paper without reading any formal proof. The file \texttt{Solution.lean} proves them. The tool Comparator checks that the statements in the two files agree and that the proofs use only the three standard axioms of Lean (propositional extensionality, the axiom of choice and quotient soundness). Lean certifies the formal statements; that they express the results of the paper is a matter for human reading.\par}
+
+\begin{table}[p]
 \centering
-\small
-\begin{tabular}{@{}p{0.52\textwidth}l@{}}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}@{}}
 \hline
 Result in the paper & Lean declaration \\
 \hline
 M\"obius inversion and uniqueness (Section~\ref{sec:mobius_inversion}) & \texttt{mobius\_inversion}, \texttt{mobius\_unique} \\
 Gibbs representation of full-support laws (Section~\ref{sec:gibbs_definition}) & \texttt{gibbs\_representation} \\
-Order one is edge independence (Proposition~\ref{prop:er_baseline}) & \texttt{hasOrderAtMost\_one\_iff\_independent} \\
+Erd\H{o}s--R\'enyi models; order one is edge independence (Proposition~\ref{prop:er_baseline}) & \texttt{gibbs\_erdosRenyi}, \texttt{hasOrderAtMost\_one\_iff\_independent}, \texttt{hasOrderAtMost\_one\_of\_independent} \\
 Invariance of M\"obius coefficients (Lemma~\ref{lem:mobius_invariance}) & \texttt{isInvariant\_iff\_mobius} \\
-Fully edge-symmetric support collapse (Lemma~\ref{lem:support_collapse}) & \texttt{edgeExchangeable\_collapse} \\
+Dimension of an invariant model class (Proposition~\ref{prop:invariant_dimension}) & \texttt{invariant\_dimension}, \texttt{isInvariant\_of\_le} \\
+Support collapse and dimension $k$ (Lemma~\ref{lem:support_collapse}) & \texttt{edgeExchangeable\_collapse}, \texttt{edgeSymmetric\_dimension} \\
 Topological blindness (Theorem~\ref{thm:topological_blindness}) & \texttt{isInvariant\_top\_iff} \\
-Symmetric submodularity criterion (Proposition~\ref{prop:submodular_symmetric}) & \texttt{isSubmodular\_symmetric\_iff} \\
-FKG lattice condition and positive association (Theorem~\ref{thm:fkg}) & \texttt{isSubmodular\_iff\_fkgLattice}, \\
- & \texttt{fkg\_positive\_association} \\
-Shapley value from M\"obius coefficients (Theorem~\ref{thm:shapley}) & \texttt{shapley\_eq\_sum\_mobius} \\
+Submodularity criterion (Proposition~\ref{prop:submodular_symmetric}) & \texttt{isSubmodular\_symmetric\_iff} \\
+FKG lattice condition and positive association (Theorem~\ref{thm:fkg}) & \texttt{isSubmodular\_iff\_fkgLattice}, \texttt{fkg\_positive\_association} \\
+Maximum entropy (Theorem~\ref{thm:max_entropy}) & \texttt{maxEntropy\_gibbs}, \texttt{maxEntropy\_exists} \\
+Convexity of the mean-field free energy (Theorem~\ref{thm:mean_field_convexity}) & \texttt{meanField\_convexity} \\
+Weak coupling: mean field and Dobrushin condition (Proposition~\ref{prop:dobrushin}, items 1 and 2) & \texttt{sum\_interaction}, \texttt{dobrushin\_meanField}, \texttt{dobrushin\_condition} \\
+Bound on the interaction constant (Corollary~\ref{cor:interaction_constant}, item 1) & \texttt{interaction\_le} \\
+Shapley value from M\"obius coefficients (Theorem~\ref{thm:shapley}, formula) & \texttt{shapley\_eq\_sum\_mobius} \\
+Shapley value under symmetry (Corollary~\ref{cor:shapley_symmetric}, common value and formula under $S_{E^*}$) & \texttt{shapley\_of\_transitive}, \texttt{shapley\_symmetric} \\
+Multilinear extension and its Hessian (Section~\ref{sec:multilinear_extension}, Proposition~\ref{prop:hessian_structure}) & \texttt{multilinearExt\_eq\_sum\_mobius}, \texttt{hessian\_multilinearExt}, \texttt{hessian\_multilinearExt\_symmetric} \\
+Eigenvalues of the Hessian under $S_{E^*}$ (Theorem~\ref{thm:spectral_curvature}) & \texttt{spectral\_curvature} \\
 Mixtures of $G(n,M)$ (Theorem~\ref{thm:gnm_mixture}) & \texttt{mixture\_representation} \\
-Forward differences and polynomial order (Theorem~\ref{thm:gnm_converse}) & \texttt{mobius\_ofCard}, \\
- & \texttt{hasOrderAtMost\_ofCard\_iff} \\
-Pair covariance identity (Proposition~\ref{prop:exact_computation}) & \texttt{edge\_covariance} \\
-Conditional edge odds (Theorem~\ref{thm:triangle_catalysis}) & \texttt{conditional\_odds} \\
+Characterization of fully edge-symmetric models (Theorem~\ref{thm:gnm_converse}) & \texttt{isInvariant\_top\_iff\_mixture}, \texttt{gibbs\_of\_mixture}, \texttt{mobius\_ofCard}, \texttt{hasOrderAtMost\_ofCard\_iff} \\
+Partition function, edge marginal and covariance (Proposition~\ref{prop:exact_computation}, items 1 and 3) & \texttt{partitionFunction\_symmetric}, \texttt{edge\_marginal}, \texttt{edge\_covariance} \\
+Conditional edge odds (Theorem~\ref{thm:triangle_catalysis}, general formula) & \texttt{conditional\_odds} \\
 \hline
 \end{tabular}
-\caption{Results of the paper verified in Lean, with the name of the Lean declaration (namespace \texttt{KOrderRandomGraphs}).}
+\caption{Results verified in Lean, with the names of the Lean declarations (namespace \texttt{KOrderRandomGraphs}). Where only a part of a result is verified, the part is named.}
 \label{tab:lean}
 \end{table}
 
@@ -1132,7 +1150,13 @@ These checks cover particular instances, so they complement the proofs but do no
 
 \subsection{Results Not Formally Verified}
 
-The asymptotic results of Section~\ref{sec:phase_transitions} (Theorems~\ref{thm:lln}, \ref{thm:clt} and~\ref{thm:transfer} with their corollaries, and the sparse scaling of Section~\ref{sec:branching_process}), the mean-field analysis and the weak-coupling results of Section~\ref{sec:max_entropy_degeneracy} (Theorem~\ref{thm:mean_field_convexity}, Proposition~\ref{prop:dobrushin} and Corollary~\ref{cor:interaction_constant}), the multilinear Hessian results of Section~\ref{sec:hessian_curvature}, and the subgraph-count representation of Theorem~\ref{thm:canonical_orbit} with its dimension count rely on the proofs written in this paper only. Formalizing them would require a theory of graphs up to isomorphism and of limit theorems that goes beyond the present development.
+The following results rest on the proofs written in this paper, without formal verification.
+\begin{itemize}
+\item The subgraph-count representation (Theorem~\ref{thm:canonical_orbit}), its dimension count (Corollary~\ref{cor:basis_dim}), and the other statements about individual subgraph orbits: the orbit formulas in Corollaries~\ref{cor:interaction_constant} and~\ref{cor:shapley_symmetric}, the Hessian spectrum under $G_{\text{induced}}$ (Proposition~\ref{prop:hessian_vertex}), the local update formula (Proposition~\ref{prop:local_update_complexity}) and the triangle part of Theorem~\ref{thm:triangle_catalysis}.
+\item Rapid mixing and correlation decay (Proposition~\ref{prop:dobrushin}, items 3 and 4), and item 4 of Corollary~\ref{cor:interaction_constant}.
+\item The asymptotic results of Section~\ref{sec:phase_transitions} (Theorems~\ref{thm:lln}, \ref{thm:clt} and~\ref{thm:transfer} with their corollaries, and the sparse scaling of Section~\ref{sec:branching_process}).
+\item The degree variance (Proposition~\ref{prop:degree_variance}), the exact sampling procedure (Proposition~\ref{prop:exact_computation}, item 2) and all operation counts.
+\end{itemize}
 
 \section{Discussion and Conclusion}
 \label{sec:discussion_conclusion}
@@ -1194,7 +1218,7 @@ The metastable sparse states of the triangle model in Section~\ref{sec:computati
 {\sloppy All scripts, their outputs and the Lean formalization are archived on Zenodo (DOI \texttt{10.5281/zenodo.25101146}). They are also available on GitHub: the scripts in \texttt{github.com/\allowbreak janroxy/\allowbreak k-order-\allowbreak random-\allowbreak graph} (folder \texttt{code/paper-1}) and the Lean development in \texttt{github.com/\allowbreak janroxy/\allowbreak k-order-\allowbreak random-\allowbreak graphs-\allowbreak lean}. The paper is licensed under CC BY 4.0, and the code and Lean files under the Apache License 2.0.\par}
 
 \section*{Acknowledgments and AI-use declaration}
-{\sloppy Claude (Anthropic) is gratefully acknowledged for its role as a mathematical interlocutor throughout the investigation, and for assistance in mathematical exploration, the development and critical examination of candidate proofs, the Lean formalization of the exact finite results (Section~\ref{sec:certified}), computation and writing. The author originated the research idea, directed the investigation, critically assessed its successive developments and determined which investigative paths to pursue. The author retains full responsibility for the scientific content of the work and for any remaining errors. The Lean proofs are checked mechanically against statements approved by the author; neither this verification nor internal proof audits constitute independent human peer review.\par}
+{\sloppy Claude (Anthropic) is gratefully acknowledged for its role as a mathematical interlocutor throughout the investigation, and for assistance in mathematical exploration, the development and critical examination of candidate proofs, the Lean formalization of selected finite results (Section~\ref{sec:certified}), computation and writing. The author originated the research idea, directed the investigation, critically assessed its successive developments and determined which investigative paths to pursue. The author retains full responsibility for the scientific content of the work and for any remaining errors. The Lean proofs are checked mechanically against statements approved by the author; neither this verification nor internal proof audits constitute independent human peer review.\par}
 
 The investigation and preparation of this manuscript used substantial generative AI assistance, including AI-generated draft text, mathematical derivations, proof auditing, formal proofs and bibliographical searches. No AI system is listed as an author.
 % AI-assistance declaration approved by the author. Publish the Zenodo dataset before public dissemination of this manuscript.
