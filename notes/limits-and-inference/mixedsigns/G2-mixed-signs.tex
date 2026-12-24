@@ -28,12 +28,11 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\ind}{\mathbf 1}
-\newcommand{\recalled}{\textup{[recalled by Codex]}}
 \newcommand{\here}{\textup{[proved here]}}
 \title{Inference for $k$-Order Random Graphs\\[2pt]
-\large Step G2: mixed signs, edge smoothing and a conditional wedge regression}
+\large G2. Mixed signs, edge smoothing and a conditional wedge regression}
 \author{Working note}
-\date{22 December 2026}
+\date{24 December 2026}
 \begin{document}
 \sloppy
 \relpenalty=10000 \binoppenalty=10000 \emergencystretch=3em
@@ -50,7 +49,7 @@ We work on simple labelled graphs, with $N=\binom n2$ coordinates $Y_e$, edge co
  H=\sum_O\beta_O n^{2-v_O}N_O,\qquad
  \Phi(x)=-\sum_O(\beta_O/h_O)l_O x^{l_O-1},\qquad \phi(x)=\sg(2\Phi(x)),
 \]
-where $\sg(t)=(1+e^{-t})^{-1}$. Negative coefficients are attractive. An injective embedding of an orbit specifies its edge subset up to exactly $h_O$ maps, even in the presence of extra edges. Thus the injective convention in G1 gives $\beta^F_O=-\beta_O/h_O$ exactly. We use $x^{\underline{j}}$ for the falling factorial, following \cite{GKP}.
+where $\sg(t)=(1+e^{-t})^{-1}$. Negative coefficients are attractive. An injective embedding of an orbit specifies its edge subset up to exactly $h_O$ maps, even in the presence of extra edges. Thus the injective convention in G1 gives $\beta^F_O=-\beta_O/h_O$ exactly. We use $x^{\underline{j}}$ and $x^{\overline{j}}$ for falling and rising factorials, following Graham, Knuth and Patashnik \cite{GKP}.
 
 Throughout, $\rho=p_\beta$ is the limiting Erd\H{o}s--R\'enyi $p$, the solution of $\phi(\rho)=\rho$. Write $\widetilde p=\E M/N$. We use $p=\rho$ for unconditional calculations or $p=m/N$ for a \emph{specified} edge count $m$ in $|m-N\rho|\le Kn$. Put
 \[
@@ -75,9 +74,12 @@ Here $Z$ is standard normal, $d_K$ is the uniform CDF distance, and $d_W$ is the
 \end{theorem}
 
 \paragraph{Evidence labels.}
-The supplied account marks statements read by Claude [R], a report [P], memory [M] and proposed calculations [C]. No paper was accessed here. In particular [R] FLSW Theorem 1.1 is the attractive comparison result, and [R] LLL Theorem 2.2 motivates the edge rate. Its exact standardization and scope for disconnected model orbits were not supplied. The [R] SS input has a connected-model restriction. The [P] description of FLSW's moment argument, [M] identification of its chaos and [M] version of the smoothing lemma do not specify usable hypotheses. We do not assume any of them. All arguments below are \here\ unless specified. We take Route B for steps 5 and 7. We use a reversible swap different from the Metropolis implementation used for sampling. This gives an explicit regression instead of requiring a conditional normal approximation theorem.
+The supplied account marks statements read by Claude [R], a report [P], memory [M] and proposed calculations [C]. No paper was accessed here. No outside theorem labelled [recalled by Codex] is needed. In particular [R] FLSW Theorem 1.1 is the attractive comparison result, and [R] LLL Theorem 2.2 motivates the edge rate. Its exact standardization and scope for disconnected model orbits were not supplied. The [R] SS input has a connected-model restriction. The [P] description of FLSW's moment argument, [M] identification of its chaos and [M] version of the smoothing lemma do not specify usable hypotheses. We do not assume any of them. All arguments below are \here\ unless specified. We take Route B for steps 5 and 7. We analyse a reversible swap with two heat-bath decisions. Its conditional moments can be expanded using the free generator. We use the Metropolis implementation for sampling only.
 
-\section{Heat-bath estimates: steps 1, 3 and 4}
+\paragraph{Logical order and inputs.}
+Steps 1, 3 and 4 give second moments, fixed-product expectations and the $O(n^{-1})$ displacement of the mean. Step 5 first supplies high moments and three generator identities. The wedge and triangle identities correct the edge regression in step 2. Step 6 needs only $o(1)$ edge CDF error and $O(n^{-2})$ lattice smoothness for the lower bound on slice mass, and we give stronger rates. Step 7 needs that lower bound and the free-law swap moments of Section~\ref{sec:swap}. In particular step 5 never uses a conditional limit. The only use of attraction in the note is in the separate extension beyond $\cD$ in Section~\ref{sec:boundary}, and there only for a limiting vector.
+
+\section{Heat-bath estimates for steps 1, 3 and 4}
 
 Let $d_e$ denote the difference of the values at one and zero. Write $\pi_e=\sg(-d_eH)$, $q_e=\pi_e(1-\pi_e)$, $P_e$ for conditional expectation off $e$, $P=N^{-1}\sum_e P_e$, and $L=N(P-I)$. Each $P_e$ is a self-adjoint projection by conditioning, so $P$ is reversible. For $e\ne f$, let $C_{ef}=\sup|d_f\pi_e|$ and set $C_{ee}=0$.
 
@@ -95,7 +97,7 @@ Zero multiplicities are omitted and impossible injections count zero. Here $\sim
  \bar C=(a/n) A_1+(b/n^2) A_2,\qquad
  a=\tfrac12\sum_O w_O|\beta_O|/h_O,\quad b=2\sum_O b_O|\beta_O|/h_O.
 \]
-Every row and column sums to at most $2a+b/2=\alpha$, since $w_O+b_O=\binom{l_O}2$. Thus $\alpha<1$ is exactly G1's sum below four. The actual influence sum can be smaller.
+Every row and column sums to at most $2a+b/2=\alpha$, since $w_O+b_O=\binom{l_O}2$. In particular $4\alpha=\sum_O2l_O(l_O-1)|\beta_O|/h_O$, so $\alpha<1$ is exactly G1's sum below four. The actual influence sum can be smaller.
 
 Couple two configurations differing at $f$ by the same uniform coordinate and uniform threshold. Updating $f$ eliminates the disagreement. Otherwise the expected extra cost is at most $C_{ef}$. Thus the mean Hamming distance is at most $1-(1-\alpha)/N$. Telescoping differences of $PF$ along shortest cube paths gives $\mathrm{Lip}(PF)\le(1-(1-\alpha)/N)\mathrm{Lip}(F)$. For any nonconstant eigenfunction the Lipschitz constant is positive, so its eigenvalue has modulus at most this factor. For clarity, the finite real self-adjoint diagonalization used here follows by maximizing the Rayleigh quotient on the unit sphere, differentiating in perpendicular directions to get an eigenvector and iterating on its invariant perpendicular space. The stationary inner product is positive definite since every state has positive mass. Expansion in that basis, and conditional covariance of a Bernoulli coordinate, give
 \begin{equation}\label{eq:dir}
@@ -114,16 +116,17 @@ The contraction implies $P^tF\to\E F$. Telescope against $G$ and use \eqref{eq:d
  |\Cov(F,G)|\le \frac1{4N}\sum_{t\ge0}\delta(G)^TB^t\delta(F)
  =\tfrac14\delta(G)^T(I-C^T)^{-1}\delta(F).
 \]
-All geometric series converge in maximum row norm. Positivity of the \emph{bounds} gives $(I-C^T)^{-1}\le R=(I-\bar C)^{-1}$ entrywise.
+All geometric series converge in maximum row norm since the column sums of $C$ are bounded by $\alpha<1$. Positivity of the \emph{bounds} gives $(I-C^T)^{-1}\le R=(I-\bar C)^{-1}$ entrywise.
 
 For $n\ge4$ let $J$ be the all-ones matrix and $U_0$ the pair by vertex incidence matrix. Then $U_0U_0^T=2I+A_1$, $U_0^TU_0=(n-2)I+J$ (of vertex size) and $A_2=J-I-A_1$. Thus the constants, the image of the zero-sum vertex space and its remaining orthogonal complement have dimensions $1,n-1,N-n$. The eigenvalue pairs are $(2(n-2),\binom{n-2}2)$, $(n-4,-(n-3))$ and $(-2,1)$. Write $r=a/n,\ s=b/n^2$ and
 \[
  u=(1-2(n-2)r-\tbinom{n-2}2s)^{-1},\quad
  v_1=(1-(n-4)r+(n-3)s)^{-1},\quad w=(1+2r-s)^{-1}.
 \]
-The middle projector is $U_0(I-J/n)U_0^T/(n-2)$. Consequently, with $f(t)=(u-w)/N+(v_1-w)(t-4/n)/(n-2)$,
+The middle projector is $U_0(I-J/n)U_0^T/(n-2)$. For two pairs with $t$ vertices in common, its entry is $(t-4/n)/(n-2)$. Adding the constant and middle corrections to $wI$ therefore gives
 \[
- R=(w+f(2))I+f(1)A_1+f(0)A_2 .
+ R=(w+f(2))I+f(1)A_1+f(0)A_2,\qquad
+ f(t)=\frac{u-w}{N}+\frac{(v_1-w)(t-4/n)}{n-2}.
 \]
 This corrects [C]. The diagonal exceeds one whenever the corresponding row of $\bar C$ is nonzero, already by $\bar C^2$. The three coefficients are $O(1),O(n^{-1}),O(n^{-2})$. For $Y_F=\prod_{e\in F}Y_e$ the oscillations are the support indicators. Thus the covariance is bounded in absolute value by $\tfrac14\sum_{e\in F,g\in G}R_{eg}$. For fixed supports it is $O(1)$ with an edge in common, $O(n^{-1})$ with just vertices in common, and $O(n^{-2})$ on disjoint vertex sets. This suffices for the [P] shared-vertex estimate, without a sign conclusion.
 
@@ -134,13 +137,18 @@ Factoring one edge off a fixed product at a time costs $O(n^{-1})$ by A3, even i
  \frac{2l_O(n-2)^{\underline{v_O-2}}}{h_O}
    \big(\widetilde p^{l_O-1}+O(n^{-1})\big)=-2\Phi(\widetilde p)+O(n^{-1}).
 \]
-The A1 bounds before the factor $1/4$ give $\Var(d_eH)=O(n^{-1})$ by \eqref{eq:dir}. Since $\sg''=\sg(1-\sg)(1-2\sg)$ has maximum absolute value $1/(6\sqrt3)<1/10$ by differentiation, $|\E\pi_e-\sg(-\E d_eH)|\le\Var(d_eH)/20$. Hence $\widetilde p=\phi(\widetilde p)+O(n^{-1})$ and contraction proves the mean estimate. Absolute values on $\Phi'$ are essential for mixed signs.
+Inserting the A1 bounds before the factor $1/4$ into \eqref{eq:dir} gives
+\[
+ \Var(d_eH)\le\frac{4}{1-\alpha}
+ \left(\frac{2(n-2)a^2}{n^2}+\frac{\binom{n-2}{2} b^2}{n^4}\right)=O(n^{-1}).
+\]
+Since $\sg''=\sg(1-\sg)(1-2\sg)$ has maximum absolute value $1/(6\sqrt3)<1/10$ by differentiation, $|\E\pi_e-\sg(-\E d_eH)|\le\Var(d_eH)/20$. Hence $\widetilde p=\phi(\widetilde p)+O(n^{-1})$ and contraction proves the mean estimate. Absolute values on $\Phi'$ are essential for mixed signs.
 
 Write $X_e=Y_e-p$. In particular $\E\prod_{e\in F}X_e=O(n^{-1})$ for each fixed nonempty set, by expanding the product. Below we improve this to $O(n^{-2})$ on at least four vertices. The distinction between a set and a multiset matters, since $X_e^2=q+(1-2p)X_e$.
 
-\section{Step 5: signed moment estimates for the swap regression}
+\section{Step 5. Signed moments for the swap regression}
 
-Write $O_s(c_n)$ for a random variable of $L^s$ norm at most $C_s c_n$ for each fixed finite $s\ge1$. A ring denotes subtraction of expectation. All estimates up to the explicit conditioning step are under the \emph{free} law. A fixed number of factors with such bounds may be multiplied by increasing moment orders, by H\"older's inequality.
+Write $O_s(c_n)$ for a random variable of $L^s$ norm at most $C_s c_n$ for each fixed finite $s\ge1$. A ring denotes subtraction of expectation. All estimates up to the explicit conditioning step are under the \emph{free} law. For clarity, the elementary product inequality used throughout is $\E|\prod_i A_i|\le\prod_i\norm{A_i}_{t_i}$ for $t_i\ge1$ and $\sum_i 1/t_i=1$. Divide each factor by its norm, omitting the trivial zero case. Apply the weighted arithmetic--geometric mean inequality to the resulting $t_i$th powers with weights $1/t_i$ and take expectations. That inequality follows from $\log x\le x-1$ after division by the weighted arithmetic mean. Applying the product inequality to $|A_i|\cdot|\sum A_j|^{s-1}$ and summing gives the norm triangle inequality for $s>1$. Thus products of fixed length can be bounded by increasing moment orders.
 
 \subsection{A7. The polynomial bound actually used}
 For powers of two $s\ge2$,
@@ -172,7 +180,7 @@ In particular a rooted average involving at least two free vertices is $O_s(n^{-
 For each nonempty selection of pattern edges, let $b'$ count the free vertices they use. There are $O(n^{b'})$ tuples of selected image edges. Each has $O(n^{r-b'})$ completions, since there are boundedly many orientations and assignments. After differentiation the remaining product has expectation $O(n^{-1})$ unless all factors were selected. Thus its contribution to \eqref{eq:chaos} is $O(n^{-b'/2-1})$, or $O(n^{-r/2})$ for the full selection. Use $b'\ge\gamma$ and A4. The same estimates hold for actual averages since $n^r/(n-j)^{\underline r}$ is bounded for a fixed number $j$ of roots.
 \end{proof}
 
-We give the precise bookkeeping convention used below. In products of a bounded number of rooted averages, partition the tuples by equality of their free labels across factors. Each loss of a distinct label costs $1/n$ in the normalization. Roots stay distinct from all free labels. Reduce repetitions with $X_e^2=q+(1-2p)X_e$. Unused labels contribute a bounded deterministic falling-factorial ratio after summation. Summing over the root edge and dividing by $N$ converts each remaining term to an unrooted average up to a bounded deterministic factor: one can sum over ordered root labels and divide by two for a symmetric summand. All expansions with oriented roles include both root orders. These rules follow by specifying the injective images of the equivalence classes first. They apply also to disconnected patterns.
+We give the precise bookkeeping convention used below. In products of a bounded number of rooted averages, partition the tuples by equality of their free labels across factors. Each loss of a distinct label costs $1/n$ in the normalization. Roots stay distinct from all free labels. Reduce repetitions with $X_e^2=q+(1-2p)X_e$. Unused labels contribute a bounded deterministic falling-factorial ratio after summation. Summing over the root edge and dividing by $N$ converts each remaining term to an unrooted average up to a bounded deterministic factor. For this conversion sum over ordered root labels and divide by two for a symmetric summand. All expansions with oriented roles include both root orders. These rules follow by specifying the injective images of the equivalence classes first. They apply also to disconnected patterns.
 
 \subsection{The local field and the second regression}
 Define
@@ -189,7 +197,12 @@ where $c_*$ is a bounded deterministic coefficient. To see it, expand each copy 
  -\sum_{O:w_O>0}\frac{2w_O\beta_O}{h_O} n^{2-v_O}
      (n-3)^{\underline{v_O-3}}p^{l_O-2}=-2D(p)/n+O(n^{-2}).
 \]
-The two-edge path coefficient is $1/n$ times a bounded number, common by symmetry. All terms with more free vertices are $O_s(n^{-1})$. Taylor expansion with linear coefficient $q$ proves \eqref{eq:field}. In particular $c_*$ can be taken to be $qn$ times the path coefficient. The term $B_e/n$ cannot in general be put into the $O_s(n^{-1})$ error.
+The two-edge path and $e$ specify a triangle. There are six choices of its labelling for each triangle in $O$. Writing $t_O=N_{K_3}(O)$, the path coefficient times $qn$ is
+\[
+ c_*=-6q\sum_{O:t_O>0} \frac{\beta_O t_O}{h_O}
+   \frac{(n-3)^{\underline{v_O-3}}}{n^{v_O-3}}p^{l_O-3}.
+\]
+All terms with more active free vertices are $O_s(n^{-1})$. In detail, for $r$ active free labels each injection has $(n-2-r)^{\underline{v_O-2-r}}$ completions. After multiplication by $n^{2-v_O}$ the weight is $O(n^{-r})$ as required by Lemma~\ref{lem:patterns}. Taylor expansion with linear coefficient $q$ and error bounded by $C F_e^2$ proves \eqref{eq:field}. The term $B_e/n$ cannot in general be put into the $O_s(n^{-1})$ error.
 
 For each $f=ij$ let $T_f=B_f/n$. Then
 \begin{equation}\label{eq:localL}
@@ -207,11 +220,11 @@ We first show, uniformly over \emph{every} edge $f$,
 \[
  |\E[(-LX_f)G]|+|\E[(-LT_f)G]|=O(n^{-2}).
 \]
-For any fixed nonempty product $P_0$ of distinct centred bits, $\E[q_g P_0]=O(n^{-1})$: its mean product has that bound, and the covariance follows from A3 since all coordinate oscillations of $q_g$ are $O(1/n)$ and the inverse majorant has bounded column sums. By \eqref{eq:dir} the first expectation is $\E[q_f d_fG]$. Forcing an image edge costs $O(1/n)$, and if it uses two free labels it costs $O(n^{-2})$. In the first case at least one other factor remains, since there were at least two active free labels.
+For any fixed nonempty product $P_0$ of distinct centred bits off $g$, we have $\E[q_g P_0]=O(n^{-1})$. Indeed $\E P_0=O(n^{-1})$, and the covariance estimate follows from A3 since all coordinate oscillations of $q_g$ are $O(1/n)$ and the inverse majorant has bounded column sums. By \eqref{eq:dir} the first expectation is $\E[q_f d_fG]$. Forcing an image edge costs $O(1/n)$, and if it uses two free labels it costs $O(n^{-2})$. In the first case at least one other factor remains, since there were at least two active free labels.
 
-For the second expectation use $d_gT_f=X_l/n$ when $g\sim f$, where $l$ completes the triangle on $f,g$, and zero otherwise. For each such $g$, bound $\E[q_g X_l d_gG]$. Again forcing $g$ costs $O(1/n)$. If $l$ is among the remaining factors, reduce its square. Every nonconstant term gains $O(1/n)$ in expectation. A constant is possible only if $g,l$ were the entire edge set after rooting. Fixing both then assigns all free labels, at cost $O(n^{-2})$. Thus each expectation is $O(n^{-2})$ before summing over at most $2n$ choices with the prefactor $1/n$.
+For the second expectation use $d_gT_f=X_l/n$ when $g\sim f$, where $l$ completes the triangle on $f,g$, and zero otherwise. For each such $g$, bound $\E[q_g X_l d_gG]$. Again forcing $g$ costs $O(1/n)$. If $l$ is among the remaining factors, reduce its square. Every nonconstant term gains $O(1/n)$ in expectation. A constant is possible only if $g,l$ were the entire edge set after rooting. Fixing both then assigns all free labels, at cost $O(n^{-2})$. More explicitly, on $r\ge2$ free labels the probability of assigning prescribed images to $b$ specified free labels is $1/(n-2)^{\underline b}$. There are boundedly many assignments of the factors to $g,l$. Complete cancellation requires $b=r$, even if $f$ shares one or both roots with $e$. Thus each expectation is $O(n^{-2})$ before summing over at most $2n$ choices with the prefactor $1/n$.
 
-By \eqref{eq:localL} and Cauchy--Schwarz, $\E T_fG=O(n^{-2})$. Substituting into the first identity there and \eqref{eq:field}, the numbers $z_f=\E X_fG$ obey
+The remainder in $LT_f+2T_f$ has $L^2$ norm $O(n^{-1})$, and so does $G$. Their product has expectation $O(n^{-2})$. This gives $\E T_fG=O(n^{-2})$ by \eqref{eq:localL}. The same product estimate applies to the remainder in \eqref{eq:field}. Substituting in the first generator identity, the numbers $z_f=\E X_fG$ obey
 \[
  z_f=(a_*/n)\sum_{g\sim f}z_g+O(n^{-2}).
 \]
@@ -238,15 +251,15 @@ For the unscaled generator,
 Here the last line uses $p=\rho$, and the two $\lambda$'s are bounded deterministic numbers.
 \end{lemma}
 \begin{proof}
-For each multilinear monomial $L$ replaces one bit $X_e$ at a time by $\delta_e^*-X_e$. Thus $LU=-2U+\sum_eR_e\delta_e^*$. We verify the essential signed cancellation
+On a multilinear monomial $L$ sums the terms obtained by replacing one factor $X_e$ at a time by $\delta_e^*-X_e$. Thus $LU=-2U+\sum_eR_e\delta_e^*$. We verify the essential signed cancellation
 \begin{equation}\label{eq:signed}
  \sum_e R_e\delta_e^*=(a_*/n)\sum_e R_e^2+O_s(n).
 \end{equation}
 Taylor-expand the sigmoid through the quadratic term in $F_e$. The cubic error after multiplication by $R_e$ is $O_s(n^{-1})$ per edge. Write $R_e=n(R_e/n)$ and average over $e$. In this normalized product it suffices to show an error $O_s(n^{-2})$, since the removed factor is $Nn$.
 
-In the linear term retain the single adjacent-edge part with its exact coefficient. Its $O(n^{-2})$ coefficient correction costs only $O_s(n)$ in the original sum by \eqref{eq:r2}. The constant part of $F_e$ costs $O(n^{-1})$ times the unrooted single-edge average. For every other term, when the free label of $R_e/n$ is fresh, the product uses at least four active vertices. For a single disjoint edge these are the two disjoint edges' four endpoints. For the closing path both roots are active. For two or more active free vertices in the field there are at least three free labels and a root. If the label is reused, the loss $1/n$ suffices because the remaining polynomial has no constant term: the only possible complete cancellation would be a single adjacent edge, already retained.
+In the linear term retain the single adjacent-edge part with its exact coefficient. Its $O(n^{-2})$ coefficient correction costs only $O_s(n)$ in the original sum by \eqref{eq:r2}. The constant part of $F_e$ costs $O(n^{-1})$ times the unrooted single-edge average. For every other term, when the free label of $R_e/n$ is fresh, the product uses at least four active vertices. For a single disjoint edge these are the two disjoint edges' four endpoints. For the closing path both roots are active. For two or more active free vertices in the field there are at least three free labels and a root. If the label is reused, the loss $1/n$ suffices because complete cancellation would require a single adjacent edge in the field. We have already retained this term.
 
-For the quadratic term, if a field contributes its constant part, use $R_e/n=O_s(n^{-1/2})$ and the remaining field or its nonconstant part of the same order. Otherwise there are three nonempty patterns. With all their free labels distinct across patterns there are at least three free labels and one root, all active. One identification between patterns leaves a third pattern with a fresh edge, so even after binary reductions a nonconstant average remains. Two or more identifications cost $O(n^{-2})$ outright. This proves \eqref{eq:signed}, hence \eqref{eq:udrift}. In particular stationarity gives
+For the quadratic term, if a field contributes its constant part, use $R_e/n=O_s(n^{-1/2})$ and the remaining field or its nonconstant part of the same order. Otherwise there are three nonempty patterns. With all their free labels distinct across patterns there are at least three free labels and one root, all active. A loss of just one label means that exactly two patterns share a label. The third retains a fresh edge, since every edge uses a free label. Thus after binary reductions even the smallest remaining average is nonconstant and of order $O_s(n^{-1})$ or smaller. Two or more identifications cost $O(n^{-2})$ outright. This proves \eqref{eq:signed}, hence \eqref{eq:udrift}. In particular stationarity gives
 \begin{equation}\label{eq:u}
  U_*=Nq(\tau-1)=-2Nq^2D(p)\tau,\qquad
  \E U=U_*+O(n),\qquad U-U_*=O_s(n^{3/2}).
@@ -260,10 +273,10 @@ Finally $LM=-S+\sum_e\delta_e^*$. Taylor-expand through degree three, so the tot
    n^{2-v_O}(n-2)^{\underline{v_O-2}}p^{l_O-1}\right)
    =2q\Phi'(p)+O(n^{-1}).
 \]
-At $p=\rho$ this is $\phi'(\rho)+O(n^{-1})$. The error times $\ct S$ is $O_s(1)$. Centring the drift completes \eqref{eq:mdrift}.
+At $p=\rho$ this is $\phi'(\rho)+O(n^{-1})$. The error times $\ct S$ is $O_s(1)$. For precision, let $h_2,h_3$ be the coefficients of a specified labelled wedge and triangle in the collision-free terms that contain no constant field, in the sum of the three Taylor terms over $e$. A missing shape has coefficient zero. By symmetry and the unrooted normalization each coefficient is $O(N/n^3)$. Set $\lambda_U=nh_2$, $\lambda_T=nh_3$. Centring the drift completes \eqref{eq:mdrift}.
 \end{proof}
 
-\section{Steps 2 and 6: a corrected edge observable and smoothing}
+\section{Steps 2 and 6. Edge correction and smoothing}
 
 \subsection{A6. One and two increases}
 In this section take $p=\rho$. Write $Q_+=N^{-1}\sum_e(1-Y_e)\pi_e$ and $Q_-=N^{-1}\sum_eY_e(1-\pi_e)$. Define $Q_{++}(y)$ ourselves to be the probability starting at $y$ of increases on both of the next two steps. Define $Q_{--}$ analogously. Conditioning off $e$ and using A5 and \eqref{eq:field},
@@ -339,7 +352,64 @@ Thus \eqref{eq:u} and the edge variance yield the actual signed predictions
 \end{equation}
 A3 alone gives envelopes, neither signed predictions nor equalities.
 
-\section{Step 7: an exchangeable pair on the slice}
+\subsection{First corrections for the numerical checks}\label{sec:limits}
+
+These calculations sharpen A4--A6 on $\cD$. They are independent of the argument on the slice. Keep $p=\rho$, let $h=\phi'(p)$, $\delta=\widetilde p-p$ and put
+\[
+ c=-6q\sum_{O:t_O>0}(\beta_O/h_O)t_O p^{l_O-3},\qquad
+ A_0=q(\tau-1),\qquad B_0=cq^2 .
+\]
+Thus $c_*=c+O(n^{-1})$. For an adjacent pair $\E X_e X_f=A_0/n+O(n^{-2})$ by \eqref{eq:u}. For a triangle we claim $\E X_eX_fX_g=B_0/n+O(n^{-3/2})$.
+
+Indeed \eqref{eq:r2} and \eqref{eq:u} give $\E R_e^2=2nq\tau+O(1)$. Also
+\[
+ \E B_e^2=nq^2+O(1),\qquad \E R_e B_e=O(1).
+\]
+Terms with two different outside labels give $O(1)$ in total by Lemma~\ref{lem:four}. When the labels agree, the square identity reduces the product to a constant plus nonempty square-free products of expectation $O(n^{-1})$. The constant is $q^2$ for the square of a path and zero for an adjacent edge times that path. By symmetry and conditioning off $e$,
+\[
+ (n-2)\E X_eX_fX_g=\E[\delta_e^* B_e]=cq^2+O(n^{-1/2})
+\]
+by \eqref{eq:field} and the second moments just proved. For any fixed nonempty $F$ with $r$ edges, $w_F$ wedges and $t_F$ triangles, expansion now gives
+\[
+ \E Y_F=p^r+rp^{r-1}\delta+
+ \frac{w_F A_0 p^{r-2}+t_F B_0 p^{r-3}}{n}+O(n^{-3/2}).
+\]
+Terms with zero multiplicity are omitted throughout. This refinement concerns square-free products, and the parameter $\delta$ is determined next.
+
+Set $b_v'=\binom v2-1$. The edge-copy ratio $(n-2)^{\underline{v-2}}/n^{v-2}$ is $1-b_v'/n+O(n^{-2})$ by multiplication. Summing over choices of the marked edge deleted from $O$, each wedge survives $l_O-2$ choices and each triangle survives $l_O-3$ choices. Write $l=l_O$ within the sum and set
+\[
+ L_0'=\sum_O\frac{2\beta_O}{h_O}
+ \left(l b_{v_O}'p^{l-1}-(l-2)w_O A_0 p^{l-3}-(l-3)t_O B_0 p^{l-4}\right).
+\]
+The two orientations per marked edge account for the factor two. Substitution in the expansion of $F_e$ therefore gives
+\[
+ \E F_e=2\Phi'(p)\delta+L_0'/n+O(n^{-3/2}).
+\]
+Moreover $qF_e=\delta_e^*+O_s(n^{-1})$ by Taylor's formula. Squaring \eqref{eq:field} and using the second moments above yields
+\[
+ q^2\E F_e^2=(2a_*^2 q\tau+c^2q^2)/n+O(n^{-3/2}).
+\]
+Taking expectations of the quadratic sigmoid expansion, with $\E|F_e|^3=O(n^{-3/2})$, and moving $h\delta$ to the left gives
+\begin{equation}\label{eq:meanlim}
+ n(\widetilde p-p)=\frac{qL_0'+(1-2p)(2a_*^2\tau+c^2 q)/2}{d}+O(n^{-1/2}).
+\end{equation}
+
+Finally, $\sum_e\delta_e^*$ after centring equals $h(M-\mu)+O_s(\sqrt n)$ by \eqref{eq:mdrift}. We also have
+\[
+ \left\|\sum_e\{X_e\delta_e^*-\E[X_e\delta_e^*]\}\right\|_s=O(\sqrt n).
+\]
+To see this retain the first two Taylor terms in $F_e$. The cubic error costs $O_s(\sqrt n)$ even in absolute sum. With no identification or field constant, the factor $X_e$ activates both roots, and at least one free label is active. The centred unrooted average is then $O_s(n^{-3/2})$ by Lemma~\ref{lem:patterns}. A collision or field constant costs $O(1/n)$ and the centred average is at most $O_s(n^{-1})$. Expanding $(1-Y_e)\pi_e$ and $Y_e(1-\pi_e)$ gives
+\[
+ N(Q_\pm-q_1)=k_\pm(M-\mu)+O_s(\sqrt n),\quad
+ k_+=(1-p)h-p,\quad k_-=(1-p)-ph.
+\]
+Using $\Var M=Nq/d+O(n)$ and bounding the cross term by Cauchy--Schwarz yields
+\begin{equation}\label{eq:qlim}
+ n^2\Var Q_\pm=2qk_\pm^2/d+O(n^{-1/2}).
+\end{equation}
+A coefficient can vanish. An upper order alone does not prescribe a nonzero leading term.
+
+\section{Step 7. An exchangeable pair on the slice}\label{sec:swap}
 
 Fix $m$ in the stated window and from now on use $p=m/N$ in all polynomials. Write $\E_m$ for conditional expectation given $M=m$. If $F=O_s(n^b)$ at every fixed moment order under the free law, then
 \begin{equation}\label{eq:transfer}
@@ -381,7 +451,7 @@ For the second moment the product expansion gives
    -2\langle aR\rangle\langle bR\rangle+O(1)
    =q\langle(a+b)R^2\rangle+O_s(1).
 \]
-Replacing $\pi_e$ by $p$ in $a_e+b_e$ costs $O_s(\sqrt n)$ after multiplication by $R_e^2$. The remaining multiplier is $2q+(1-2p)X_e$. In fact $\langle X R^2\rangle=O_s(1)$. For the two summands in $R_e^2$ with distinct outside labels (meaning a pair of summation indices with different extra vertices), the pattern contains the root edge and both new vertices, so Lemma~\ref{lem:four} and Lemma~\ref{lem:patterns} give $O_s(n^{-2})$ after averaging, against a factor $O(n^2)$. With identical outside labels the factor is only $O(n)$ and the root edge still occurs just once, so the reduced average is $O_s(n^{-1})$. Finally \eqref{eq:r2} and \eqref{eq:u} give $\langle R^2\rangle=2nq\tau+O_s(\sqrt n)$. The resulting $4nq^3\tau$ is exactly $2\lambda s_n^2$. The third moment follows by bounding acceptance by one and averaging $C(1+|R_e|^3+|R_f|^3)$.
+Replacing $\pi_e$ by $p$ in $a_e+b_e$ costs $O_s(\sqrt n)$ after multiplication by $R_e^2$. The remaining multiplier is $2q+(1-2p)X_e$. In fact $\langle X R^2\rangle=O_s(1)$. For terms of $R_e^2$ whose two summation edges use distinct outside labels, the pattern contains the root edge and both new vertices, so Lemma~\ref{lem:four} and Lemma~\ref{lem:patterns} give $O_s(n^{-2})$ after averaging, against a factor $O(n^2)$. With identical outside labels the factor is only $O(n)$ and the root edge still occurs just once, so the reduced average is $O_s(n^{-1})$. Finally \eqref{eq:r2} and \eqref{eq:u} give $\langle R^2\rangle=2nq\tau+O_s(\sqrt n)$. The resulting $4nq^3\tau$ is exactly $2\lambda s_n^2$. The third moment follows by bounding acceptance by one and averaging $C(1+|R_e|^3+|R_f|^3)$.
 \end{proof}
 
 On the slice $S=0$, $W=N(n-2)p^2+U$, so $Z_1=(U-U_*)/s_n=(W-m_n)/s_n$. Put $J_1=Z_1'-Z_1$. Exchangeability gives
@@ -394,7 +464,7 @@ For a Lipschitz test use the normal equation above and the Lipschitz bound on $f
  +\E_m|1-\E[J_1^2\mid Y]/(2\lambda)|
  +\lambda^{-1}\E_m|J_1|^3.
 \]
-By \eqref{eq:transfer}, $\lambda\asymp n^{-2}$ and $s_n\asymp n^{3/2}$, all three are $O_\eps(n^{-1/2+\eps})$. This completes Theorem~\ref{th:main}. The novelty intended here is the proof route, with no claim about priority.
+By \eqref{eq:transfer}, $\lambda\asymp n^{-2}$ and $s_n\asymp n^{3/2}$, all three are $O_\eps(n^{-1/2+\eps})$. This completes Theorem~\ref{th:main}. The three terms before the arbitrarily small conditioning loss have orders $n^{-1/2}$, $n^{-1/2}$ and $n^{-1}$, respectively.
 
 \section{Consequences in G1 and the connected reduction}
 
@@ -409,7 +479,7 @@ Write $s^2=n^{-1}\sum_i(d_i-2M/n)^2$. Substitution gives on the slice
 \]
 Thus G1's degree-variance limit has variance $2\tau^2$. The convergence of distribution functions follows by bounding a half-line indicator above and below by ramps of width $\eta$, at cost $O(\eta+d_W/\eta)$ against the bounded normal density. On central windows $\tau(p)-\tau(\rho)=O_K(n^{-1})$. The unconditional result follows by averaging and then enlarging $K$, using the edge mean and variance estimates. This also handles parameters moving in a compact set, interpreting convergence with the corresponding moving normal target.
 
-Taylor expansion of $g(x)=(x^{-1}-1)/q$ at $\tau$ gives the estimator centred at $2D(\rho)$ with limiting variance on the $\sqrt n$ scale $2/(q_\rho^2\tau(\rho)^2)$. The quadratic remainder times $\sqrt n$ tends to zero by tightness of $Z_1$ and the derivative is $-1/(q\tau^2)$. One can set the statistic arbitrarily where a denominator vanishes, an event of probability tending to zero. For $k=2$ the conditional score for $\beta_{P_3}$ is $-(W-\E_mW)/n$ by differentiation, with the other coefficients fixed. Its variance is asymptotic to $nq^2\tau^2/2$ on the window. Indeed $\E_m Z_1^2\to1$: clip the square at $n^{1/4}$, a test with Lipschitz constant $2n^{1/8}$, and bound the discarded part by $n^{-1/4}\E_m Z_1^4=o(1)$ using \eqref{eq:u} and \eqref{eq:transfer} with a sufficiently high moment. The same clipping works for $Z$. The mean tends to zero by the Lipschitz estimate. The information formula from the heuristic in I3 is a leading term, not an exact finite-sample identity.
+Taylor expansion of $g(x)=(x^{-1}-1)/q$ at $\tau$ gives the estimator centred at $2D(\rho)$ with limiting variance on the $\sqrt n$ scale $2/(q_\rho^2\tau(\rho)^2)$. The quadratic remainder times $\sqrt n$ tends to zero by tightness of $Z_1$ and the derivative is $-1/(q\tau^2)$. One can set the statistic arbitrarily where a denominator vanishes, an event of probability tending to zero. For $k=2$ the conditional score for $\beta_{P_3}$ is $-(W-\E_mW)/n$ by differentiation, with the other coefficients fixed. Its variance is asymptotic to $nq^2\tau^2/2$ on the window. To prove $\E_m Z_1^2\to1$, clip the square at $n^{1/4}$, a test with Lipschitz constant $2n^{1/8}$, and bound the discarded part by $n^{-1/4}\E_m Z_1^4=o(1)$ using \eqref{eq:u} and \eqref{eq:transfer} with a sufficiently high moment. The same clipping works for $Z$. The mean tends to zero by the Lipschitz estimate. The information formula in the Gaussian heuristic of I3 is a leading term. For example, on the uniform slice with $n=4,m=3$, the wedge count is $3$ on four stars and four triangles and $2$ on twelve paths. Hence its variance is $6/25$ and the exact conditional information for the wedge coefficient is $3/200$, whereas $nq^2/2=1/8$.
 
 \paragraph{Wedge test.}
 Let $L_0=N(n-2)$, $d_0=2(n-2)$, $H_0=Nd_0(d_0-1)$ and $p_j=m^{\underline j}/N^{\underline j}$. Under the uniform slice, $\E_0W=L_0p_2$. Counting ordered wedge pairs that coincide, share just one edge or share none gives
@@ -420,7 +490,11 @@ Using $p_j=p^j-\binom j2p^{j-1}(1-p)/N+O(N^{-2})$ by multiplying the fixed numbe
 \[
  Z_W=\tau Z_1+(\tau-1)\sqrt{(n-1)/2}+O_{\Prb_m}(n^{-1/2}).
 \]
-The relative scale precision just proved controls the growing shift. Uniform half-line approximation gives G1's power formula with variance $\tau^2$. For the sole shape coefficient $-c/\sqrt n$ on wedges, the shift tends to $c q_\rho/\sqrt2$ and $\tau$ tends to one (with a limiting density understood).
+The relative scale precision just proved controls the growing shift. In particular with $\Psi$ the standard normal CDF, $z_\eta$ its upper $\eta$ quantile and $\Delta_n=(\tau-1)\sqrt{(n-1)/2}$,
+\[
+ \Prb_m(Z_W>z_\eta)=\Psi((\Delta_n-z_\eta)/\tau)+o(1).
+\]
+This follows uniformly even at moving thresholds by the ramp bound and the bounded density after scaling by $\tau$. For the sole shape coefficient $-c/\sqrt n$ on wedges, the shift tends to $c q_\rho/\sqrt2$ and $\tau$ tends to one (with a limiting density understood).
 
 \paragraph{Edge-count line.}
 At two $k=2$ points with common $\rho$ and common wedge coefficient in $\cD$, the conditional likelihood ratio is proportional to $\exp(tW/n^2)$ for a fixed signed difference $t$ of matching coefficients, since $N_{2K_2}=\binom M2-W$. On each central slice the two laws put mass at least $1-\eta$ in the same interval $|W-m_n|\le C_\eta n^{3/2}$. The ratio of the maximum to minimum likelihood ratio there is at most $\exp(2|t|C_\eta/\sqrt n)$. The conditional overlap, the sum of the pointwise minima, is therefore at least $(1-\eta)^2\exp(-2|t|C_\eta/\sqrt n)$ by normalizing on that interval. Both edge-count laws put mass at least $c/n$ at every integer of a common window of length proportional to $n$ by the local result. Multiplying the smaller marginal mass by the conditional overlap and summing gives a positive lower bound on full overlap. Thus the limsup of total variation is strictly below one. A consistent estimator at two distinct points would give disjoint success neighbourhoods with probabilities tending to one under the respective laws, contradicting this overlap.
@@ -440,17 +514,17 @@ Indeed the respective numbers of possible marked wedges are $3,3,2,1,0$. With $u
 \end{align*}
 This proves G1 Lemma 15. The first limit adds $\rho u/2$ and the others are unchanged. Uniformly at $p=m/N$ the change in $D(p)$ is $O(n^{-1})$ since $(m-2)/n^2=p/2+O(n^{-1})$.
 
-There is a logical issue in the original proof of Corollary 16. A zero limiting coefficient need not be zero or attractive for finite $n$. For example take $\rho=1/2$, $\beta_{P_3}=-1/4$, $u=-1$ and all other shape coefficients zero. The limiting connected model has just the attractive wedge coefficient $-1/2$ and is strictly subcritical. Yet the induced triangle, star and path coefficients are positive. Dropping them at finite $n$ changes the conditional law. The [R] positivity hypothesis of FLSW cannot be invoked in that manner. Nor does an arbitrary sequence $m/N\to\rho$ imply an $O(1/n)$ parameter error from the limit. The following argument repairs the boundary case as well as the window statement.
+There is a logical issue in the original proof of Corollary 16. A coefficient tending to zero can be repulsive for every finite $n$. For example take $\rho=1/2$, $\beta_{P_3}=-1/4$, $u=-1$ and all other shape coefficients zero. The limiting connected model has just the attractive wedge coefficient $-1/2$ and is strictly subcritical. Yet the induced triangle, star and path coefficients are positive. Dropping them changes the conditional law. For instance, take on four vertices either a triangle with an isolated vertex or a three-edge path. Add the same disjoint graph with $m-3$ edges on the remaining labels, feasible for all sufficiently large $n$ in the window. The three omitted terms have respective total contributions on the four labels $3/n^3$ and $2/n^3$, hence are not constant on the slice. The [R] positivity hypothesis of FLSW cannot be invoked in that manner. Nor does an arbitrary sequence $m/N\to\rho$ imply an $O(1/n)$ parameter error from the limit. The following argument repairs the boundary case as well as the window statement.
 
 \subsection{A coupling supplement for Corollary 16}\label{sec:boundary}
 \begin{proposition}[\here]\label{prop:stable}
 Consider coefficients converging to a vector with all limiting shape coefficients nonpositive, with a unique mean-field solution $\rho_0$ and $\phi_0'(\rho_0)<1$. Finite coefficients can have either sign at a vanishing interaction. The conditional conclusion of Theorem~\ref{th:main} holds in the $Kn$ window about the current mean-field solution. The edge and local estimates hold with factors polynomial in $\log n$ allowed in the errors.
 \end{proposition}
 \begin{proof}
-The current solution exists and is unique for large $n$: outside a small neighbourhood of $\rho_0$ the limiting fixed-point difference is separated from zero, and near it the derivative of the current difference is strictly negative. The solutions converge to $\rho_0$. Write $\widetilde O_s$ for $O_s$ allowing a fixed power of $\log n$ per estimate. We give the changes required to the proof, in particular the replacement for global influence contraction.
+For all large $n$ the current equation has a solution by the endpoint signs. Outside a small neighbourhood of $\rho_0$ the limiting fixed-point difference is separated from zero. The current difference is strictly decreasing within the neighbourhood, so uniform convergence of the functions and their derivatives gives uniqueness. The solutions converge to $\rho_0$. Write $\widetilde O_s$ for $O_s$ allowing a fixed power of $\log n$ per estimate. We give the changes required to the proof, in particular the replacement for global influence contraction.
 
 \paragraph{Two envelopes.}
-Let $J_e=-d_eH$, and let $J_e^0$ be its limiting-coefficient version on the same $n$ vertices. Uniformly in configurations $J_e-J_e^0=o(1)$ by the edge copy bound. $J_e^0$ is increasing. For an independent graph of density $x$ its expectation is $2\Phi_0(x)+O(1/n)$. The sum $D_e^0=\sum_{f\ne e} d_fJ_e^0$ is nonnegative, increasing, and has expectation $2\Phi_0'(x)+O(1/n)$ by termwise differentiation of the product expectation. Changing one $g$ costs $O(1/n)$ for adjacent and $O(1/n^2)$ for disjoint $g$ in either observable: for the sum each copy through $e,g$ is counted at most $k$ times. Thus at any fixed tolerance deviations have probability $O(n^{-A})$ for every fixed $A$, uniformly in the edge, by \eqref{eq:lp} applied to independent bits with $\alpha=0$. At densities zero and one the estimates are deterministic. For interior densities used below only finitely many fixed values are needed.
+Let $J_e=-d_eH$, and let $J_e^0$ be its limiting-coefficient version on the same $n$ vertices. Uniformly in configurations $J_e-J_e^0=o(1)$ by the edge copy bound. $J_e^0$ is increasing. For an independent graph of density $x$ its expectation is $2\Phi_0(x)+O(1/n)$. The sum $D_e^0=\sum_{f\ne e} d_fJ_e^0$ is nonnegative, increasing, and has expectation $2\Phi_0'(x)+O(1/n)$ by termwise differentiation of the product expectation. Changing one $g$ costs $O(1/n)$ for adjacent and $O(1/n^2)$ for disjoint $g$ in either observable, as each copy through $e,g$ occurs at most $k$ times in the sum. Thus at any fixed tolerance deviations have probability $O(n^{-A})$ for every fixed $A$, uniformly in the edge, by \eqref{eq:lp} applied to independent bits with $\alpha=0$. At densities zero and one the estimates are deterministic. For interior densities used below only finitely many fixed values are needed.
 
 Choose a small interval around $\rho_0$. For fixed small $\eta>0$ start $l_0=0,u_0=1$ and iterate
 \[
@@ -464,36 +538,42 @@ Couple any two initial graphs and all bounding chains by the same uniform coordi
 Except on an event of probability $O(n^{-A})$ for every $A$, all comparisons to the independent fields hold throughout by a union bound, using a fixed tolerance sufficiently small relative to $\eta$. Whenever a graph is between the old pair its refresh probabilities lie between $l_{j+1}$ and $u_{j+1}$ by monotonicity of $J_e^0$ and the uniform $o(1)$ error. Induction at each update therefore keeps both graphs between the new bounds and hence between the old ones. This constructs the asserted sandwich without monotonicity of the actual dynamics.
 
 \paragraph{Local contraction and variance.}
-Continue for one further epoch with the final old densities fixed. Their inward inequalities still preserve the sandwich on good comparisons. At any good current pair of bounds all intermediate configurations between them have fields close to $2\Phi_0(\rho_0)$. For a disagreement at $f$, the sum over updated coordinates $e$ of the absolute changes in $J_e$ is bounded by $D_f^0$ at the upper graph plus $o(1)$, by the mixed-difference symmetry and the absolute row bound on the coefficient differences. The same bound holds for the sum of the individual suprema over this box. The derivative of the sigmoid throughout the field interval is close to $\rho_0(1-\rho_0)$. Choose the neighbourhood and the comparison tolerances so that the resulting column bound is at most some $\theta<1$, possible since the limiting product is $\phi_0'(\rho_0)<1$. Joining the two current graphs by a path inside the box bounds the sum of the differences of their refresh probabilities by $\theta$ times their Hamming distance.
-
-Conditional on the current history, on this current good event, the next mean distance thus contracts by $1-(1-\theta)/N$. On its complement bound distance by $N$. Iterating the expectation inequality, adding $N$ times the unconditional probability of each bad event, gives final disagreement probability $O(n^{-A})$ for every $A$. This argument does not condition the next update on future success. In particular coupled stationary and arbitrary starts at time $t=O(N\log^2 n)$ give $\sup_y|P^tF(y)-\E F|\le O(n^{-A})\norm F_\infty$. Spectral expansion and $1-x^t\le t(1-x)$ for $0\le x\le1$ (the $P_e$ are projections) imply
+Continue for one further epoch with the final old densities fixed. Their inward inequalities still preserve the sandwich on good comparisons. At any good current pair of bounds all intermediate configurations between them have fields close to $2\Phi_0(\rho_0)$. For a disagreement at $f$, the sum over updated coordinates $e$ of the absolute changes in $J_e$ is bounded by $D_f^0$ at the upper graph plus $o(1)$, by the mixed-difference symmetry and the absolute row bound on the coefficient differences. In detail, if $\mathcal B$ is the current box and $y^+$ its upper endpoint, then
 \[
- \Var F\le C\log^2 n\sum_e\E[(d_eF)^2]+O(n^{-A})\norm F_\infty^2 .
+ \sum_{e\ne f}\sup_{y\in\mathcal B}|d_f J_e(y)|
+ \le D_f^0(y^+)+4\alpha(\beta-\beta^0).
 \]
-This substitutes for \eqref{eq:dir}'s inequality in \eqref{eq:lp} and \eqref{eq:chaos} up to logarithmic factors and arbitrarily small polynomial errors. Explicitly, in the moment induction take the $s$th root of the extra error if it dominates half the left side, otherwise absorb it. All functions and fixed-order differences used here have polynomial suprema. The power $A$ can be chosen arbitrarily large before each fixed finite iteration, including the polynomially many derivative entries.
+Here $d_f J_e^0=d_e J_f^0$ is increasing and nonnegative. The other summand is the A1 bound before applying the sigmoid. The derivative of the sigmoid throughout the field interval is close to $\rho_0(1-\rho_0)$. Choose the neighbourhood and the comparison tolerances so that the resulting column bound is at most some $\theta<1$, possible since the limiting product is $\phi_0'(\rho_0)<1$. Joining the two current graphs by a path inside the box bounds the sum of the differences of their refresh probabilities by $\theta$ times their Hamming distance.
+
+Conditional on the current history, on this current good event, the next mean distance thus contracts by $1-(1-\theta)/N$. On its complement bound distance by $N$. Iterating the expectation inequality, adding $N$ times the unconditional probability of each bad event, gives final disagreement probability $O(n^{-A})$ for every $A$. This argument does not condition the next update on future success. In particular coupled stationary and arbitrary starts at time $t=O(N\log^2 n)$ give $\sup_y|P^tF(y)-\E F|\le O(n^{-A})\norm F_\infty$. Apply this to a mean-zero eigenfunction at a point of maximum absolute value. Its eigenvalue $\xi$ satisfies $|\xi|^t\le1/2$ for all large $n$. Since $P$ is an average of orthogonal projections, $0\le\xi\le1$, and $1/2\le1-\xi^t\le t(1-\xi)$. Spectral expansion and the exact Dirichlet identity therefore give
+\[
+ \Var F\le\frac{2t}{N}\sum_e\E[q_e(d_e F)^2]
+       \le C\log^2 n\sum_e\E[(d_eF)^2].
+\]
+The moment induction in \eqref{eq:lp} and the derivative iteration in \eqref{eq:chaos} have fixed depth, hence lose at most a fixed power of $\log n$.
 
 \paragraph{Replacement for A3.}
-The final sandwich applied to a stationary initial graph at arbitrarily small fixed tolerance gives $\widetilde p\to\rho_0$. To factor a fixed product off $Y_e$, average the other factors over permutations fixing the endpoints of $e$. This average $G$ is independent of the \emph{value} at $e$ as a function. Its differences are $O(n^{-1})$ for adjacent edges and $O(n^{-2})$ otherwise by the cost of forcing one or two labels. Consequently
+Applying the sandwich to a stationary initial graph bounds $\widetilde p$ between the final lower and upper densities up to the failure probability. We may choose these densities arbitrarily close to $\rho_0$, so $\widetilde p\to\rho_0$. To factor a fixed product off $Y_e$, average the other factors over permutations fixing the endpoints of $e$. This average $G$ is independent of the \emph{value} at $e$ as a function. Its differences are $O(n^{-1})$ for adjacent edges and $O(n^{-2})$ otherwise by the cost of forcing one or two labels. Consequently
 \[
  |\Cov(Y_e,G)|=|\Cov(\pi_e,G)|\le \sqrt{\Var(\pi_e)\Var G}
    =\widetilde O(n^{-1}).
 \]
 The same proof works with $q_e$ in place of $Y_e$ since $q_e$ also has variance $\widetilde O(n^{-1})$ and is invariant under those permutations. This suffices for all uses with products off $e$ in Lemma~\ref{lem:four}. The A5 calculation now gives $\widetilde p-\phi(\widetilde p)=\widetilde O(n^{-1})$, and local strict stability gives the same order relative to the current fixed point. All centred product estimates of A4 follow with the logarithmic convention.
 
-At the limit $2|a_*|\le\phi_0'(\rho_0)$ by nonnegativity in the translated convention and $2w_O\le l_O(l_O-1)$. Thus the linear contraction in Lemma~\ref{lem:four} remains strict. Every remaining use of A1 needs only a bounded absolute column sum. In particular all estimates up to and including \eqref{eq:u} hold with the logarithmic convention, before using any slice probabilities.
+All limiting shape coefficients have the same weak sign. Since $2w_O\le l_O(l_O-1)$, the limiting value of $2|a_*|$ is at most $\phi_0'(\rho_0)<1$. Thus the linear contraction in Lemma~\ref{lem:four} remains strict. Other uses of A1 need only bounded absolute column sums and the deterministic orders for individual differences. In particular all estimates up to and including \eqref{eq:u} hold with the logarithmic convention, before using any slice probabilities.
 
 \paragraph{Removing the mean loss.}
-A logarithmic loss in the displacement of the mean would not suffice to put the required slices within boundedly many standard deviations. Take $p$ equal to the current fixed point. From \eqref{eq:u}, $\E U=O(n^2)$ even with the $\widetilde O(n)$ error. Hence adjacent centred pair expectations are $O(n^{-1})$ exactly in order, and $\E R_e^2=O(n)$ by \eqref{eq:r2}. Also $\E B_e^2=O(n)$: the diagonal contributes at most $n$, while distinct outside labels give four-vertex products of size $\widetilde O(n^{-2})$ each by Lemma~\ref{lem:four}. The expansion of the field before \eqref{eq:field} now gives $\norm{F_e}_2+\norm{\delta_e^*}_2=O(n^{-1/2})$, because the higher pattern terms are $\widetilde O_2(n^{-1})$. For a triangle containing $e$ its centred expectation is
+A logarithmic loss in the displacement of the mean would not suffice to put the required slices within boundedly many standard deviations. Take $p$ equal to the current fixed point. From \eqref{eq:u}, $\E U=O(n^2)$ even with the $\widetilde O(n)$ error. Hence adjacent centred pair expectations are $O(n^{-1})$ exactly in order, and $\E R_e^2=O(n)$ by \eqref{eq:r2}. In $\E B_e^2$ the diagonal contributes at most $n$, while distinct outside labels give four-vertex products of size $\widetilde O(n^{-2})$ each by Lemma~\ref{lem:four}, so $\E B_e^2=O(n)$. The expansion of the field before \eqref{eq:field} now gives $\norm{F_e}_2+\norm{\delta_e^*}_2=O(n^{-1/2})$, because the higher pattern terms are $\widetilde O_2(n^{-1})$. For a triangle containing $e$ its centred expectation is
 \[
  \E[X_e B_e]/(n-2)=\E[\delta_e^* B_e]/(n-2)=O(n^{-1}).
 \]
-Thus every product with at least two distinct edges is $O(n^{-1})$ in expectation, including those on more vertices. In the field expansion only the singleton terms can still cost more. Summing their coefficients as in \eqref{eq:mdrift}, Taylor's formula gives
+Thus every square-free product of at least two centred bits is $O(n^{-1})$ in expectation, including those on more vertices. In the field expansion only the singleton terms can still cost more. Summing their coefficients as in \eqref{eq:mdrift}, Taylor's formula gives
 \[
  \widetilde p-p=(\phi'(p)+O(n^{-1}))(\widetilde p-p)+O(n^{-1}).
 \]
 Local stability yields the required $O(n^{-1})$ displacement. This calculation used no local limit theorem.
 
-A6, the smoothing argument and the edge correction now work with logarithmic factors in the errors. In particular $\Var M=O(n^2)$ by the relative variance estimate, the local error is $o(n^{-1})$, and the normal centre is within $O(n)$ of the required slices. The lower bound $c_K/n$ follows. The swap argument absorbs any remaining logarithms in $\eps$. All choices are uniform in a sufficiently small neighbourhood of the fixed limiting vector: choose the two envelopes and tolerances with strict slack first, then restrict the coefficient error. This proves the proposition.
+A6, the smoothing argument and the edge correction now work with logarithmic factors in the errors. In particular $\Var M=O(n^2)$ by the relative variance estimate, the local error is $o(n^{-1})$, and the normal centre is within $O(n)$ of the required slices. The lower bound $c_K/n$ follows. The swap argument absorbs any remaining logarithms in $\eps$. For uniformity choose a fixed neighbourhood in which the current fixed-point derivative is separated from one, $2|a_*|<1$ with slack and the same two envelopes work. To locate $\widetilde p$ there we need only one fixed tolerance small enough for local stability. Alternatively failure of uniformity along coefficients tending to the specified limit would give a single sequence contradicting the preceding estimates. This proves the proposition.
 \end{proof}
 
 \begin{corollary}[G1 Corollary 16, \here]
@@ -504,5 +584,24 @@ For each $m$ choose the edge coefficient of the reduced model so that $\phi(p)=p
 \end{proof}
 
 \paragraph{Scope.}
-The window is essential if one wants to replace a moving centre by its limit on the $\sqrt n$ scale without a separate rate. The reduction of A8 concerns fixed $m$ only. For general $k$ a disconnected count can contain a product of two nontrivial connected counts, so the main proof works directly with all orbits. No conclusion about a merely constrained variational maximizer in G1 Conjecture 13 follows. In particular, the coupling supplement uses the \emph{unconstrained} limiting fixed-point hypotheses.
+Replacing a moving $\tau(p)$ by $\tau(\rho)$ on the $\sqrt n$ scale needs a rate such as the one supplied by the window. Mere convergence of $p$ need not suffice. The reduction of A8 concerns fixed $m$ only. For general $k$ a disconnected count can contain a product of two nontrivial connected counts, so the main proof works directly with all orbits. No conclusion about a merely constrained variational maximizer in G1 Conjecture 13 follows. In particular, the coupling supplement uses the \emph{unconstrained} limiting fixed-point hypotheses.
 
+\section{Numerical checks and limitations}
+
+The companion \texttt{REPORT.md} gives the design, error estimates, seeds and file map. All code uses negative coefficients for attraction. In the numerical tables $\rho$ is the Erd\H{o}s--R\'enyi $p$ and the formulas on the slice use the actual $p=m/N$.
+
+\paragraph{Exact sums.}
+For each of four mixed vectors and $n=5,6,7$ we summed over all $2^N$ graphs, using integer orbit counts and floating-point weights. The largest ratio to the A3 bound using the actual influence matrix was $0.985522$ (rounded), including variances. On the nonidentical function pairs it was $0.80118$. The largest total variation discrepancy in A8 over all edge-count slices was below $2\cdot10^{-15}$. All eight spectral gaps computed for $n=5,6$ exceeded $(1-\alpha)/N$. A separate five-vertex check tested the two-increase identity, the detailed balance of the proof pair and its change in $U$. These calculations can detect coefficient or sign errors and do not enter any proof.
+
+\paragraph{Monte Carlo.}
+At each of $n=25,50,100,200$ we used both densities $0.3,0.5$ for D1--D5. The first four designs are in $\cD$. For D5 the conditional wedge coefficient is $-1-8/n$ and all other shape coefficients vanish after reduction. The limiting wedge coefficient $-1$ gives $\sup|\phi'|\le1/2$ in the reduced model. Consequently the conditional conclusions apply to D5. Its unconditioned predictions in the plots are extrapolations.
+
+For the first four designs we averaged absolute unscaled estimates across the eight settings at each size, then fitted log--log slopes. The adjacent and disjoint covariance slopes were $-1.002\pm0.003$ and $-2.145\pm0.050$. The marginal error slope was $-0.996\pm0.012$. The slopes for the two move-probability variances were $-2.014\pm0.009$ and $-2.022\pm0.008$. Errors here are one block bootstrap standard error, excluding systematic finite-size effects. The fixed-count wedge Kolmogorov distance fell from $0.152$ to $0.056$ on average. This distance differs from the Wasserstein distance in Theorem~\ref{th:main}.
+
+At $n=200$ the empirical maximum edge-mass error averaged $0.003344$. Repeating the same fitting procedure on independent draws from rounded normals gave $0.003335$. Sampling noise can explain the observed order of the histogram errors. Neither edge approximation rate is resolved by these data.
+
+\begin{thebibliography}{9}
+\bibitem{GKP} R.~L. Graham, D.~E. Knuth and O. Patashnik,
+\emph{Concrete Mathematics}, 2nd ed., Addison--Wesley, 1994.
+\end{thebibliography}
+\end{document}

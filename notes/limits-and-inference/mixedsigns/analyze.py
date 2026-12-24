@@ -3,7 +3,7 @@ from math import comb
 from time import perf_counter
 import numpy as np
 from scipy.special import ndtr
-from model import E, AUT, alpha, parameters, targets, tau, write, majorant, johnson
+from model import alpha, parameters, predictions, targets, write, majorant, johnson
 from simulate import CELLS, EVERY, filename
 
 REPS = 256
@@ -129,21 +129,17 @@ def main():
     for cell in CELLS:
         name, rho, n = cell
         b = parameters(name,rho)
-        q = rho*(1-rho)
         with np.load(filename(*cell)) as raw:
             vals, rhats, mu, sd = summarize(raw,n,rho,b,name)
             noise = reference(raw["free"][:,:,0],cell)
             samples = raw["fixed"].size
             accept = raw["rates"].mean()
         data[cell]=vals
-        lam = -2*q*np.sum((E[1:]-1)*E[1:]*b[1:]/AUT[1:]*rho**(E[1:]-2))
-        adjlim = q*(tau(b,rho)-1)
-        dislim = 2*(q/(1-lam)-q-2*adjlim)
         a,c = majorant(b)
         r = johnson(n,a/n,c/n**2) if alpha(b)<1 else (None,None,None)
         row = dict(model=name,rho=rho,n=n,N=comb(n,2),M=round(comb(n,2)*rho),draws=samples,
-                   q_draws=samples//EVERY, alpha=alpha(b),beta_edge=b[0],phi_prime=lam,
-                   tau=tau(b,rho),adj_limit=adjlim,dis_limit=dislim,
+                   q_draws=samples//EVERY, alpha=alpha(b),beta_edge=b[0],
+                   **predictions(b,rho),
                    adj_bound=n*r[1]/4 if r[1] else "",dis_bound=n*n*r[2]/4 if r[2] else "",
                    target_mean=mu,target_sd=sd,swap_accept=accept,
                    **dict(zip(("rhat_m","rhat_w","rhat_plus","rhat_minus","rhat_fixed"),rhats)))

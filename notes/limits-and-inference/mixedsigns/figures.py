@@ -35,7 +35,7 @@ def scale(points):
 
 def draw_plot(data, file, title, panels):
     islog = file=="local"
-    cov = file=="covariance"
+    show_limit = file in ("covariance","moves","mean")
     H = 208+338*len(panels)
     im = Image.new("RGB",(W*S,H*S),"white")
     d = ImageDraw.Draw(im)
@@ -72,7 +72,7 @@ def draw_plot(data, file, title, panels):
         ref = 1 if key=="sd_ratio" else 0
         for r in data.values():
             values += [r[key]+a*r[key+"_se"] for a in (-1,1)]
-            if cov:
+            if show_limit:
                 values.append(r[key+"_limit"])
         if islog:
             assert min(values)>0
@@ -108,10 +108,10 @@ def draw_plot(data, file, title, panels):
                 line(left,yy(ref),right,yy(ref),"#96acbb",2)
             line(left,top+226,right,top+226,"#96acbb")
             def base(k):
-                return left+36+(398 if cov else 460)*k/3
+                return left+36+(398 if show_limit else 460)*k/3
             for k,n in enumerate(NVALS):
                 label(base(k),top+249,str(n),17,MUTED,anchor="mm")
-            if cov:
+            if show_limit:
                 label(right-23,top+249,"limit",16,MUTED,anchor="mm")
             for i,model in enumerate(MODELS):
                 previous = None
@@ -127,12 +127,14 @@ def draw_plot(data, file, title, panels):
                     for w in (v-err,v+err):
                         line(x-3,y(w),x+3,y(w),color,1.4)
                     mark(x,y(v),i)
-                if cov:
+                if show_limit:
                     mark(right-23+(i-2)*8,y(r[key+"_limit"]),i)
-    foot = {"covariance":"The last column shows signed limits from G2. For D5 these are extrapolations.",
+    foot = {"covariance":"The last column shows G2 limits. For D5 these are extrapolations.",
             "local":"Logarithmic vertical axes. Finite histograms have a positive sampling error.",
             "fixed":"The predicted mean and SD use p = M/N with M rounded to the nearest integer to Nρ.",
             "mixing":"One sweep consists of N random updates. The sum of autocorrelations stops at lag 10."}
+    if show_limit:
+        foot[file] = foot["covariance"]
     label(32,H-38,"Horizontal axis gives n on a doubling scale. "+foot.get(file,"Points are offset for legibility."),17,MUTED)
     im.resize((W,H),Image.Resampling.LANCZOS).save(HERE/(file+".png"),optimize=True)
 

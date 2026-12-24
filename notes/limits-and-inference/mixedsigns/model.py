@@ -12,13 +12,14 @@ V = np.array([2, 3, 3, 4, 4, 5, 4, 6])
 AUT = np.array([2, 2, 6, 6, 2, 4, 8, 48])
 W = np.array([0, 1, 3, 3, 2, 1, 0, 0])
 DIS = E*(E-1)//2-W
+TRI = np.array([0, 0, 1, 0, 0, 0, 0, 0])
 DESIGNS = {
     "D1": (-.6, .5, 0, 0, 0, 0, 0),
     "D2": (.8, 0, -.5, .1, 0, 0, 0),
     "D3": (-.8, 0, 0, 0, 0, 2, -4),
     "D4": (1.6, 0, 0, 0, 0, 0, 0),
     "D5": (-1, 0, 0, 0, 0, 8, 0),
-    # Every orbit nonzero, including a sign change in the connected reduction.
+    # Every orbit nonzero, including both kinds of disconnected triples.
     "CX": (.19, -.22, .16, -.11, .26, -.8, 1.1),
 }
 
@@ -43,6 +44,26 @@ def D(b, p):
 
 def tau(b, p):
     return 1/(1+2*p*(1-p)*D(b, p))
+
+
+def predictions(b, p):
+    """Free-law limits derived in G2. Values outside D are extrapolations."""
+    q = p*(1-p)
+    h = -2*q*np.sum((E[1:]-1)*E[1:]*b[1:]/AUT[1:]*p**(E[1:]-2))
+    t = tau(b,p)
+    a = -2*q*D(b,p)
+    c = -6*q*np.sum(TRI*b/AUT*p**(E-3))
+    adj = q*(t-1)
+    dis = 2*(q/(1-h)-q-2*adj)
+    v_loss = V*(V-1)//2-1
+    field = np.sum(2*b/AUT * (E*v_loss*p**(E-1)
+                                - (E-2)*W*adj*p**(E-3)
+                                - (E-3)*TRI*c*q*q*p**(E-4)))
+    shift = (q*field+(1-2*p)*(2*a*a*t+q*c*c)/2)/(1-h)
+    return dict(phi_prime=h, tau=t, adj_limit=adj, dis_limit=dis,
+                mean_limit=shift, mean_abs_limit=abs(shift),
+                qplus_limit=2*q*((1-p)*h-p)**2/(1-h),
+                qminus_limit=2*q*(1-p-p*h)**2/(1-h))
 
 
 def targets(b, n, m):

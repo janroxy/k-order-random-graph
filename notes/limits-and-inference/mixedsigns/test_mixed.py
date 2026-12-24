@@ -2,12 +2,23 @@ from itertools import combinations
 import unittest
 import numpy as np
 from scipy.special import expit
-from model import E, V, AUT, W, DIS, bounds, falling, johnson, majorant, parameters, alpha
+from model import E, V, AUT, W, DIS, bounds, falling, johnson, majorant, parameters, predictions, alpha
 from exact import copies, all_counts, influences
 import simulate
 
 
 class MixedTests(unittest.TestCase):
+    def test_independent_limit(self):
+        for p in (.3,.5):
+            q = p*(1-p)
+            b = np.zeros(len(E))
+            b[0] = np.log((1-p)/p)
+            result = predictions(b, p)
+            for key in ("adj_limit", "dis_limit", "mean_limit", "phi_prime"):
+                self.assertAlmostEqual(result[key], 0)
+            self.assertAlmostEqual(result["qplus_limit"], 2*q*p**2)
+            self.assertAlmostEqual(result["qminus_limit"], 2*q*(1-p)**2)
+
     def test_johnson(self):
         for n in (5,6,7):
             A = np.array(list(combinations(range(n), 2)))
@@ -58,6 +69,29 @@ class MixedTests(unittest.TestCase):
             self.assertLessEqual(np.max(C-np.where(A,u,v)),1e-13)
             for k in range(1<<N):
                 bits = 1 << np.arange(N)
+                state = ((k & bits)>0).astype(np.uint8)
+                p = expit(energy[k & ~bits]-energy[k | bits])
+                obs = simulate.free(lib,n,state,b,0,-1,1,1)[0]
+                ref = [counts[0,k], counts[1,k], (p@(1-state))/N, ((1-p)@state)/N]
+                if max(abs(obs-ref)) > 2e-14:
+                    self.fail((k,name,obs,ref))
+
+    def test_three_matching_fields(self):
+        # A three-edge matching first exists at n=6. Include the extreme
+        # graphs and a reproducible selection of intermediate graphs.
+        if not (simulate.WORK/"kernels.so").exists():
+            simulate.compile_lib()
+        lib = simulate.load()
+        n = 6
+        edges, _, counts = all_counts(n)
+        N = len(edges)
+        bits = 1 << np.arange(N)
+        rng = np.random.default_rng(81469)
+        masks = np.r_[0, (1 << N)-1, rng.choice(1 << N, 512, replace=False)]
+        for name in ("D3", "CX"):
+            b = parameters(name,.5)
+            energy = (b*n**(2.-V))@counts
+            for k in masks:
                 state = ((k & bits)>0).astype(np.uint8)
                 p = expit(energy[k & ~bits]-energy[k | bits])
                 obs = simulate.free(lib,n,state,b,0,-1,1,1)[0]
