@@ -1,0 +1,833 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=1.7cm,right=1.7cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\inj}{\operatorname{inj}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\law}{\mathcal{L}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ct}[1]{\mathring{#1}}
+\newcommand{\ff}[2]{#1^{\underline{#2}}}
+
+\title{A conditional central limit theorem for exponential random graphs\\ with coefficients of either sign}
+\author{Giovanni Rossi\\ Independent researcher, Italy\thanks{Email: \texttt{roxyjean@gmail.com}. ORCID: \texttt{0000-0001-5215-4325}.}}
+\date{December 2026}
+
+\begin{document}
+\relpenalty=10000
+\binoppenalty=10000
+\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+We study dense exponential random graph models in the absolute Dobrushin region, with coefficients of either sign and with model subgraphs that need not be connected. We prove that the number of two-stars, conditioned on the number of edges, is asymptotically normal with an explicit centre and scale, with Wasserstein error $O(n^{-1/2+\eps})$, uniformly over edge counts in a window of width of order $n$ around the mean. Earlier conditional results assumed that all coefficients are nonnegative. The proof works directly on the set of graphs with a given number of edges, through an exchangeable pair that deletes one edge and inserts another by two heat-bath decisions. Along the way we prove a local limit theorem for the edge count with error $O(n^{-3/2})$, and we identify the limits, with their signs, of the edge covariances and of the first correction to the mean edge density. Consequences include a central limit theorem for the degree variance and the asymptotic power of the conditional two-star test. We also extend the conditional theorem to perturbations of either sign that vanish as $n\to\infty$ around a subcritical model with nonnegative coefficients. Exact enumeration and simulations agree with the predicted constants.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+An exponential random graph model (ERGM) on the vertex set $[n]=\{1,\dots,n\}$ gives a simple graph $y$ the probability
+\begin{equation}\label{eq:model}
+ \mu(y)=\frac{1}{Z_n}\exp\Big(n^2\sum_{i=1}^k\beta_i\,t(H_i,y)\Big),
+\end{equation}
+where $H_1=K_2$ is a single edge, $H_2,\dots,H_k$ are fixed finite simple graphs without isolated vertices, and $t(H,y)$ is the density of injective homomorphisms of $H$ into $y$ (Section~\ref{sec:setting}). A positive coefficient $\beta_i$ favours copies of $H_i$ (a ferromagnetic, or attractive, term). A negative coefficient penalizes them (an antiferromagnetic, or repulsive, term). These models go back to Frank and Strauss \cite{FS86} and are a standard tool in the statistics of networks \cite{WP96}. Their mathematical study in the dense regime started with Bhamidi, Bresler and Sly \cite{BBS11} and Chatterjee and Diaconis \cite{CD13}.
+
+When all of $\beta_2,\dots,\beta_k$ are nonnegative and the model is subcritical (its mean-field equation has a unique solution, which is stable; see Section~\ref{sec:setting}), a sample from~\eqref{eq:model} looks like an Erd\H{o}s--R\'enyi graph whose edge probability $p$ equals the mean-field solution $\rho$, and its fluctuations are well understood: concentration of measure \cite{GN}, normal approximation for the edge count \cite{FLSZ}, and a conditional central limit theorem for the number of two-stars given the number of edges \cite{FLSW}.
+
+Conditioning on the number $M$ of edges is natural in statistics. The law of $y$ given $M=m$ does not depend on $\beta_1$, so inference about $\beta_2,\dots,\beta_k$, such as a conditional test of the Erd\H{o}s--R\'enyi hypothesis \cite{BN18} or a conditional likelihood, uses this law. Fang, Liu, Su and Wang \cite{FLSW} proved that in the subcritical ferromagnetic case the number $W$ of two-stars given $M=m$ is asymptotically normal, with an explicit centre and scale and a Wasserstein error $O(n^{-1/2+\eps})$, together with a local limit theorem for $M$ at rate $n^{-9/8}$. They conjecture the analogous statement for general subgraph counts. Their proof uses positive association at several places, a property that holds only for nonnegative coefficients. Fang, Liu and Wang \cite{FLW} list quantitative conditional central limit theorems proved directly under the fixed-edge measure among the open problems.
+
+For coefficients of either sign, a natural high-temperature condition is the absolute Dobrushin condition
+\begin{equation}\label{eq:dobrushin}
+ \alpha(\beta):=\frac12\sum_{i=2}^k|\beta_i|\,e(H_i)\big(e(H_i)-1\big)<1 .
+\end{equation}
+Under~\eqref{eq:dobrushin}, Sambale and Sinulis \cite{SS} proved logarithmic Sobolev and concentration inequalities when the $H_i$ are connected, and Liu, Liu and Lu \cite{LLL} proved normal approximation with error $O(1/n)$ for the edge count and for subgraph counts. Magnanini and Passuello \cite{MP25} prove a central limit theorem for triangles in a variant of the edge--triangle model, in a parameter range that includes negative triangle coefficients. To our knowledge no conditional limit theorem was known for coefficients of mixed signs.
+
+\paragraph{Results.} Let $\cD$ be the set of coefficient vectors that satisfy~\eqref{eq:dobrushin}. Uniformly on compact subsets of $\cD$, for any signs and with disconnected $H_i$ allowed, we prove the following.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item Given $M=m$, with $|m-N\rho|\le Kn$ and $N=\binom n2$, the two-star count is asymptotically normal with an explicit centre and scale, with Wasserstein error $O(n^{-1/2+\eps})$ (Theorem~\ref{th:cclt}). In the ferromagnetic case the centre and the scale are those of \cite{FLSW}.
+\item The edge count satisfies a local limit theorem with error $O(n^{-3/2})$, while its point probabilities are of order $1/n$ (Theorem~\ref{th:edges}).
+\item The covariance of two edges is $q(\tau-1)/n$ if they share a vertex and $2q\{1/d-1-2(\tau-1)\}/n^2$ if they do not, up to smaller terms, and the first correction to the mean edge density is explicit (Proposition~\ref{prop:constants}). Here $q$, $\tau$ and $d$ are given in Section~\ref{sec:setting}; the signs of these constants depend on the signs of the coefficients.
+\item The degree variance satisfies a central limit theorem, which yields an estimator of a combination of the coefficients at rate $n^{-1/2}$, and the conditional two-star test has an explicit asymptotic power (Corollaries~\ref{cor:degree} and~\ref{cor:test}).
+\item The conditional theorem extends to vanishing perturbations of either sign of a subcritical ferromagnetic model (Theorem~\ref{th:vanishing}). For $k\le3$ edges, conditioning on $M$ turns disconnected terms into connected ones, and this extension then covers models that lie outside $\cD$ before conditioning (Corollary~\ref{cor:reduced}).
+\end{enumerate}
+Statement~(ii) improves the local rate of \cite{FLSW} also for ferromagnetic models, inside $\cD$ and, up to logarithmic factors, in the whole subcritical region (Theorem~\ref{th:vanishing}). The normal approximation of the edge count in Theorem~\ref{th:edges} is contained in \cite[Theorem~2.2]{LLL}; we prove it again because the same estimates are needed for the local limit theorem and for the conditional theorem.
+
+\paragraph{Method.} We work directly on the set of graphs with $m$ edges, with an exchangeable pair that deletes an edge and inserts another one by two heat-bath decisions (Section~\ref{sec:swap}). Its first two conditional moments are expressed through the generator of the Glauber dynamics of the unconditioned model. We bound them under the unconditioned law, using a Poincar\'e inequality obtained by path coupling \cite{BD97} and no positivity, and we transfer the bounds to the slice $\{M=m\}$ with the lower bound $\Prb(M=m)\ge c/n$ that the local limit theorem provides. The key moment estimate states that a product of centred edge indicators spanning at least four vertices has expectation $O(n^{-2})$ (Lemma~\ref{lem:four}). We prove it with a second regression, for the centred number of common neighbours of the endpoints of an edge. The local limit theorem follows from one-step and two-step reversibility of the Glauber dynamics, which give smoothness of the law of $M$ (Section~\ref{sec:edges}).
+
+\paragraph{Scope.} We treat the two-star statistic only. The conjecture of \cite{FLSW} for general subgraph counts, and conditional limit theorems with mixed signs outside the Dobrushin region, remain open. This note grew out of the study of $k$-order random graphs \cite{R26}, in which conditioning on the number of edges is natural and the induced coefficients have mixed signs.
+
+\paragraph{Organization.} Section~\ref{sec:setting} states the results. Section~\ref{sec:glauber} gives the Poincar\'e inequality, covariance bounds and the mean edge density. Section~\ref{sec:patterns} proves the moment estimates and the drift identities. Section~\ref{sec:edges} proves Theorem~\ref{th:edges} and Proposition~\ref{prop:constants}. Section~\ref{sec:swap} proves Theorem~\ref{th:cclt} and its corollaries. Section~\ref{sec:vanishing} proves Theorem~\ref{th:vanishing}. Appendix~\ref{app:numerics} reports exact enumeration and simulations.
+
+\section{Setting and results}\label{sec:setting}
+
+\subsection{Notation}
+Write $E_n$ for the set of $N=\binom n2$ unordered pairs of vertices. A graph is a vector $y\in\{0,1\}^{E_n}$. For pairs $e\ne f$ write $e\sim f$ if they share exactly one vertex and $e\perp f$ if they are disjoint. The edge count and the two-star count are
+\[
+ M(y)=\sum_{e}y_e,\qquad W(y)=\sum_{\{e,f\}:\,e\sim f}y_ey_f ,
+\]
+the second sum running over unordered pairs. For a graph $H$ write $e(H)$ and $v(H)$ for its numbers of edges and vertices, and $\inj(H,y)$ for the number of injective maps $\iota\colon V(H)\to[n]$ with $y_{\iota(u)\iota(v)}=1$ for every edge $uv$ of $H$. Then $t(H,y)=\inj(H,y)/n^{v(H)}$, and the exponent in~\eqref{eq:model} is the energy
+\[
+ \cH(y)=\sum_{i=1}^k\beta_i\,n^{2-v_i}\inj(H_i,y),\qquad e_i=e(H_i),\quad v_i=v(H_i).
+\]
+For each $i$ let $w_i$ be the number of unordered pairs of edges of $H_i$ that share a vertex, $b_i$ the number of pairs of disjoint edges, and $t_i$ the number of triangles; thus $w_i+b_i=\binom{e_i}2$. We write $\ff xr=x(x-1)\cdots(x-r+1)$ for falling factorials, following Graham, Knuth and Patashnik \cite{GKP}. Let $\sigma(t)=1/(1+e^{-t})$ and $\logit p=\log(p/(1-p))$.
+
+The mean-field quantities are
+\[
+ \Phi(x)=\sum_{i=1}^k\beta_ie_ix^{e_i-1},\qquad \varphi(x)=\sigma\big(2\Phi(x)\big),\qquad \Psi(x)=\sum_{i=2}^k\beta_iw_ix^{e_i-2}.
+\]
+Terms with $w_i=0$ are absent from $\Psi$. Since $\sigma'\le1/4$ and $|2\Phi'(x)|\le\sum_{i\ge2}|\beta_i|e_i(e_i-1)=2\alpha$, we have $|\varphi'|\le\alpha$ on $[0,1]$. On $\cD$ the map $\varphi$ is therefore a contraction of $[0,1]$ with a unique fixed point
+\[
+ \rho=\varphi(\rho)\in(0,1).
+\]
+The number $\rho$ plays the role of the edge probability $p$ of the Erd\H{o}s--R\'enyi graph that the model resembles. For $p\in(0,1)$ put
+\[
+ q=p(1-p),\qquad a_*=2q\Psi(p),\qquad \tau=\frac{1}{1-a_*},
+\]
+and at $p=\rho$ put $q_\rho=\rho(1-\rho)$, $d=1-\varphi'(\rho)$ and $v=Nq_\rho/d$. Since $q\le1/4$ and $w_i\le\binom{e_i}{2}$, we have $2|a_*|\le\alpha$, so $\tau$ lies between $(1+\alpha/2)^{-1}$ and $(1-\alpha/2)^{-1}$, and $d\ge1-\alpha$.
+
+We write $d_K$ for the Kolmogorov distance (the supremum distance between distribution functions) and $d_W$ for the Wasserstein distance (the supremum of $|\E h(X)-\E h(Y)|$ over one-Lipschitz functions $h$). $Z$ denotes a standard normal variable.
+
+\paragraph{Uniformity.} We fix $k$, the graphs $H_2,\dots,H_k$ and a compact set $\cK$ of vectors $(\beta_1,\dots,\beta_k)$ with $\alpha(\beta)<1$. The vector $\beta$ may depend on $n$ as long as it stays in $\cK$. All constants $C,c$ below depend only on $\cK$, the graphs, and the further parameters named in each statement ($K$, $s$, $\eps$); they do not depend on $n$, $m$ or $\beta\in\cK$.
+
+\subsection{Results}
+
+\begin{theorem}[Edge count]\label{th:edges}
+Let $\widetilde p=\E M/N$ and $\mu=\E M=N\widetilde p$. Then
+\begin{enumerate}[label=(\alph*)]
+\item $|\widetilde p-\rho|\le C/n$;
+\item $|\Var M/v-1|+d_K\big((M-\mu)/\sqrt v,Z\big)+d_W\big((M-\mu)/\sqrt v,Z\big)\le C/n$;
+\item if $G$ is the integer nearest to $\mu+\sqrt vZ$, then $\sup_{m\in\mathbb Z}|\Prb(M=m)-\Prb(G=m)|\le Cn^{-3/2}$.
+\end{enumerate}
+In particular, for every $K$ there are $c_K>0$ and $n_K$ such that $\Prb(M=m)\ge c_K/n$ whenever $|m-N\rho|\le Kn$ and $n\ge n_K$.
+\end{theorem}
+
+\begin{theorem}[Two-stars given the edge count]\label{th:cclt}
+Fix $K>0$ and $\eps>0$. For an integer $m$ with $|m-N\rho|\le Kn$ let $p=m/N$, let $q$ and $\tau$ be evaluated at $p$, and put
+\[
+ m_n=N(n-2)p^2+2Nq^2\Psi(p)\tau,\qquad s_n^2=Nnq^2\tau^2 .
+\]
+Then, uniformly in such $m$,
+\[
+ d_W\Big(\law\big((W-m_n)/s_n\,\big|\,M=m\big),\,Z\Big)\le C_{K,\eps}\,n^{-1/2+\eps}.
+\]
+\end{theorem}
+
+\begin{remark}\label{rem:cclt}
+(1) The centre and the scale depend on the higher coefficients only through $\Psi(p)$. Graphs without two-stars, such as two disjoint edges, do not enter them, although they enter $\rho$ and $d$.
+
+(2) When $\beta_i\ge0$ for all $i\ge2$ and the model is subcritical, \cite[Theorem~1.1]{FLSW} gives the same centre and scale: in their notation $S_0=p\Psi(p)$ and $1-2(1-p)S_0=1/\tau$.
+
+(3) The loss $n^{\eps}$ comes only from transferring moment bounds from the unconditioned law to the slice $\{M=m\}$. The three error terms of the Stein argument are of orders $n^{-1/2}$, $n^{-1/2}$ and $n^{-1}$ (Section~\ref{sec:swap}).
+\end{remark}
+
+\begin{proposition}[Signed constants]\label{prop:constants}
+Let $p=\rho$ in the definitions of $q,a_*,\tau$. Let $c_1=\Cov(y_e,y_f)$ for $e\sim f$ and $c_2=\Cov(y_e,y_f)$ for $e\perp f$, under $\mu$. Then
+\begin{equation}\label{eq:covlim}
+ nc_1=q(\tau-1)+O(n^{-1}),\qquad n^2c_2=2q\Big\{\frac1d-1-2(\tau-1)\Big\}+O(n^{-1}).
+\end{equation}
+Moreover, with $\gamma=6q\sum_{i}\beta_it_i\rho^{e_i-3}$ and
+\[
+ L_0=2\sum_{i=1}^k\beta_i\Big[(e_i-2)w_iq(\tau-1)\rho^{e_i-3}+(e_i-3)t_i\gamma q^2\rho^{e_i-4}-e_i\Big(\binom{v_i}2-1\Big)\rho^{e_i-1}\Big],
+\]
+where terms with $w_i=0$ or $t_i=0$ are omitted,
+\begin{equation}\label{eq:meanlim}
+ n(\widetilde p-\rho)=\frac{qL_0+(1-2\rho)(2a_*^2\tau+\gamma^2q)/2}{d}+O(n^{-1/2}).
+\end{equation}
+\end{proposition}
+
+For example, for the two-star model ($k=2$, $H_2=K_{1,2}$) with $\beta_2=-0.8$ at $\rho=1/2$, formula~\eqref{eq:meanlim} gives $n(\widetilde p-\rho)\to4/9$; simulations at $n=200$ give $0.443\pm0.009$ (Appendix~\ref{app:numerics}). Proposition~\ref{prop:constants} is an asymptotic equality, with signs: a repulsive two-star term ($\Psi<0$) makes adjacent edges negatively correlated. The covariance bounds of Section~\ref{sec:glauber} give only the orders $1/n$ and $1/n^2$.
+
+\begin{corollary}[Degree variance]\label{cor:degree}
+Let $d_j$ be the degree of vertex $j$ and $s^2=n^{-1}\sum_j(d_j-2M/n)^2$. On $\{M=m\}$, with $p,q,\tau,m_n,s_n$ as in Theorem~\ref{th:cclt},
+\[
+ \frac{s^2}{(n-1)q}=\tau+\tau\sqrt{\frac{2}{n-1}}\;\frac{W-m_n}{s_n}.
+\]
+Hence, given $M=m$, $\sqrt{n-1}\,(s^2/((n-1)q)-\tau)$ is within $C_{K,\eps}n^{-1/2+\eps}$ of $N(0,2\tau^2)$ in Wasserstein distance. Unconditionally, with $\hat p=M/N$ and $\hat q=\hat p(1-\hat p)$, the statistic $\sqrt n\,(s^2/((n-1)\hat q)-\tau(\rho))$ converges in law to $N(0,2\tau(\rho)^2)$, and the estimator
+\[
+ \widehat\Psi=\frac{1}{2\hat q}\Big(1-\frac{(n-1)\hat q}{s^2}\Big)
+\]
+satisfies $\sqrt n\,(\widehat\Psi-\Psi(\rho))\to N\big(0,1/(2q_\rho^2\tau(\rho)^2)\big)$ in law.
+\end{corollary}
+
+For $k=2$ and $H_2=K_{1,2}$ we have $\Psi=\beta_2$, so $\widehat\Psi$ estimates the two-star coefficient at rate $n^{-1/2}$. Statistics of this kind for the two-star model were studied by Mukherjee and Xu \cite{MX}.
+
+The Erd\H{o}s--R\'enyi hypothesis $\beta_2=\dots=\beta_k=0$ makes the law given $M=m$ uniform on the graphs with $m$ edges. Under this uniform law write $\E_0$ and $\Var_0$; with $L=N(n-2)$, $\delta=2(n-2)$ and $p_j=\ff mj/\ff Nj$ we have $\E_0W=Lp_2$ and
+\begin{equation}\label{eq:nullvar}
+ \Var_0W=L(p_2-p_4)+N\delta(\delta-1)(p_3-p_4)+L^2(p_4-p_2^2).
+\end{equation}
+
+\begin{corollary}[Conditional two-star test]\label{cor:test}
+Let $Z_W=(W-\E_0W)/(\Var_0W)^{1/2}$. Under a model as in Theorem~\ref{th:cclt}, given $M=m$,
+\[
+ Z_W=\tau\,\frac{W-m_n}{s_n}+\Delta_n+R,\qquad \Delta_n=(\tau-1)\sqrt{\frac{n-1}{2}},
+\]
+where $\E(|R|\mid M=m)\le C_Kn^{-1/2}$. Consequently $\Prb(Z_W>z\mid M=m)=\Prb(\tau Z+\Delta_n>z)+o(1)$ uniformly in $z\in\mathbb R$ and in $m$ with $|m-N\rho|\le Kn$.
+\end{corollary}
+
+If $\Psi$ is of order $n^{-1/2}$, for instance $\Psi(\rho)=\theta/\sqrt n$ along a sequence of models in $\cK$, then $\tau\to1$ and $\Delta_n\to\sqrt2\,q_\rho\theta$, so the test has nontrivial limiting power on this scale. The proof needs the null standard deviation with relative error $o(n^{-1/2})$, because $\Delta_n$ grows like $\sqrt n$ for fixed alternatives; formula~\eqref{eq:nullvar} gives relative error $O(1/n)$.
+
+\paragraph{Models with at most three edges.} Given $M$, disconnected counts with at most three edges are affine in connected ones. Writing $N_H$ for the number of copies of $H$ in $y$ (so that $\inj(H,y)=|\mathrm{Aut}\,H|\,N_H$), one has
+\begin{equation}\label{eq:affine}
+\begin{aligned}
+ N_{2K_2}&=\tbinom M2-W,\qquad N_{K_{1,2}\sqcup K_2}=(M-2)W-3N_{K_3}-3N_{K_{1,3}}-2N_{P_4},\\
+ N_{3K_2}&=\tbinom M3-(M-2)W+2N_{K_3}+2N_{K_{1,3}}+N_{P_4},
+\end{aligned}
+\end{equation}
+by counting a marked two-star together with a third edge. Hence, given $M=m$, a model with all $e_i\le3$ has the law of the model with only the connected graphs $K_{1,2},K_3,K_{1,3},P_4$ and the reduced coefficients
+\begin{equation}\label{eq:reduced}
+\begin{aligned}
+ \beta'_{K_{1,2}}&=\beta_{K_{1,2}}-\frac{4\beta_{2K_2}}{n}+\frac{2(m-2)}{n^2}\Big(\beta_{K_{1,2}\sqcup K_2}-\frac{12\beta_{3K_2}}{n}\Big),\qquad
+ \beta'_{K_3}=\beta_{K_3}-\frac{2\beta_{K_{1,2}\sqcup K_2}}{n^2}+\frac{16\beta_{3K_2}}{n^3},\\
+ \beta'_{K_{1,3}}&=\beta_{K_{1,3}}-\frac{2\beta_{K_{1,2}\sqcup K_2}}{n}+\frac{16\beta_{3K_2}}{n^2},\qquad
+ \beta'_{P_4}=\beta_{P_4}-\frac{4\beta_{K_{1,2}\sqcup K_2}}{n}+\frac{24\beta_{3K_2}}{n^2},
+\end{aligned}
+\end{equation}
+and any edge coefficient, which does not change the law on the slice. On the window $|m-N\rho|\le Kn$ the first coefficient is $\beta_{K_{1,2}}+\rho\beta_{K_{1,2}\sqcup K_2}+O(1/n)$, and the others converge to $\beta_{K_3},\beta_{K_{1,3}},\beta_{P_4}$.
+
+\begin{corollary}[Reduction]\label{cor:reduction}
+Let $e_i\le3$ for all $i$, and suppose that the limiting reduced vector $(\beta_{K_{1,2}}+\rho\beta_{K_{1,2}\sqcup K_2},\beta_{K_3},\beta_{K_{1,3}},\beta_{P_4})$ lies in a compact subset of $\cD$. Then the conclusion of Theorem~\ref{th:cclt} holds for the original model, uniformly for $|m-N\rho|\le Kn$, with $\Psi$ computed from the original coefficients.
+\end{corollary}
+
+For example, $\beta_{K_{1,2}}=0.5$ and $\beta_{2K_2}=-1$ give $\alpha=1.5$, but the reduced vector has $\beta'_{K_{1,2}}=0.5+4/n$ and $\alpha=0.5+4/n$. For larger $k$ a disconnected count can contain a product of two connected counts, and no such reduction is available; Theorem~\ref{th:cclt} handles disconnected graphs directly.
+
+\paragraph{Vanishing perturbations of a ferromagnetic model.} Let $\beta=\beta^{(n)}\to\beta^0$, where $\beta^0_i\ge0$ for $i\ge2$ and the mean-field map $\varphi_0$ of $\beta^0$ has a unique fixed point $\rho_0$ with $\varphi_0'(\rho_0)<1$. The coefficients $\beta^{(n)}_i$ may have either sign. For large $n$ the map $\varphi$ of $\beta^{(n)}$ has a unique fixed point $\rho_n\to\rho_0$ (Section~\ref{sec:vanishing}).
+
+\begin{theorem}\label{th:vanishing}
+Under these assumptions, Theorem~\ref{th:cclt} holds with $\rho_n$ in place of $\rho$, and Theorem~\ref{th:edges} holds with $\rho_n$ in place of $\rho$ and with the bounds in (b) and (c) multiplied by a fixed power of $\log n$.
+\end{theorem}
+
+Here the limiting model may lie outside $\cD$: a subcritical ferromagnetic model can have $\alpha\ge1$. The finite coefficients may be repulsive, which places the model outside the scope of \cite{FLSW} for every $n$. This happens in the reduction~\eqref{eq:reduced}: if $\beta_{K_{1,2}\sqcup K_2}>0$ and $\beta_{K_3}=\beta_{K_{1,3}}=\beta_{P_4}=0$, the reduced coefficients of $K_3$, $K_{1,3}$ and $P_4$ are negative for every $n$, although they tend to zero.
+
+\begin{corollary}\label{cor:reduced}
+Let $e_i\le3$ for all $i$. Suppose that the limiting reduced vector of Corollary~\ref{cor:reduction} has nonnegative coefficients and that, with the edge coefficient chosen to make $\rho$ a fixed point, the limiting reduced model is subcritical with unique fixed point $\rho$. Then the conclusion of Theorem~\ref{th:cclt} holds, uniformly for $|m-N\rho|\le Kn$.
+\end{corollary}
+
+\section{Glauber dynamics, a Poincar\'e inequality and covariances}\label{sec:glauber}
+
+Throughout Sections~\ref{sec:glauber}--\ref{sec:swap}, $\beta\in\cK$ and $Y$ denotes a random graph with law $\mu$. For a pair $e$ let $y^{e1}$ and $y^{e0}$ be $y$ with $y_e$ set to $1$ and to $0$, and $d_eF(y)=F(y^{e1})-F(y^{e0})$. The local field and the conditional edge probability are
+\[
+ J_e=d_e\cH,\qquad \pi_e=\sigma(J_e)=\mu\big(Y_e=1\,\big|\,Y_f=y_f,\ f\ne e\big).
+\]
+A pair lies in the image of exactly $2e_i\ff{(n-2)}{v_i-2}$ injective maps of $H_i$, so $|J_e|\le2\sum_i|\beta_i|e_i$, and $\pi_e\in[c_0,1-c_0]$ for a constant $c_0>0$. Write $q_e=\pi_e(1-\pi_e)$.
+
+The heat-bath Glauber dynamics chooses a pair $e$ uniformly and resamples $Y_e$ from its conditional law. Let $P_eF(y)=\pi_e(y)F(y^{e1})+(1-\pi_e(y))F(y^{e0})$ be the conditional expectation given the other coordinates, $P=N^{-1}\sum_eP_e$ the transition operator and $L=N(P-I)$ its generator. Each $P_e$ is an orthogonal projection in $L^2(\mu)$, so $P$ is self-adjoint with spectrum in $[0,1]$. Given the other coordinates, $F$ is affine in $Y_e$, and the conditional covariance of $F$ and $G$ is $q_e\,d_eF\,d_eG$. Hence
+\begin{equation}\label{eq:dirichlet}
+ \E[(-LF)\,G]=\sum_e\E\big[q_e\,d_eF\,d_eG\big].
+\end{equation}
+
+\begin{lemma}[Influences]\label{lem:influence}
+For $e\ne f$ let $C_{ef}=\sup_y|d_f\pi_e(y)|$. Put $a=\frac12\sum_{i\ge2}|\beta_i|w_i$ and $b=2\sum_{i\ge2}|\beta_i|b_i$. Then $C_{ef}\le a/n$ if $e\sim f$ and $C_{ef}\le b/n^2$ if $e\perp f$. Let $A_1$ and $A_2$ be the adjacency matrices of the relations $\sim$ and $\perp$ on $E_n$, and $\bar C=(a/n)A_1+(b/n^2)A_2$. Every row and column of $\bar C$ sums to at most $2a+b/2=\alpha$.
+\end{lemma}
+
+\begin{proof}
+Since $\sigma'\le1/4$, $C_{ef}\le\frac14\sup|d_fd_e\cH|$. The mixed difference $d_fd_e\cH$ is a sum of $\beta_in^{2-v_i}$ over the injective maps of $H_i$ whose image contains $e$ and $f$ and whose other image pairs are edges of $y$. If $e\sim f$, such a map sends an ordered pair of adjacent edges of $H_i$ onto $(e,f)$, which fixes the images of their three vertices; there are $2w_i$ ordered pairs and $\ff{(n-3)}{v_i-3}\le n^{v_i-3}$ ways to place the other vertices. If $e\perp f$, there are $8b_i$ ways to send a pair of disjoint edges onto $e$ and $f$ (choose which goes to $e$ and the two orientations) and $\ff{(n-4)}{v_i-4}\le n^{v_i-4}$ completions. This gives $|d_fd_e\cH|\le4a/n$ and $4b/n^2$. Each pair has $2(n-2)$ neighbours for $\sim$ and $\binom{n-2}2$ for $\perp$, so the row sums are at most $2a+b/2=\sum_i|\beta_i|(w_i+b_i)=\alpha$.
+\end{proof}
+
+\begin{proposition}[Spectral gap and Poincar\'e inequality]\label{prop:poincare}
+Every eigenvalue $\xi$ of $P$ with a nonconstant eigenfunction satisfies $\xi\le1-(1-\alpha)/N$. Consequently, for every $F$,
+\begin{equation}\label{eq:poincare}
+ \Var F\le\frac{1}{1-\alpha}\sum_e\E\big[q_e(d_eF)^2\big]\le\frac{1}{4(1-\alpha)}\sum_e\E\big[(d_eF)^2\big].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Couple one step from two graphs $y,y'$ that differ only at $f$: use the same pair $e$ and the same uniform variable $U$, and set the new value at $e$ to $\ind\{U\le\pi_e(\cdot)\}$. If $e=f$, which has probability $1/N$, the two graphs agree afterwards. If $e\ne f$, a new disagreement at $e$ has probability at most $C_{ef}$. By Lemma~\ref{lem:influence} the expected Hamming distance after one step is at most $1-1/N+N^{-1}\sum_{e\ne f}C_{ef}\le1-(1-\alpha)/N=:\kappa$. Let $\mathrm{Lip}(F)$ be the Lipschitz constant of $F$ for the Hamming distance. Joining two graphs by a shortest path and applying the coupling to each step of it shows $\mathrm{Lip}(PF)\le\kappa\,\mathrm{Lip}(F)$, a form of path coupling \cite{BD97}. If $PF=\xi F$ with $F$ nonconstant, then $\mathrm{Lip}(F)>0$ and $|\xi|\le\kappa$. Expanding $F-\E F$ in an orthonormal eigenbasis of the self-adjoint operator $P$ gives $\Var F\le N(1-\alpha)^{-1}\E[(I-P)F\cdot F]$, and~\eqref{eq:dirichlet} with $I-P=-L/N$ gives~\eqref{eq:poincare}.
+\end{proof}
+
+For a function $F$ write $\delta_eF=\sup_y|d_eF(y)|$ for its oscillation in the coordinate $e$.
+
+\begin{lemma}[Covariances]\label{lem:cov}
+Let $R=(I-\bar C)^{-1}$. For all $F,G$,
+\[
+ |\Cov(F,G)|\le\frac14\sum_{e,g}R_{eg}\,\delta_eF\,\delta_gG .
+\]
+Moreover $R=(\omega+f(2))I+f(1)A_1+f(0)A_2$ with
+\[
+ f(t)=\frac{u-\omega}{N}+\frac{(v_1-\omega)(t-4/n)}{n-2},
+\]
+where
+\[
+ u=\frac{1}{1-2(n-2)\frac an-\binom{n-2}2\frac{b}{n^2}},\qquad
+ v_1=\frac{1}{1-(n-4)\frac an+(n-3)\frac{b}{n^2}},\qquad
+ \omega=\frac{1}{1+\frac{2a}n-\frac{b}{n^2}},
+\]
+so that the three coefficients of $R$ are $1+O(1/n)$, $O(1/n)$ and $O(1/n^2)$. In particular, if $F$ and $G$ are finite sets of pairs and $Y_F=\prod_{e\in F}Y_e$, then $|\Cov(Y_F,Y_G)|$ is $O(1)$ if $F\cap G\ne\emptyset$, $O(1/n)$ if $F\cap G=\emptyset$ but some pair of $F$ shares a vertex with some pair of $G$, and $O(1/n^2)$ if $F$ and $G$ are vertex-disjoint, with constants depending on $|F|$ and $|G|$.
+\end{lemma}
+
+\begin{proof}
+Fix $f$. The function $P_fF$ does not depend on $y_f$. For $e\ne f$, writing $P_eF=\pi_eF(y^{e1})+(1-\pi_e)F(y^{e0})$ and changing first the two arguments and then the weight shows $\delta_f(P_eF)\le\delta_fF+C_{ef}\delta_eF$. Averaging over $e$,
+\[
+ \delta(PF)\le B\,\delta F,\qquad B=(1-1/N)I+C^{T}/N,
+\]
+componentwise, where $C$ is the matrix of the $C_{ef}$ (with zero diagonal). The columns of $C$ sum to at most $\alpha$, so $\sum_tB^t$ converges, and $P^tF\to\E F$ since $\mathrm{Lip}(P^tF)\le\kappa^t\mathrm{Lip}(F)$. Writing $F-\E F=\sum_{t\ge0}(I-P)P^tF$ and using~\eqref{eq:dirichlet} with $q_e\le1/4$,
+\[
+ |\Cov(F,G)|\le\frac{1}{4N}\sum_{t\ge0}\delta G^{T}B^t\delta F=\frac14\,\delta G^{T}(I-C^{T})^{-1}\delta F\le\frac14\,\delta G^{T}R\,\delta F ,
+\]
+because the Neumann series of $(I-C^T)^{-1}$ is dominated entrywise by that of $(I-\bar C)^{-1}$, and $\bar C$ is symmetric.
+
+The matrices $I,A_1,A_2$ span the Bose--Mesner algebra of the Johnson scheme $J(n,2)$. Let $U_0$ be the $N\times n$ incidence matrix of pairs and vertices, and $J$ an all-ones matrix. Then $U_0U_0^T=2I+A_1$, $U_0^TU_0=(n-2)I+J$ and $A_2=J-I-A_1$. The eigenspaces are the constants, the image under $U_0$ of the vectors with zero sum, and the orthogonal complement, of dimensions $1$, $n-1$ and $N-n$. On them $(A_1,A_2)$ acts as $\big(2(n-2),\binom{n-2}2\big)$, $\big(n-4,-(n-3)\big)$ and $(-2,1)$, so $R$ acts as $u$, $v_1$ and $\omega$. The projection onto the middle space is $U_0(I-J/n)U_0^T/(n-2)$; its entry for two pairs with $t$ common vertices is $(t-4/n)/(n-2)$. Writing $R=\omega I+(u-\omega)J/N+(v_1-\omega)E_1$, with $E_1$ the middle projection, gives the formula. The quantities $u,v_1,\omega$ are bounded because $2(n-2)a/n+\binom{n-2}2b/n^2\le\alpha<1$, and $\omega=1+O(1/n)$; the orders follow. For products, $\delta_eY_F\le\ind\{e\in F\}$.
+\end{proof}
+
+Lemma~\ref{lem:cov} is a version of F\"ollmer's covariance estimate \cite{Fo82}, with the exact inverse of the influence majorant. It bounds absolute values only; signed limits require the drift identities of Section~\ref{sec:patterns}.
+
+\begin{lemma}[Mean edge density]\label{lem:mean}
+Part~(a) of Theorem~\ref{th:edges} holds, and $\E Y_F=\widetilde p^{|F|}+O(1/n)$ for every finite set $F$ of pairs. Fix $K_0$ and let $|p-\rho|\le K_0/n$. With $X_e=Y_e-p$, every nonempty finite set $F$ of pairs satisfies $\E\prod_{e\in F}X_e=O(1/n)$.
+\end{lemma}
+
+\begin{proof}
+For $e\in F$, Lemma~\ref{lem:cov} gives $\E Y_F=\E Y_e\,\E Y_{F\setminus e}+O(1/n)$, since $e\notin F\setminus e$; induction gives the second claim. Counting the injective images through $e$,
+\[
+ \E J_e=\sum_i\beta_in^{2-v_i}\,2e_i\,\ff{(n-2)}{v_i-2}\big(\widetilde p^{e_i-1}+O(1/n)\big)=2\Phi(\widetilde p)+O(1/n).
+\]
+By~\eqref{eq:poincare} and the bounds $|d_gJ_e|\le4a/n$ and $4b/n^2$ from the proof of Lemma~\ref{lem:influence}, $\Var J_e=O(1/n)$. Since $|\sigma''|\le1/(6\sqrt3)$, $|\E\pi_e-\sigma(\E J_e)|\le\Var J_e/10$. As $\E\pi_e=\widetilde p$, we get $\widetilde p=\varphi(\widetilde p)+O(1/n)$, and since $|\varphi'|\le\alpha<1$, $|\widetilde p-\rho|\le(1-\alpha)^{-1}|\widetilde p-\varphi(\widetilde p)|=O(1/n)$. The last claim follows by expanding $\prod(Y_e-p)$ and using $\widetilde p-p=O(1/n)$.
+\end{proof}
+
+Absolute values on $\Phi'$, through $\alpha$, are what makes this argument work for mixed signs.
+
+\section{Centred patterns and drift identities}\label{sec:patterns}
+
+\paragraph{Conventions.} In this section we fix $K_0$ and a number $p$ with $|p-\rho|\le K_0/n$; later $p=\rho$ or $p=m/N$. Put $X_e=Y_e-p$; then $X_e^2=q+(1-2p)X_e$. For random variables $\xi=\xi_n$ and numbers $c_n>0$ we write $\xi=O_s(c_n)$ if for every $s\ge1$ there is $C_s$ with $\norm\xi_s\le C_sc_n$. A ring denotes centring: $\ct F=F-\E F$. We use H\"older's inequality to multiply a bounded number of such estimates.
+
+\subsection{Moment bounds}
+
+\begin{lemma}[$L^s$ Poincar\'e inequality]\label{lem:lp}
+For $s=2^j$, $j\ge1$, and every $F$,
+\[
+ \norm{\ct F}_s\le C_s\Big(\sum_e\norm{d_eF}_s^2\Big)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $s=2$ this is~\eqref{eq:poincare}. Let $s\ge4$ and $\Gamma=(\sum_e\norm{d_eF}_s^2)^{1/2}$. Apply~\eqref{eq:poincare} to $G=|\ct F|^{s/2}$. By the mean value theorem $|d_eG|\le\frac s2|d_eF|\,M_e^{s/2-1}$, where $M_e$ is the larger of $|\ct F(y^{e1})|$ and $|\ct F(y^{e0})|$. Since $\pi_e\in[c_0,1-c_0]$, $\E M_e^{r}\le c_0^{-1}\E|\ct F|^{r}$ for every $r$. H\"older's inequality with exponents $s/2$ and $s/(s-2)$ gives
+\[
+ \norm{\ct F}_s^s=\Var G+\norm{\ct F}_{s/2}^s\le\norm{\ct F}_{s/2}^s+C_s\Gamma^2\norm{\ct F}_s^{s-2}.
+\]
+By induction $\norm{\ct F}_{s/2}\le C_{s/2}\Gamma$, since $\norm{\cdot}_{s/2}\le\norm\cdot_s$. If $x=\norm{\ct F}_s/\Gamma\ge1$, then $x^s\le(C_{s/2}^s+C_s)x^{s-2}$, so $x$ is bounded.
+\end{proof}
+
+Since we only use bounds valid for all orders, Lemma~\ref{lem:lp} for dyadic $s$ suffices. For a set $J$ of pairs write $d_J=\prod_{e\in J}d_e$.
+
+\begin{lemma}[Polynomials]\label{lem:chaos}
+Let $F$ be a multilinear polynomial in the variables $Y_e$ of degree at most $D_0$. Then
+\[
+ \norm{\ct F}_s\le C_{s,D_0}\sum_{j=1}^{D_0}\Big(\sum_{|J|=j}|\E\,d_JF|^2\Big)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:lp} to $F$, split $d_eF=\E d_eF+\ct{(d_eF)}$, use Minkowski's inequality in $\ell^2$, and apply Lemma~\ref{lem:lp} again to each $d_eF$. Repeated differences in the same coordinate vanish, each set $J$ arises from $|J|!$ orders, and after $D_0$ steps the differences are constant.
+\end{proof}
+
+\begin{definition}[Patterns and their averages]\label{def:pattern}
+A pattern is a finite simple graph $\mathfrak P$ whose vertices are split into roots and free vertices, with either no roots or two roots that are not adjacent in $\mathfrak P$, and with $r\ge1$ free vertices, each lying on an edge of $\mathfrak P$. For a pattern with two roots placed at distinct vertices $i,j\in[n]$, its average is
+\[
+ A_{\mathfrak P}=n^{-r}\sum_{\iota}\prod_{uv\in E(\mathfrak P)}X_{\iota(u)\iota(v)},
+\]
+the sum over injective maps $\iota$ of the free vertices into $[n]\setminus\{i,j\}$, extended to the roots by the placement. Without roots, $\iota$ ranges over injective maps into $[n]$. The pairs in a product are distinct, and in the rooted case none of them equals $ij$.
+\end{definition}
+
+\begin{lemma}[Averages of patterns]\label{lem:patterns}
+Let $\mathfrak P$ be a pattern with $r$ free vertices, and $\gamma_0=2$ without roots, $\gamma_0=1$ with roots. Then $\E A_{\mathfrak P}=O(1/n)$ and
+\[
+ \ct A_{\mathfrak P}=O_s\big(n^{-r/2}+n^{-1-\gamma_0/2}\big).
+\]
+In particular a rooted average with $r\ge2$ is $O_s(1/n)$, including its mean.
+\end{lemma}
+
+\begin{proof}
+The mean is $O(1/n)$ by Lemma~\ref{lem:mean}. Apply Lemma~\ref{lem:chaos}. For a set $J$ of $j$ pairs, $\E d_JA_{\mathfrak P}$ is $n^{-r}$ times a sum over the maps $\iota$ whose image contains $J$ of the expectation of the product over the remaining image pairs. This expectation is $O(1/n)$ if some pair remains and $1$ otherwise. The set $J$ is the image of a selection of $j$ edges of $\mathfrak P$ using $b'$ free vertices; this fixes their images up to a bounded number of choices, leaving $O(n^{r-b'})$ maps. So $|\E d_JA_{\mathfrak P}|\le Cn^{-b'-1}$, or $Cn^{-r}$ for the full selection, and there are $O(n^{b'})$ such $J$. The contribution to the bound is $O(n^{-1-b'/2})$, or $O(n^{-r/2})$ for the full selection. Every edge uses at least one free vertex in the rooted case and two without roots, so $b'\ge\gamma_0$.
+\end{proof}
+
+\paragraph{Products of averages.} We multiply a bounded number of averages with the same roots and sum over the root pair. We split the sum according to which free vertices of different factors are placed at the same vertex of $[n]$; each such identification costs a factor $1/n$ in the normalization. After identifications, squared variables are reduced with $X_e^2=q+(1-2p)X_e$. The result is a bounded combination of averages of merged patterns, in which some vertices may no longer lie on an edge; such a vertex contributes only a bounded deterministic factor after summation. We call the vertices that lie on an edge \emph{active}. Summing a rooted average over the root pair and dividing by $N$ gives an unrooted average in which the roots become free vertices, active or not. All of this applies equally to disconnected patterns.
+
+\subsection{The local field}
+For $e=ij$ define
+\[
+ R_e=\sum_{g\sim e}X_g,\qquad B_e=\sum_{z\ne i,j}X_{iz}X_{jz},\qquad F_e=J_e-\logit p,\qquad \delta^*_e=\pi_e-p .
+\]
+By Lemma~\ref{lem:patterns}, $R_e$ and $B_e$ are $O_s(\sqrt n)$.
+
+\begin{lemma}[Field expansion]\label{lem:field}
+The field $F_e$ is a deterministic number $\kappa=O(1/n)$ plus a linear combination, with bounded deterministic coefficients, of finitely many averages of patterns rooted at the endpoints of $e$; a pattern with $r$ free vertices appears with weight $O(1)$ in front of $A_{\mathfrak P}$. Moreover
+\begin{equation}\label{eq:field}
+ \delta^*_e=\frac{a_*}{n}R_e+\frac{\gamma_n}{n}B_e+O_s(n^{-1}),\qquad F_e=O_s(n^{-1/2}),
+\end{equation}
+where
+\[
+ \gamma_n=6q\sum_{i}\beta_it_i\,\frac{\ff{(n-3)}{v_i-3}}{n^{v_i-3}}\,p^{e_i-3}=\gamma+O(1/n).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $J_e=\sum_i\beta_in^{2-v_i}\sum_\iota\prod_g(p+X_g)$, the inner sum over injective maps $\iota$ of $H_i$ whose image contains $e$, and the product over the other image pairs. Expand the products and group the terms by the configuration of the chosen pairs relative to the endpoints of $e$. The empty choice gives $2\Phi(p)+O(1/n)$, and $2\Phi(p)-\logit p=2\Phi(p)-2\Phi(\rho)-(\logit p-\logit\rho)=O(1/n)$. A configuration with $r$ free vertices has, for each placement of them, $O(n^{v_i-2-r})$ completions, so its total weight is $O(n^{-r})$, which is the normalization of $A_{\mathfrak P}$.
+
+With one free vertex $z$ there are two configurations: a single pair $iz$ or $jz$, and the path $iz,jz$, which closes a triangle with $e$. A single adjacent pair arises from maps sending an ordered pair of adjacent edges of $H_i$ onto $(e,iz)$, so its coefficient is
+\[
+ \sum_i\beta_in^{2-v_i}\,2w_i\ff{(n-3)}{v_i-3}p^{e_i-2}=\frac{2\Psi(p)}{n}+O(n^{-2}).
+\]
+The path arises from maps sending a triangle of $H_i$ onto the triangle $\{e,iz,jz\}$, in $6t_i$ ways, so its coefficient is $\gamma_n/(qn)$. The single pairs add up to $R_e$ and the paths to $B_e$. All configurations with $r\ge2$ free vertices are $O_s(1/n)$ by Lemma~\ref{lem:patterns}. Hence $F_e=O_s(n^{-1/2})$, and Taylor's formula $\sigma(\logit p+x)=p+qx+O(x^2)$ gives~\eqref{eq:field}.
+\end{proof}
+
+The term $\gamma_nB_e/n$ is of the same order $n^{-1/2}$ as $a_*R_e/n$ and cannot be absorbed into the error. For $f=ij$ put $T_f=B_f/n$.
+
+\begin{lemma}[Two regressions]\label{lem:regression}
+For every pair $f$,
+\begin{equation}\label{eq:localL}
+ LX_f=-X_f+\delta^*_f,\qquad LT_f=-2T_f+O_s(n^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The generator acts on a multilinear monomial by replacing one factor $X_g$ at a time with $\delta^*_g-X_g$. This gives the first identity, and $LT_f=-2T_f+n^{-1}\sum_z(\delta^*_{iz}X_{jz}+X_{iz}\delta^*_{jz})$. Insert~\eqref{eq:field}. The error term contributes $O_s(n^{-1})$. In the double sums coming from $R_{iz}$ and $B_{iz}$, a summation vertex equal to $j$ produces a factor $X_{jz}^2$ and costs $O(1/n)$ by counting, and the pair $ij$ itself, which occurs in $R_{iz}$, contributes $X_{ij}\cdot n^{-2}\sum_zX_{jz}=O_s(n^{-3/2})$. The remaining terms are averages of patterns rooted at $i,j$ with two free vertices, which are $O_s(n^{-1})$ by Lemma~\ref{lem:patterns}.
+\end{proof}
+
+\subsection{Products on four or more vertices}
+
+\begin{lemma}\label{lem:four}
+If a nonempty finite set $F$ of distinct pairs spans at least four vertices, then $\E\prod_{e\in F}X_e=O(n^{-2})$.
+\end{lemma}
+
+\begin{proof}
+Fix $e=ij\in F$. Let $G$ be the average of $\prod_{g\in F\setminus e}X_g$ over all injective placements of the vertices of $F$ other than $i,j$ into $[n]\setminus\{i,j\}$, normalized to a probability average. There are $r\ge2$ such vertices and each lies on a pair of $F\setminus e$, so $\norm G_2=O(1/n)$ by Lemma~\ref{lem:patterns}. By exchangeability of $\mu$ under vertex permutations, $\E\prod_FX=\E[X_eG]$. We show that $z_f:=\E[X_fG]$ is $O(n^{-2})$ for every pair $f$.
+
+First, for every pair $f$,
+\begin{equation}\label{eq:twoforcings}
+ |\E[(-LX_f)G]|+|\E[(-LT_f)G]|=O(n^{-2}).
+\end{equation}
+We use that $\E[q_gP_0]=O(1/n)$ for every fixed nonempty product $P_0$ of distinct centred variables not involving $g$: indeed $\E P_0=O(1/n)$, and $\Cov(q_g,P_0)=O(1/n)$ by Lemma~\ref{lem:cov}, since the oscillations of $q_g$ are $O(1/n)$ and $O(1/n^2)$ by Lemma~\ref{lem:influence} and the columns of $R$ have bounded sums. By~\eqref{eq:dirichlet}, $\E[(-LX_f)G]=\E[q_f\,d_fG]$. The difference $d_fG$ averages the remaining product over the placements whose image contains $f$. This forces a placement of one free vertex, at relative cost $O(1/n)$, or of two, at cost $O(n^{-2})$. When one is forced, at least one factor remains, so the expectation is $O(1/n)\cdot O(1/n)$.
+
+For the second term, $d_gT_f=X_l/n$ if $g\sim f$, where $l$ completes the triangle on $f$ and $g$, and $d_gT_f=0$ otherwise. So $\E[(-LT_f)G]=n^{-1}\sum_{g\sim f}\E[q_gX_l\,d_gG]$. Forcing $g$ costs $O(1/n)$. If $l$ is one of the remaining factors, reduce $X_l^2$. Every term that is not constant gains $O(1/n)$ in expectation. A constant arises only if $F\setminus e$ consists of the preimages of $g$ and $l$ and both are forced, which fixes all $r\ge2$ free vertices and has relative cost $O(n^{-2})$. Each of the $2(n-2)$ terms is therefore $O(n^{-2})$, and the prefactor $1/n$ gives~\eqref{eq:twoforcings}.
+
+By~\eqref{eq:localL} and Cauchy--Schwarz,
+\[
+ \E[T_fG]=\tfrac12\E[(-LT_f)G]+O(\norm{G}_2/n)=O(n^{-2}).
+\]
+By~\eqref{eq:localL} again, $\E[X_fG]=\E[\delta^*_fG]+\E[(-LX_f)G]$. Substituting~\eqref{eq:field} and using Cauchy--Schwarz for the error term,
+\[
+ z_f=\frac{a_*}{n}\sum_{g\sim f}z_g+O(n^{-2})
+\]
+uniformly in $f$. Since $2|a_*|\le\alpha<1$, taking the maximum over $f$ gives $\max_f|z_f|=O(n^{-2})$.
+\end{proof}
+
+Consequently, an unrooted average of a pattern with at least four active vertices is $O_s(n^{-2})$, including its mean. An unrooted average with two or three active vertices has mean $O(1/n)$ and is $O_s(1/n)$ after centring.
+
+\subsection{Drift identities}
+Let $S=\sum_eX_e$, $U=\sum_{\{e,f\}:e\sim f}X_eX_f$ and $T=\sum X_eX_fX_g$, the last sum over the triangles $\{e,f,g\}$ of $K_n$. By Lemmas~\ref{lem:mean}, \ref{lem:patterns} and~\ref{lem:four}, $S=O_s(n)$, $U,T=O_s(n^2)$ and $\ct U,\ct T=O_s(n^{3/2})$. Counting common neighbours gives $A_1^2=2(n-2)I+(n-2)A_1+4A_2$, and with $\sum_eX_e^2=Nq+(1-2p)S$,
+\begin{equation}\label{eq:r2}
+ \sum_eR_e^2=(2n-8)\sum_eX_e^2+(2n-12)U+4S^2=2n(Nq+U)+O_s(n^2).
+\end{equation}
+
+\begin{lemma}[Drifts]\label{lem:drifts}
+There are bounded deterministic numbers $\lambda_U,\lambda_T$ such that
+\begin{align}
+ LU&=-2(1-a_*)U+2a_*Nq+O_s(n),\label{eq:udrift}\\
+ LT&=-3T+3\E T+O_s(n),\label{eq:tdrift}
+\end{align}
+and, for $p=\rho$,
+\begin{equation}\label{eq:mdrift}
+ LM=-d\,(M-\E M)+\frac{\lambda_U}{n}\ct U+\frac{\lambda_T}{n}\ct T+O_s(1).
+\end{equation}
+In particular, with $U_*=Nq(\tau-1)=2Nq^2\Psi(p)\tau$,
+\begin{equation}\label{eq:ustar}
+ \E U=U_*+O(n),\qquad U-U_*=O_s(n^{3/2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The two-star drift.} As in the proof of Lemma~\ref{lem:regression}, $LU=-2U+\sum_eR_e\delta^*_e$. We show
+\begin{equation}\label{eq:signed}
+ \sum_eR_e\delta^*_e=\frac{a_*}{n}\sum_eR_e^2+O_s(n),
+\end{equation}
+which together with~\eqref{eq:r2} gives~\eqref{eq:udrift}. Expand $\delta^*_e=qF_e+\frac12q(1-2p)F_e^2+O(|F_e|^3)$. The cubic remainder times $R_e$ is $O_s(n^{-1})$ for each pair, $O_s(n)$ in total. Write $\sum_eR_e(\cdot)=Nn\cdot N^{-1}\sum_e(R_e/n)(\cdot)$; it suffices to show that the averages of the remaining terms are $O_s(n^{-2})$.
+
+In the linear term keep the single-adjacent-pair part of $F_e$; with its exact coefficient it gives $(a_*/n)\sum_eR_e^2$ up to $O(n^{-2})\sum_eR_e^2=O_s(n)$. The constant $\kappa$ gives $q\kappa\sum_eR_e=2(n-2)q\kappa S=O_s(n)$. For every other pattern of the field, consider the product of $R_e/n=n^{-1}\sum_w(X_{iw}+X_{jw})$ with it. If $w$ is a new vertex, the product has at least four active vertices: for a single disjoint pair these are its two endpoints, $w$ and a root; for the closing path both roots, $z$ and $w$; for patterns with $r\ge2$ free vertices, these, $w$ and a root. Its average over $e$ is $O_s(n^{-2})$ by Lemma~\ref{lem:four}. If $w$ coincides with a free vertex of the pattern, the normalization loses $1/n$, and after reduction the merged pattern is not constant unless the pattern was a single adjacent pair, which we kept. A nonconstant average is $O_s(1/n)$, so these terms are $O_s(n^{-2})$ as well.
+
+In the quadratic term, if one factor $F_e$ contributes $\kappa$, the term is at most $O(1/n)\cdot O_s(n^{-1/2})\cdot O_s(n^{-1/2})$ after the normalization. Otherwise there are three nonempty patterns, $R_e/n$ and two from the field. With all free vertices distinct there are at least three free vertices and an active root, so four active vertices. If exactly two of the patterns share a vertex, the third keeps a pair through a new vertex, so the reduced average is not constant and is $O_s(1/n)$, and the identification costs $1/n$. Two or more identifications cost $O(n^{-2})$ outright. This proves~\eqref{eq:signed}. Taking expectations in~\eqref{eq:udrift}, $\E LU=0$ gives $\E U=a_*Nq/(1-a_*)+O(n)=U_*+O(n)$, and $\ct U=O_s(n^{3/2})$ gives~\eqref{eq:ustar}.
+
+\emph{The triangle drift.} Similarly $LT=-3T+\sum_eB_e\delta^*_e$. Here the remainder after the linear Taylor term, times $B_e$, would be too large, so we keep the quadratic term; the cubic remainder is $O_s(n)$ in total. In the averages of $(B_e/n)$ times one or two field patterns, $B_e/n$ makes both roots and its free vertex active. A new nonconstant field pattern adds an active vertex, giving four. An identification or a field constant costs $1/n$, and the centred merged average is $O_s(1/n)$. Hence $\sum_eB_e\delta^*_e-\E\sum_eB_e\delta^*_e=O_s(n)$, and $\E LT=0$ gives~\eqref{eq:tdrift}.
+
+\emph{The edge drift.} Here $LM=-S+\sum_e\delta^*_e$. Expand $\delta^*_e$ to third order in $F_e$; the remainder is $O_s(n^{-2})$ per pair and $O_s(1)$ in total. Now the normalizing factor is only $N$, so after centring we need averages of size $O_s(n^{-2})$. Identifications and field constants give centred averages of order $n^{-1}\cdot n^{-1}$, and products with at least four active vertices are $O_s(n^{-2})$. What remains, without identifications or constants, are products whose active vertices number two or three: a single pair, a two-star or a triangle. The single pairs give a multiple of $S$. Its coefficient is found by setting all $X_f$ equal to a variable $x$ and taking the coefficient of $x$ in $N^{-1}\sum_e\delta^*_e$, which is $q$ times the derivative at $x=0$ of $\sum_i\beta_in^{2-v_i}2e_i\ff{(n-2)}{v_i-2}(p+x)^{e_i-1}$, that is, $2q\Phi'(p)+O(1/n)$. At $p=\rho$ this is $\varphi'(\rho)+O(1/n)$, and $O(1/n)\ct S=O_s(1)$. The two-star and triangle terms are multiples $h_2\ct U$ and $h_3\ct T$, where $h_2$ and $h_3$ are the total coefficients of a fixed two-star and a fixed triangle. A fixed two-star receives coefficient $O(1/n)$ from its closing pair, $O(n^{-2})$ from each of the $O(n)$ pairs meeting it in one vertex, and $O(n^{-3})$ from each of the $O(n^2)$ pairs disjoint from it, so $h_2=O(1/n)$; likewise $h_3=O(1/n)$. Put $\lambda_U=nh_2$ and $\lambda_T=nh_3$. Since $\ct S=M-\E M$, this proves~\eqref{eq:mdrift}.
+\end{proof}
+
+\section{The edge count}\label{sec:edges}
+
+In this section $p=\rho$, so $q=q_\rho$, and $X_e=Y_e-\rho$.
+
+\subsection{Move probabilities}
+Let $Q_+=N^{-1}\sum_e(1-Y_e)\pi_e$ and $Q_-=N^{-1}\sum_eY_e(1-\pi_e)$ be the probabilities that one Glauber step increases or decreases $M$, and $Q_{++}$, $Q_{--}$ the probabilities that the next two steps both increase, or both decrease, $M$. By stationarity $\E Q_+=\E Q_-=:q_1$, and conditioning on the other coordinates gives $q_1=\E q_e=\widetilde p(1-\widetilde p)-\Var\pi_e=q+O(1/n)$. Changing one coordinate $g$ changes $Q_\pm$ by at most $(1+\sum_eC_{eg})/N\le(1+\alpha)/N$, so Lemma~\ref{lem:lp} gives
+\begin{equation}\label{eq:qpm}
+ Q_\pm-q_1=O_s(n^{-1}),\qquad |Q_{\pm\pm}-Q_\pm^2|\le(1+\alpha)/N,
+\end{equation}
+the second because after one increase the next increase probability differs from $Q_+$ by at most $(1+\alpha)/N$.
+
+\subsection{Smoothness of the law of the edge count}\label{sec:smooth}
+For $h\colon\mathbb Z\to\mathbb R$ write $\Delta h(i)=h(i+1)-h(i)$, and let $\norm h_\infty\le1$. Let $Y'$ be one Glauber step from $Y$. Reversibility gives $\E[\phi(Y,Y')]=\E[\phi(Y',Y)]$ for every $\phi$, and applied to
+\[
+ \phi(y,y')=h(M(y'))\,\ind\{M(y')=M(y)+1\}
+\]
+it gives
+\[
+ \E[Q_+\,\Delta h(M)]=\E[(Q_--Q_+)\,h(M)].
+\]
+Replacing $Q_+$ by $q_1$ on the left costs $O(1/n)$ by~\eqref{eq:qpm}, and the right side is $O(1/n)$. With $h=\ind\{\cdot\le i\}$ this gives
+\begin{equation}\label{eq:atom}
+ \sup_i\Prb(M=i)=O(1/n).
+\end{equation}
+For two steps $Y\to Y'\to Y''$, reversibility and the Markov property at the middle state give $\E[Q_{++}h(M+2)]=\E[Q_{--}h(M)]$ and $\E[Q_{++}h(M+1)]=\E[Q_-Q_+h(M)]$: on the event of two increases, the middle state is preceded by a decrease of the reversed chain and followed by an increase, and these are conditionally independent given it. Hence
+\[
+ \E[Q_{++}\,\Delta^2h(M)]=\E\big[(Q_{--}-2Q_-Q_++Q_{++})\,h(M)\big]=\E[(Q_+-Q_-)^2h(M)]+O(n^{-2})=O(n^{-2})
+\]
+by~\eqref{eq:qpm}, and we may replace $Q_{++}$ by $Q_+^2$ at the same cost. To remove the weight, put $b_0=Q_+-q_1$ and $g=\Delta h$. Applying reversibility to $b_0(Y)g(M(Y'))\ind\{M(Y')=M(Y)+1\}$, and using that $b_0$ changes by $O(1/N)$ in one step,
+\[
+ \E[Q_+b_0\,\Delta g(M)]=\E[(Q_--Q_+)b_0\,g(M)]+O(n^{-2})=O(n^{-2})
+\]
+by Cauchy--Schwarz. Since $q_1^2=Q_+^2-2Q_+b_0+b_0^2$ and $\E b_0^2=O(n^{-2})$, we get $q_1^2\,\E[\Delta^2h(M)]=O(n^{-2})$ uniformly in $h$. Choosing $h$ equal to the signs of the second differences of the point probabilities gives
+\begin{equation}\label{eq:smooth}
+ \mathcal S(M):=\sum_i\big|\Prb(M=i+2)-2\Prb(M=i+1)+\Prb(M=i)\big|=O(n^{-2}).
+\end{equation}
+
+\subsection{The Stein equation}
+For $h$ one-Lipschitz, or $h=\ind\{\cdot\le t\}$, let $h_0=h-\E h(Z)$ and
+\[
+ f(x)=e^{x^2/2}\int_{-\infty}^xh_0(y)e^{-y^2/2}\,dy,\qquad f'(x)=xf(x)+h_0(x).
+\]
+Then $f$ and $f'$ are bounded by absolute constants, and for Lipschitz $h$ the derivative $f'$ is Lipschitz with an absolute constant \cite[Chapter~2]{CGS11}. Consequently, for $|u|\le1$,
+\begin{equation}\label{eq:steinreg}
+ |f(x+u)-f(x)-uf'(x)|\le C|u|\big((1+|x|)|u|+\ind\{|x-t|\le|u|\}\big),
+\end{equation}
+where the indicator is present only for $h=\ind\{\cdot\le t\}$.
+
+\subsection{Proof of Theorem~\ref{th:edges}}
+Part~(a) is Lemma~\ref{lem:mean}. For~(b) define the corrected observable
+\[
+ V=M+\frac{\lambda_U}{2(1-a_*)n}\,U+\frac{\lambda_T}{3n}\,T .
+\]
+By Lemma~\ref{lem:drifts}, $-LV=d\,(M-\mu)+O_s(1)$. Moreover $d_eU=R_e$ and $d_eT=B_e$, so $d_eV=1+O_s(n^{-1/2})$ and $|d_eV|\le C$. We claim
+\begin{equation}\label{eq:noise}
+ \sum_eq_e\,d_eV=Nq+O_s(n).
+\end{equation}
+Indeed $\E\sum_e(q_e-q)=O(n)$, and $\sum_eq_e$ changes by $O(1)$ when one coordinate changes, so it is $\E\sum_eq_e+O_s(n)$ by Lemma~\ref{lem:lp}. Next $\sum_eR_e=2(n-2)S$ and $\sum_eB_e=U$, so $q\sum_e(d_eV-1)=O_s(n)$, and $\sum_e(q_e-q)(d_eV-1)=O_s(n)$ by H\"older, since $q_e-q=O_s(n^{-1/2})$ by~\eqref{eq:field}.
+
+Pairing $-LV$ with $M-\mu$ in~\eqref{eq:dirichlet} gives $d\Var M+O(\norm{M-\mu}_2)=\sum_e\E[q_e\,d_eV]=Nq+O(n)$. Since $\norm{M-\mu}_2=O(n)$ by~\eqref{eq:poincare}, $\Var M=v+O(n)$.
+
+Let $Z_0=(M-\mu)/\sqrt v$ and let $f$ solve the Stein equation for a test $h$. By~\eqref{eq:dirichlet} applied to $-LV$ and $f(Z_0)$,
+\[
+ \E[Z_0f(Z_0)]=\frac{1}{d\sqrt v}\sum_e\E\big[q_e\,d_eV\,d_ef(Z_0)\big]+O(n^{-1}).
+\]
+The two values of $Z_0$ in $d_ef(Z_0)$ differ by $v^{-1/2}$, and $Z_0$ is one of them. By~\eqref{eq:steinreg}, the variance bound and~\eqref{eq:atom} (at most three atoms of $M$ lie within distance one of the jump), $\E|d_ef(Z_0)-v^{-1/2}f'(Z_0)|=O(n^{-2})$, which contributes $O(n^{-1})$ in total. Then~\eqref{eq:noise} gives $\E[Z_0f(Z_0)]=\E f'(Z_0)+O(n^{-1})$, since $Nq/(dv)=1$. The Stein equation turns this into the bounds on $d_K$ and $d_W$ in~(b).
+
+For~(c), the distribution function of $G$ at an integer $i$ is that of $\mu+\sqrt vZ$ at $i+\frac12$, so $d_K(M,G)=O(1/n)$ by~(b). If $g$ is the density of $\mu+\sqrt vZ$, each second difference of the point probabilities of $G$ is a double integral of $g''$ over cells of width one, so $\mathcal S(G)\le\int|g''|=O(v^{-1})=O(n^{-2})$. For two laws on $\mathbb Z$ let $u_i$ be the difference of their point probabilities and $B_*$ the sum of their smoothness quantities $\mathcal S$. Telescoping gives $|u_{i+1}-u_i|\le B_*$, and averaging over $l$ consecutive integers gives
+\[
+ \sup_i|u_i|\le\frac{2d_K}{l}+(l-1)B_* .
+\]
+With $l=\lceil\sqrt n\rceil$, \eqref{eq:smooth} and $d_K(M,G)=O(1/n)$ give~(c). Finally $\mu=N\rho+O(n)$ by~(a) and $v\ge Nq_\rho/(1+\alpha)$, so $\Prb(G=m)\ge2c_K/n$ when $|m-N\rho|\le Kn$, and~(c) gives the lower bound for large $n$. \qed
+
+The averaging inequality is an elementary discrete version of the smoothing arguments used for local limit theorems, as in R\"ollin and Ross \cite{RR15}; with the rate $n^{-1}$ of~(b) and the smoothness~\eqref{eq:smooth} it gives the rate $n^{-3/2}$ directly.
+
+\subsection{Proof of Proposition~\ref{prop:constants}}
+By exchangeability, $\E U=N(n-2)\big(c_1+(\widetilde p-\rho)^2\big)$ and
+\[
+ \frac{\Var M}{N}=\widetilde p(1-\widetilde p)+2(n-2)c_1+\tbinom{n-2}2c_2 .
+\]
+Comparing with~\eqref{eq:ustar}, Theorem~\ref{th:edges}(a) and $\Var M=Nq/d+O(n)$ gives~\eqref{eq:covlim}.
+
+For the mean we first refine Lemma~\ref{lem:mean}. Let $A_0=q(\tau-1)$ and $B_0=\gamma q^2$. By~\eqref{eq:covlim}, $\E X_eX_f=A_0/n+O(n^{-2})$ for $e\sim f$. Next, \eqref{eq:r2} and~\eqref{eq:ustar} give $\E R_e^2=2nq\tau+O(1)$. In $\E B_e^2$ and $\E R_eB_e$, terms with two different outside vertices are $O(n^{-2})$ each by Lemma~\ref{lem:four}, and terms with the same outside vertex reduce to a constant plus square-free products of mean $O(1/n)$; the constant is $q^2$ for the square of a path and $0$ for a pair times a path. So $\E B_e^2=nq^2+O(1)$ and $\E R_eB_e=O(1)$. Since $B_e$ does not depend on $Y_e$, for a triangle $\{e,f,g\}$
+\[
+ (n-2)\,\E X_eX_fX_g=\E[X_eB_e]=\E[\delta^*_eB_e]=\gamma q^2+O(n^{-1/2})
+\]
+by~\eqref{eq:field}. Expanding $Y_F=\prod_{e\in F}(\rho+X_e)$ for a fixed set $F$ of $r$ pairs with $w_F$ two-stars and $t_F$ triangles, and using Lemma~\ref{lem:four} for all other products,
+\[
+ \E Y_F=\rho^r+r\rho^{r-1}(\widetilde p-\rho)+\frac{w_FA_0\rho^{r-2}+t_FB_0\rho^{r-3}}{n}+O(n^{-3/2}).
+\]
+Summing over the images through $e$, with $\ff{(n-2)}{v-2}/n^{v-2}=1-(\binom v2-1)/n+O(n^{-2})$, and noting that each two-star of $H_i$ avoids $e_i-2$ of the edges of $H_i$ that can be sent onto $e$, and each triangle avoids $e_i-3$,
+\[
+ \E F_e=2\Phi'(\rho)(\widetilde p-\rho)+L_0/n+O(n^{-3/2}).
+\]
+Squaring~\eqref{eq:field} and using the second moments above, $q^2\E F_e^2=(2a_*^2q\tau+\gamma^2q^2)/n+O(n^{-3/2})$. Taking expectations in $\pi_e=\rho+qF_e+\frac12q(1-2\rho)F_e^2+O(|F_e|^3)$, with $\E|F_e|^3=O(n^{-3/2})$ and $2q\Phi'(\rho)=\varphi'(\rho)$, gives
+\[
+ \widetilde p-\rho=\varphi'(\rho)(\widetilde p-\rho)+\frac{qL_0}{n}+\frac{(1-2\rho)(2a_*^2\tau+\gamma^2q)}{2n}+O(n^{-3/2}),
+\]
+which is~\eqref{eq:meanlim}. \qed
+
+\begin{remark}\label{rem:qvar}
+The same expansions give the fluctuations of the move probabilities: with $h=\varphi'(\rho)$, $k_+=(1-\rho)h-\rho$ and $k_-=(1-\rho)-\rho h$,
+\[
+ n^2\Var Q_\pm=\frac{2qk_\pm^2}{d}+O(n^{-1/2}).
+\]
+Indeed $\sum_e\ct{(\delta^*_e)}=h(M-\mu)+O_s(\sqrt n)$ by the proof of~\eqref{eq:mdrift}, and $\sum_e\ct{(X_e\delta^*_e)}=O_s(\sqrt n)$ because, without identifications or constants, the factor $X_e$ activates both roots and the field pattern adds an active vertex. Expanding $(1-Y_e)\pi_e$ and $Y_e(1-\pi_e)$ gives $N(Q_\pm-q_1)=k_\pm(M-\mu)+O_s(\sqrt n)$. We use this only in Appendix~\ref{app:numerics}.
+\end{remark}
+
+\section{The conditional theorem}\label{sec:swap}
+
+Fix $K>0$ and an integer $m$ with $|m-N\rho|\le Kn$. From now on $p=m/N$, so that $|p-\rho|\le2K/(n-1)$ and Section~\ref{sec:patterns} applies, and $X_e=Y_e-p$. Write $\Prb_m$ and $\E_m$ for the law $\mu(\cdot\mid M=m)$ and its expectation.
+
+\paragraph{Transfer.} If $F=O_s(n^{b})$ under $\mu$, then for every $r\ge1$ and $\eps>0$,
+\begin{equation}\label{eq:transfer}
+ \norm F_{L^r(\Prb_m)}\le\norm F_s\,\Prb(M=m)^{-1/s}=O_{r,\eps}(n^{b+\eps}),
+\end{equation}
+by H\"older's inequality and Theorem~\ref{th:edges}, choosing $s\ge r$ with $1/s<\eps$. We prove all estimates under $\mu$ and pay this loss once.
+
+\subsection{An exchangeable pair on the slice}
+From a graph $y$ choose an ordered pair $(e,f)$ uniformly from $E_n\times E_n$. If $y_e=1$ and $y_f=0$, move to $y'=y-e+f$ (delete $e$, insert $f$) with probability $(1-\pi_e(y))\,\pi_f(y^{e0})$; otherwise stay at $y$. This is a heat-bath step down at $e$ followed by a heat-bath step up at $f$, in which every other outcome is replaced by staying. The kernel preserves $M$. For a move $y\to y'$ let $z=y^{e0}=y'^{f0}$ be the common intermediate graph. Its stationary flow is
+\[
+ \mu(y)\,\frac{1-\pi_e(y)}{N^2}\,\pi_f(z)=\frac{1}{N^2}\,\frac{\mu(y)\mu(z)\mu(y')}{(\mu(y)+\mu(z))(\mu(y')+\mu(z))},
+\]
+which is symmetric in $y$ and $y'$. So the kernel is reversible for $\mu$ and for every $\Prb_m$, and if $Y\sim\Prb_m$ and $Y'$ is one step from $Y$, the pair $(Y,Y')$ is exchangeable. No mixing bound on the slice is needed.
+
+At an accepted move, $U$ changes by
+\[
+ \Delta U=R_f-R_e-\ind\{e\sim f\},
+\]
+with $R$ evaluated at $y$, because $U=\frac12X^TA_1X$. Let $a_e=Y_e(1-\pi_e)$ and $b_e=(1-Y_e)\pi_e$, and write $\langle x\rangle=N^{-1}\sum_ex_e$, so that $\langle a\rangle=Q_-$ and $\langle b\rangle=Q_+$. Replacing the acceptance probability by $a_eb_f$ costs at most $C_{fe}$, whose average over $(e,f)$ is at most $\alpha/N$, and the indicator $\ind\{e\sim f\}$ has average $O(1/n)$. Since $|R_e|\le2n$, these two simplifications change the first two moments of $\Delta U$ by $O(1/n)$ and $O(1)$, deterministically.
+
+\begin{lemma}[Moments of the swap]\label{lem:swap}
+Let $\lambda=2q/(N\tau)$. As functions of the starting graph, under $\mu$,
+\begin{align}
+ \E[\Delta U\mid Y]&=-\lambda(U-U_*)+O_s(n^{-1}),\label{eq:swap1}\\
+ \E[(\Delta U)^2\mid Y]&=2\lambda s_n^2+O_s(\sqrt n),\label{eq:swap2}\\
+ \E[|\Delta U|^3\mid Y]&=O_s(n^{3/2}).\label{eq:swap3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:qpm}, $\langle a\rangle,\langle b\rangle=q+O_s(n^{-1})$. Moreover $\langle aR\rangle,\langle bR\rangle=O_s(1)$: replace $\pi_e$ by $p$, at cost $O_s(1)$ by~\eqref{eq:field}, and use $\sum_eY_eR_e=2U+2p(n-2)S$ and $\sum_eR_e=2(n-2)S$. Hence the first moment is
+\[
+ \langle a\rangle\langle bR\rangle-\langle b\rangle\langle aR\rangle+O(n^{-1})=q\,\langle(b-a)R\rangle+O_s(n^{-1})=\frac qN\,LU+O_s(n^{-1}),
+\]
+since $b_e-a_e=\pi_e-Y_e=\delta^*_e-X_e$ and $LU=\sum_e(\delta^*_e-X_e)R_e$. Now~\eqref{eq:udrift} gives~\eqref{eq:swap1}, because $2(1-a_*)U-2a_*Nq=2(1-a_*)(U-U_*)$.
+
+For the second moment, expanding $(R_f-R_e)^2$,
+\[
+ \langle a\rangle\langle bR^2\rangle+\langle b\rangle\langle aR^2\rangle-2\langle aR\rangle\langle bR\rangle+O(1)=q\,\langle(a+b)R^2\rangle+O_s(1).
+\]
+Replacing $\pi_e$ by $p$ in $a_e+b_e$ costs $O_s(\sqrt n)$ after multiplication by $R_e^2$, and leaves $2q+(1-2p)X_e$. We have $\langle XR^2\rangle=O_s(1)$: in $X_eR_e^2$, the terms whose two pairs have different outside vertices span four vertices together with $e$, so their average is $O_s(n^{-2})$ against $O(n^2)$ terms; terms with the same outside vertex number $O(n)$ and reduce to averages that are $O_s(n^{-1})$. Finally~\eqref{eq:r2} and~\eqref{eq:ustar} give $\langle R^2\rangle=2nq\tau+O_s(\sqrt n)$, so the second moment is $4nq^3\tau+O_s(\sqrt n)=2\lambda s_n^2+O_s(\sqrt n)$. The third moment is at most $C\langle1+|R|^3\rangle=O_s(n^{3/2})$.
+\end{proof}
+
+\subsection{An exchangeable-pair bound}
+The following form of Stein's method of exchangeable pairs \cite{Ste86,RR97,CGS11} suffices.
+
+\begin{lemma}\label{lem:stein}
+Let $(Y,Y')$ be exchangeable, $Z_1=\zeta(Y)$, $Z_1'=\zeta(Y')$, $J=Z_1'-Z_1$ and $\lambda>0$. For every one-Lipschitz $h$,
+\[
+ |\E h(Z_1)-\E h(Z)|\le C\Big(\lambda^{-1}\E\big|\E[J\mid Y]+\lambda Z_1\big|+\E\Big|1-\frac{\E[J^2\mid Y]}{2\lambda}\Big|+\lambda^{-1}\E|J|^3\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $f$ solve the Stein equation for $h$, so that $f$, $f'$ and $f''$ are bounded \cite[Chapter~2]{CGS11}. Antisymmetry gives $\E[J(f(Z_1')+f(Z_1))]=0$, hence, with $r=\E[J\mid Y]+\lambda Z_1$,
+\[
+ \E[Z_1f(Z_1)]=\frac{1}{2\lambda}\E\big[J(f(Z_1')-f(Z_1))\big]+\frac1\lambda\E[rf(Z_1)].
+\]
+Since $J(f(Z_1')-f(Z_1))=J^2f'(Z_1)+O(|J|^3)$, we obtain
+\[
+ \E[f'(Z_1)-Z_1f(Z_1)]=\E\Big[f'(Z_1)\Big(1-\frac{\E[J^2\mid Y]}{2\lambda}\Big)\Big]-\frac1\lambda\E[rf(Z_1)]+O\big(\lambda^{-1}\E|J|^3\big).
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:cclt}}
+On the slice $S=0$, so $W=N(n-2)p^2+2p(n-2)S+U=N(n-2)p^2+U$ and
+\[
+ Z_1:=\frac{W-m_n}{s_n}=\frac{U-U_*}{s_n},\qquad J=\frac{\Delta U}{s_n}.
+\]
+Apply Lemma~\ref{lem:stein} under $\Prb_m$ with $\lambda=2q/(N\tau)\asymp n^{-2}$ and $s_n\asymp n^{3/2}$. By Lemma~\ref{lem:swap} and~\eqref{eq:transfer}, the three terms are $n^2\cdot n^{-1+\eps}/n^{3/2}$, $n^{1/2+\eps}/(\lambda s_n^2)$ and $n^2\cdot n^{3/2+\eps}/n^{9/2}$, that is, $O_\eps(n^{-1/2+\eps})$, $O_\eps(n^{-1/2+\eps})$ and $O_\eps(n^{-1+\eps})$, since $\lambda s_n^2=2nq^3\tau$. The constants depend only on $\cK$, $K$ and $\eps$. \qed
+
+\subsection{Proofs of the corollaries}
+
+\begin{proof}[Proof of Corollary~\ref{cor:degree}]
+Since $\sum_jd_j^2=2M+2W$, on the slice $s^2=2(W+m)/n-4m^2/n^2$. Using $2N/n=n-1$ and $U_*=Nq(\tau-1)$,
+\[
+ \frac{2(m_n+m)}{n}-\frac{4m^2}{n^2}=(n-1)\big[(n-2)p^2+q(\tau-1)+p-(n-1)p^2\big]=(n-1)q\tau,
+\]
+and $2s_n/n=q\tau\sqrt{2(n-1)}$. This gives the identity, and the conditional statement follows from Theorem~\ref{th:cclt}, since $\sqrt{n-1}\,(s^2/((n-1)q)-\tau)=\sqrt2\,\tau Z_1$.
+
+Unconditionally, $\Prb(|M-N\rho|>Kn)\to0$ as $K\to\infty$, uniformly in $n$, by Theorem~\ref{th:edges}. On the window $\hat q=q$, $\tau(p)-\tau(\rho)=O_K(1/n)$ and $\sqrt n/\sqrt{n-1}=1+O(1/n)$, so averaging the conditional statement over $m$ gives the limit in law. For the estimator note that $\Psi(p)=g(\tau(p))$ with $g(x)=(1-1/x)/(2q)$, and $\widehat\Psi=g(s^2/((n-1)q))$ on the slice. Since $g'(\tau)=1/(2q\tau^2)$ and $s^2/((n-1)q)-\tau=O_P(n^{-1/2})$, the delta method gives the variance $2\tau^2/(4q^2\tau^4)$. On the event $s^2=0$, whose probability tends to zero, $\widehat\Psi$ can be defined arbitrarily.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:test}]
+Under the uniform law on the slice, $W$ is a sum of $L$ indicators of two-stars, each with mean $p_2$. Two two-stars coincide ($L$ ordered pairs), share exactly one pair ($N\delta(\delta-1)$ ordered pairs, since a two-star has two pairs and each lies in $\delta-1$ other two-stars), or share no pair; their unions have $2$, $3$ or $4$ pairs. This gives~\eqref{eq:nullvar}. With $p_j=p^j-\binom j2p^{j-1}(1-p)/N+O(N^{-2})$, the terms of order $Nn^2$ cancel, and
+\[
+ \Var_0W=Lp^2(1-p^2)+N\delta(\delta-1)p^3(1-p)-4Lp^3(1-p)(n-2)+O(n^2)=Lq^2+O(n^2),
+\]
+since $N\delta(\delta-1)=4L(n-2)-2L$. Hence $(\Var_0W)^{1/2}=\sqrt{Nn}\,q\,(1+\eta_n)$ with $\eta_n=O(1/n)$, and $\E_0W=N(n-2)p^2+O(n)$. Therefore
+\[
+ Z_W=\frac{s_nZ_1+U_*+O(n)}{\sqrt{Nn}\,q\,(1+\eta_n)}=\frac{\tau Z_1+\Delta_n}{1+\eta_n}+O(n^{-1/2}),
+\]
+because $U_*/(\sqrt{Nn}\,q)=(\tau-1)\sqrt{N/n}=\Delta_n$. Since $\E_m|Z_1|$ is bounded by Theorem~\ref{th:cclt} and $\Delta_n=O(\sqrt n)$, the remainder $R$ satisfies $\E_m|R|=O(n^{-1/2})$. For the power, compare distribution functions with ramps of width $n^{-1/4}$: the density of $\tau Z$ is bounded, so the error is $O(n^{-1/4}+n^{-1/2+\eps}n^{1/4}+n^{-1/2}n^{1/4})=o(1)$, uniformly in $z$ and $m$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:reduction}]
+By~\eqref{eq:affine}, on the slice the energy of the original model equals, up to a constant, the energy of the reduced model~\eqref{eq:reduced}, with the edge coefficient chosen so that $p=m/N$ is the fixed point of the reduced mean-field map. For large $n$ these reduced vectors lie, uniformly over the window, in a compact subset of $\cD$, since the condition $\alpha<1$ is open and does not involve the edge coefficient. Apply Theorem~\ref{th:cclt} to the reduced model, at its own fixed point $p$. Its $\Psi$ differs from that of the original model by $O(1/n)$ at $p$, since $2(m-2)/n^2=p+O(1/n)$, and the two-star contents are $w=1,3,3,2$ for $K_{1,2},K_3,K_{1,3},P_4$ and $w=1$ for $K_{1,2}\sqcup K_2$. This moves $m_n$ by $O(n)$ and $s_n$ by a factor $1+O(1/n)$, which costs $O(n^{-1/2})$ in Wasserstein distance.
+\end{proof}
+
+\section{Vanishing perturbations of a ferromagnetic model}\label{sec:vanishing}
+
+In this section $\beta=\beta^{(n)}\to\beta^0$ as in Theorem~\ref{th:vanishing}. We write $\widetilde O$ and $\widetilde O_s$ for $O$ and $O_s$ with an extra factor $(\log n)^{C}$, for a constant $C$ that may change from line to line. All constants depend on the sequence only through bounds that hold for large $n$.
+
+\paragraph{Fixed points.} The maps $\varphi$ of $\beta^{(n)}$ converge to $\varphi_0$ in $C^1[0,1]$. The function $\varphi_0(x)-x$ is positive at $0$, negative at $1$, vanishes only at $\rho_0$, and has derivative $\varphi_0'(\rho_0)-1<0$ there. Hence, for every small interval $I$ around $\rho_0$ and large $n$, $\varphi(x)-x$ has no zero outside $I$ and is strictly decreasing on $I$, so $\varphi$ has a unique fixed point $\rho_n\in I$, and $\rho_n\to\rho_0$.
+
+\paragraph{Envelopes.} Let $J^0_e$ be the local field of $\beta^0$ on the same vertex set, and $D^0_e=\sum_{f\ne e}d_fJ^0_e$. Uniformly in $y$,
+\[
+ |J_e-J_e^0|\le2\sum_i|\beta_i-\beta_i^0|\,e_i=o(1).
+\]
+Since $\beta_i^0\ge0$ for $i\ge2$, $J_e^0$ and $D_e^0\ge0$ are nondecreasing in $y$. For a graph $Y^x$ with independent edges of probability $x$,
+\[
+ \E J_e^0(Y^x)=2\Phi_0(x)+O(1/n),\qquad \E D_e^0(Y^x)=2\Phi_0'(x)+O(1/n).
+\] Changing one coordinate changes $J_e^0$ and $D_e^0$ by $O(1/n)$ or $O(1/n^2)$, so Lemma~\ref{lem:lp} for independent edges shows that, for every fixed tolerance and every $A$, they deviate from these means with probability $O(n^{-A})$, uniformly in $e$.
+
+For $\eta>0$ let $l_0=0$, $u_0=1$ and
+\[
+ l_{j+1}=\max\big(0,\varphi_0(l_j)-\eta\big),\qquad u_{j+1}=\min\big(1,\varphi_0(u_j)+\eta\big).
+\]
+Since $\varphi_0$ is nondecreasing, $(l_j)$ is nondecreasing and $(u_j)$ nonincreasing. For $\eta=0$ they converge to the unique fixed point $\rho_0$. So for every interval $I$ around $\rho_0$ there are $j_0$ and $\eta>0$ with $l_{j_0},u_{j_0}\in I$.
+
+\paragraph{A sandwich.} Drive all chains by the same sequence of uniform pairs and uniform thresholds. Epoch $j$ lasts $T=\lceil N\log^2n\rceil$ steps. During epoch $j$ we keep an old pair of bounding configurations, refreshed with the constant probabilities $l_j$ and $u_j$, and a new pair, started at the old pair and refreshed with $l_{j+1}$ and $u_{j+1}$. At the end of the epoch the new pair becomes the old one. Initially the old pair consists of the empty and the complete graph. If every coordinate is refreshed in every epoch, which fails with probability at most $N e^{-\log^2n}$ per epoch, then at each time, given the schedule of pairs, each old bounding configuration has independent coordinates with probability $l_j$ or $u_j$, because distinct coordinates were last refreshed with distinct uniforms.
+
+Call a time good if $J^0_e$ and $D_e^0$ at the two old configurations are within a small fixed tolerance of $2\Phi_0$ and $2\Phi_0'$ at $l_j$ and $u_j$, for every $e$. By the envelope estimates and a union bound, all times in the first $j_0+1$ epochs are good except on an event of probability $O(n^{-A})$. If a graph lies between the old pair at a good time, its updated coordinate has probability between $l_{j+1}$ and $u_{j+1}$, by monotonicity of $J^0$ and the uniform $o(1)$ error, provided the tolerance is small compared with $\eta$. By induction over the updates, any chain started between the bounds stays between the new pair, hence between the old pair. This sandwich uses only the monotonicity of the limiting field, not of the dynamics.
+
+\paragraph{Local contraction and a Poincar\'e inequality.} After $j_0$ epochs run one more epoch with the densities $l=l_{j_0}$ and $u=u_{j_0}$ kept fixed; since $l<\varphi_0(l)$ and $u>\varphi_0(u)$, the sandwich persists at good times. Let $\mathcal B$ be the box between the current bounds and $y^+$ its upper end. For $f$ and $y\in\mathcal B$, using $d_fJ^0_e=d_eJ^0_f\ge0$, monotonicity, and the proof of Lemma~\ref{lem:influence} for the coefficient differences,
+\[
+ \sum_{e\ne f}\sup_{y\in\mathcal B}|d_fJ_e(y)|\le D^0_f(y^+)+4\alpha(\beta-\beta^0)\le2\Phi_0'(\rho_0)+o_I(1)+o(1).
+\]
+All fields in the box are close to $2\Phi_0(\rho_0)=\logit\rho_0$, where $\sigma'=\rho_0(1-\rho_0)$. Choosing $I$ small and $n$ large, the total influence of one coordinate on the others is at most some $\theta<1$, because $2\rho_0(1-\rho_0)\Phi_0'(\rho_0)=\varphi_0'(\rho_0)<1$. As in Proposition~\ref{prop:poincare}, two coupled chains in the box then contract their expected Hamming distance by the factor $1-(1-\theta)/N$ per step at good times. On bad times we bound the distance by $N$. After the final epoch, a chain started anywhere and a stationary chain therefore disagree with probability $O(n^{-A})$, at time $t=(j_0+1)T=O(N\log^2n)$. Hence $\sup_y|P^tF(y)-\E F|=O(n^{-A})\norm F_\infty$.
+
+If $PF=\xi F$ with $\E F=0$, evaluating at a maximum point of $|F|$ gives $|\xi|^t\le\frac12$ for large $n$. Since $0\le\xi\le1$, we get $\frac12\le1-\xi^t\le t(1-\xi)$, and spectral expansion with~\eqref{eq:dirichlet} gives
+\begin{equation}\label{eq:poincarelog}
+ \Var F\le\frac{2t}{N}\sum_e\E\big[q_e(d_eF)^2\big]\le C\log^2n\sum_e\E\big[(d_eF)^2\big].
+\end{equation}
+Lemmas~\ref{lem:lp} and~\ref{lem:chaos} have fixed depth, so they hold with a factor $(\log n)^C$.
+
+\paragraph{Covariances and the mean.} Lemma~\ref{lem:cov} is no longer available, and we replace each of its uses. To factor $Y_e$ off a fixed product, average the other factors over the vertex permutations that fix the endpoints of $e$. By exchangeability this does not change the expectation, and the average $G$ does not depend on $y_e$. Its oscillations are $O(1/n)$ in pairs meeting $e$ and $O(1/n^2)$ otherwise, so $\Var G=\widetilde O(1/n)$ by~\eqref{eq:poincarelog}, and
+\[
+ |\Cov(Y_e,G)|=|\Cov(\pi_e,G)|\le\sqrt{\Var\pi_e\,\Var G}=\widetilde O(1/n).
+\]
+The same argument applies to $q_g$ in the proof of Lemma~\ref{lem:four}, since $q_g$ is invariant under the permutations fixing the endpoints of $g$ and has variance $\widetilde O(1/n)$. The sandwich applied to a stationary start shows $\widetilde p\to\rho_0$, and the proof of Lemma~\ref{lem:mean} gives $\widetilde p-\varphi(\widetilde p)=\widetilde O(1/n)$, hence $\widetilde p-\rho_n=\widetilde O(1/n)$ by local strict stability. Since all limiting coefficients are nonnegative and $2w_i\le e_i(e_i-1)$, the limit of $2|a_*|$ at $\rho_n$ is at most $\varphi_0'(\rho_0)<1$, so the contraction in the proof of Lemma~\ref{lem:four} remains strict. The other uses of Lemma~\ref{lem:influence} need only bounded column sums and the orders of individual influences. Consequently Section~\ref{sec:patterns}, with $p=\rho_n$, holds with $\widetilde O$ and $\widetilde O_s$ in place of $O$ and $O_s$.
+
+\paragraph{The mean without logarithms.} A logarithmic loss in $\widetilde p-\rho_n$ would move the centre of the edge count by more than a bounded number of standard deviations, so we remove it. Take $p=\rho_n$. By~\eqref{eq:ustar}, $\E U=O(n^2)$, so adjacent centred pairs have expectation $O(1/n)$ exactly, and $\E R_e^2=O(n)$ by~\eqref{eq:r2}. In $\E B_e^2$ the terms with one outside vertex give at most $n$, and those with two give products on four vertices of size $\widetilde O(n^{-2})$, so $\E B_e^2=O(n)$. The field expansion then gives $\norm{F_e}_2+\norm{\delta^*_e}_2=O(n^{-1/2})$, because the patterns with two free vertices are $\widetilde O(n^{-1})$ in $L^2$. For a triangle on $e$, $\E[X_eB_e]/(n-2)=\E[\delta^*_eB_e]/(n-2)=O(1/n)$. Thus every product of at least two distinct centred variables has expectation $O(1/n)$, and only single variables contribute to $\E J_e$ at order larger than $1/n$. Taylor's formula gives
+\[
+ \widetilde p-\rho_n=\big(\varphi'(\rho_n)+O(1/n)\big)(\widetilde p-\rho_n)+O(1/n),
+\]
+and since $\varphi'(\rho_n)\to\varphi_0'(\rho_0)<1$, $\widetilde p-\rho_n=O(1/n)$.
+
+\paragraph{Conclusion.} Section~\ref{sec:edges} now applies with factors $(\log n)^C$: $\Var M\asymp n^2$, the local error is $\widetilde O(n^{-3/2})=o(1/n)$, and the normal centre is within $O(n)$ of $N\rho_n$, so $\Prb(M=m)\ge c_K/n$ for $|m-N\rho_n|\le Kn$. Section~\ref{sec:swap} then applies, and the factors $(\log n)^C$ are absorbed in $n^{\eps}$. Uniformity over the window follows by contradiction: a sequence of windows on which the bound fails would give a single sequence of models, converging to $\beta^0$, that contradicts the estimates above. \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:reduced}]
+For each $m$ in the window choose the edge coefficient of the reduced model so that $p=m/N$ is its fixed point. The reduced vectors converge to the limiting reduced vector uniformly over the window, so Theorem~\ref{th:vanishing} applies to them, uniformly by the same contradiction argument, with $m$ at the centre of the window. As in the proof of Corollary~\ref{cor:reduction}, replacing the reduced $\Psi$ by the original one costs $O(n^{-1/2})$.
+\end{proof}
+
+\appendix
+\section{Exact enumeration and simulations}\label{app:numerics}
+
+The computations below were carried out with code written for this note; they check the constants and orders and do not enter the proofs. The code and data are in the folder \texttt{notes/limits-and-inference/mixedsigns} of the repository \url{https://github.com/janroxy/k-order-random-graph}. In that code the coefficients are attached to subgraph counts with the opposite sign convention: a coefficient $\beta^{\mathrm{code}}_H$ there equals $-|\mathrm{Aut}\,H|\,\beta_H$ here. In every design the edge coefficient is $\beta_1=\frac12\logit\rho-\sum_{i\ge2}\beta_ie_i\rho^{e_i-1}$, which makes $\rho$ the fixed point.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Design & $K_{1,2}$ & $K_3$ & $K_{1,3}$ & $P_4$ & $K_{1,2}\sqcup K_2$ & $2K_2$ & $3K_2$ & $\alpha$\\
+\midrule
+D1 & $0.3$ & $-1/12$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0.55$\\
+D2 & $-0.4$ & $0$ & $1/12$ & $-0.05$ & $0$ & $0$ & $0$ & $0.80$\\
+D3 & $0.4$ & $0$ & $0$ & $0$ & $0$ & $-0.25$ & $1/12$ & $0.90$\\
+D4 & $-0.8$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0.80$\\
+D5 & $0.5$ & $0$ & $0$ & $0$ & $0$ & $-1$ & $0$ & $1.50$\\
+CX & $-0.095$ & $11/300$ & $-2/75$ & $0.055$ & $-0.065$ & $0.1$ & $-11/480$ & $0.81$\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of the designs in the convention of~\eqref{eq:model}. D1--D4 and CX lie in $\cD$. D5 lies outside $\cD$, but its reduced vector~\eqref{eq:reduced} has $\beta'_{K_{1,2}}=0.5+4/n$, so Corollary~\ref{cor:reduction} covers it given $M$.}
+\label{tab:designs}
+\end{table}
+
+\paragraph{Exact enumeration.} For D1 and CX at $\rho=0.3$, D2 and D3 at $\rho=0.5$, and $n=5,6,7$, all $2^N$ graphs were summed with integer subgraph counts. Over the edge, two-star, triangle and total two-star indicators, the largest ratio of a covariance to the bound of Lemma~\ref{lem:cov}, computed with the exact influence matrix, was $0.9855$, and $0.8012$ over pairs of distinct functions. All spectral gaps of $P$ computed at $n=5,6$ exceed $(1-\alpha)/N$ (the smallest ratio of gap to bound was $1.95$). The identities~\eqref{eq:affine} reproduce the conditional laws on every slice to within $2\cdot10^{-15}$ in total variation.
+
+\paragraph{Simulations.} For each design, $\rho\in\{0.3,0.5\}$ and $n\in\{25,50,100,200\}$, two chains of the random-scan Glauber dynamics were run from the empty and the complete graph, and two chains of a swap dynamics on the slice $m=\mathrm{round}(N\rho)$. The largest split $\widehat R$ was $1.003$, and standard errors come from a block bootstrap. Averaging the absolute values over the eight settings of D1--D4 and fitting $\log$ against $\log n$ gives the slopes in Table~\ref{tab:slopes}. Table~\ref{tab:n200} compares the estimates at $n=200$ with Proposition~\ref{prop:constants}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Quantity & Slope & Prediction\\
+\midrule
+Covariance of adjacent edges & $-1.002\pm0.003$ & $-1$\\
+Covariance of disjoint edges & $-2.145\pm0.050$ & $-2$\\
+$\widetilde p-\rho$ & $-0.996\pm0.012$ & $-1$\\
+$\Var Q_+$, $\Var Q_-$ & $-2.014\pm0.009$, $-2.022\pm0.008$ & $-2$\\
+Kolmogorov distance of $(W-m_n)/s_n$ given $M$ & $-0.477\pm0.021$ & ---\\
+\bottomrule
+\end{tabular}
+\caption{Fitted log--log slopes over $n=25,\dots,200$ for D1--D4, with one bootstrap standard error. Theorem~\ref{th:cclt} bounds the Wasserstein distance; the Kolmogorov distance fell from $0.152$ to $0.056$. For D5 its slope was $-0.482\pm0.056$.}
+\label{tab:slopes}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Design & $\rho$ & $nc_1$ & $n^2c_2$ & $n(\widetilde p-\rho)$\\
+\midrule
+D1 & 0.3 & $0.0215\pm0.0004$ / $0.0219$ & $-0.015\pm0.013$ / $0.010$ & $-0.163\pm0.017$ / $-0.161$\\
+D1 & 0.5 & $0.0236\pm0.0005$ / $0.0240$ & $0.006\pm0.014$ / $0.010$ & $-0.286\pm0.021$ / $-0.292$\\
+D2 & 0.3 & $-0.0270\pm0.0003$ / $-0.0272$ & $0.003\pm0.011$ / $0.009$ & $0.136\pm0.013$ / $0.144$\\
+D2 & 0.5 & $-0.0351\pm0.0003$ / $-0.0349$ & $0.014\pm0.009$ / $0.010$ & $0.226\pm0.014$ / $0.248$\\
+D3 & 0.3 & $0.0422\pm0.0004$ / $0.0424$ & $-0.047\pm0.010$ / $-0.072$ & $-0.033\pm0.017$ / $-0.007$\\
+D3 & 0.5 & $0.0613\pm0.0008$ / $0.0625$ & $-0.070\pm0.018$ / $-0.060$ & $-0.274\pm0.021$ / $-0.293$\\
+D4 & 0.3 & $-0.0535\pm0.0002$ / $-0.0528$ & $0.043\pm0.006$ / $0.043$ & $0.259\pm0.008$ / $0.261$\\
+D4 & 0.5 & $-0.0713\pm0.0003$ / $-0.0714$ & $0.069\pm0.007$ / $0.064$ & $0.443\pm0.009$ / $0.444$\\
+\bottomrule
+\end{tabular}
+\caption{Estimates at $n=200$ (with one bootstrap standard error) against the limits of Proposition~\ref{prop:constants}, written as estimate / limit.}
+\label{tab:n200}
+\end{table}
+
+All $32$ adjacent covariances estimated for D1--D4 have the predicted sign. The disjoint covariances are of order $n^{-2}$ and their estimates are noisy. At $n=200$ the scaled variances $n^2\Var Q_\pm$ for D1--D4 differ from the limits of Remark~\ref{rem:qvar} by $0.004$ and $0.005$ on average. Given $M$, the mean of $(W-m_n)/s_n$ moved from $-0.25$ to $-0.10$ and its standard deviation from $0.89$ to $0.99$ between $n=25$ and $n=200$, averaged over D1--D4. The edge-count histograms agree with the rounded normal laws to within the Monte Carlo error: at $n=200$ the largest point-probability error was $0.0033$, the same as for independent samples of the same size from the rounded normal law. Resolving the rate $n^{-3/2}$ of Theorem~\ref{th:edges}(c) would need far more samples.
+
+\section*{Acknowledgments and AI-use declaration}
+Claude (Anthropic) is gratefully acknowledged as a mathematical interlocutor, for checking the proofs and for writing this note. Codex, OpenAI's coding agent, developed the first complete version of the arguments, including the exchangeable pair of Section~\ref{sec:swap} and the coupling of Section~\ref{sec:vanishing}, and wrote and ran the exact computations and simulations of Appendix~\ref{app:numerics}. Perplexity contributed crucial references and helpful analytical insights. The author originated the research question, directed the investigation and retains full responsibility for the content of this note and for any remaining errors. The preparation of this note used substantial generative AI assistance, including draft text, derivations, proof checking and bibliographical searches. No AI system is listed as an author.
+
+\begin{thebibliography}{99}
+\bibitem{BBS11} S.~Bhamidi, G.~Bresler, A.~Sly, Mixing time of exponential random graphs, Ann.\ Appl.\ Probab.\ 21 (2011), 2146--2170.
+\bibitem{BN18} G.~Bresler, D.~Nagaraj, Optimal single sample tests for structured versus unstructured network data, Proceedings of the 31st Conference on Learning Theory, PMLR 75 (2018), 1657--1690; arXiv:1802.06186.
+\bibitem{BD97} R.~Bubley, M.~Dyer, Path coupling: a technique for proving rapid mixing in Markov chains, Proceedings of the 38th Annual Symposium on Foundations of Computer Science (FOCS 1997), 223--231.
+\bibitem{CD13} S.~Chatterjee, P.~Diaconis, Estimating and understanding exponential random graph models, Ann.\ Statist.\ 41 (2013), 2428--2461.
+\bibitem{CGS11} L.~H.~Y. Chen, L.~Goldstein, Q.-M.~Shao, Normal Approximation by Stein's Method, Springer, 2011.
+\bibitem{FLSW} X.~Fang, S.-H.~Liu, Z.~Su, X.~Wang, Conditional central limit theorems for exponential random graphs, arXiv:2506.15159.
+\bibitem{FLSZ} X.~Fang, S.-H.~Liu, Q.-M.~Shao, Y.-K.~Zhao, Normal approximation for exponential random graphs, Probab.\ Theory Related Fields (2025), doi:10.1007/s00440-025-01397-2; arXiv:2404.01666.
+\bibitem{FLW} X.~Fang, S.-H.~Liu, X.~Wang, Mixing time of conditional two star exponential random graphs, arXiv:2609.14335.
+\bibitem{Fo82} H.~F\"ollmer, A covariance estimate for Gibbs measures, J.\ Funct.\ Anal.\ 46 (1982), 387--395.
+\bibitem{FS86} O.~Frank, D.~Strauss, Markov graphs, J.\ Amer.\ Statist.\ Assoc.\ 81 (1986), 832--842.
+\bibitem{GN} S.~Ganguly, K.~Nam, Sub-critical exponential random graphs: concentration of measure and some applications, arXiv:1909.11080.
+\bibitem{GKP} R.~L.~Graham, D.~E.~Knuth, O.~Patashnik, Concrete Mathematics, 2nd ed., Addison--Wesley, 1994.
+\bibitem{LLL} H.-L.~Liu, S.-H.~Liu, D.~Lu, Fluctuations of subgraph counts in exponential random graphs, arXiv:2610.28078.
+\bibitem{MP25} E.~Magnanini, G.~Passuello, A standard CLT for triangles in a class of ERGs, arXiv:2507.17484.
+\bibitem{MX} S.~Mukherjee, Y.~Xu, Statistics of the two-star ERGM, Bernoulli 29 (2023), doi:10.3150/21-BEJ1448; arXiv:1310.4526.
+\bibitem{RR97} Y.~Rinott, V.~Rotar, On coupling constructions and rates in the CLT for dependent summands with applications to the antivoter model and weighted $U$-statistics, Ann.\ Appl.\ Probab.\ 7 (1997), 1080--1105.
+\bibitem{RR15} A.~R\"ollin, N.~Ross, Local limit theorems via Landau--Kolmogorov inequalities, Bernoulli 21 (2015), 851--880, doi:10.3150/13-BEJ590.
+\bibitem{R26} G.~Rossi, $k$-order random graphs: interactions among edge subsets via M\"obius inversion and symmetry orbits, preprint, 2026.
+\bibitem{SS} H.~Sambale, A.~Sinulis, Logarithmic Sobolev inequalities for finite spin systems and applications, Bernoulli 26 (2020), doi:10.3150/19-BEJ1172; arXiv:1807.07765.
+\bibitem{Ste86} C.~Stein, Approximate Computation of Expectations, IMS Lecture Notes Monograph Series 7, Institute of Mathematical Statistics, 1986.
+\bibitem{WP96} S.~Wasserman, P.~Pattison, Logit models and logistic regressions for social networks: I. An introduction to Markov graphs and $p^*$, Psychometrika 61 (1996), 401--425.
+\end{thebibliography}
+\end{document}
