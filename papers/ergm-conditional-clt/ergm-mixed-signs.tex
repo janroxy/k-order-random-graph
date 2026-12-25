@@ -85,7 +85,7 @@ Statement~(ii) improves the local rate of \cite{FLSW} also for ferromagnetic mod
 
 \paragraph{Scope.} We treat the two-star statistic only. The conjecture of \cite{FLSW} for general subgraph counts, and conditional limit theorems with mixed signs outside the Dobrushin region, remain open. This note grew out of the study of $k$-order random graphs \cite{R26}, in which conditioning on the number of edges is natural and the induced coefficients have mixed signs.
 
-\paragraph{Organization.} Section~\ref{sec:setting} states the results. Section~\ref{sec:glauber} gives the Poincar\'e inequality, covariance bounds and the mean edge density. Section~\ref{sec:patterns} proves the moment estimates and the drift identities. Section~\ref{sec:edges} proves Theorem~\ref{th:edges} and Proposition~\ref{prop:constants}. Section~\ref{sec:swap} proves Theorem~\ref{th:cclt} and its corollaries. Section~\ref{sec:vanishing} proves Theorem~\ref{th:vanishing}. Appendix~\ref{app:numerics} reports exact enumeration and simulations.
+\paragraph{Organization.} Section~\ref{sec:setting} states the results and, after each, describes what it means for the shape of the graph. Section~\ref{sec:glauber} gives the Poincar\'e inequality, covariance bounds and the mean edge density. Section~\ref{sec:patterns} proves the moment estimates and the drift identities. Section~\ref{sec:edges} proves Theorem~\ref{th:edges} and Proposition~\ref{prop:constants}. Section~\ref{sec:swap} proves Theorem~\ref{th:cclt} and its corollaries. Section~\ref{sec:vanishing} proves Theorem~\ref{th:vanishing}. Appendix~\ref{app:numerics} reports exact enumeration and simulations.
 
 \section{Setting and results}\label{sec:setting}
 
@@ -118,6 +118,8 @@ We write $d_K$ for the Kolmogorov distance (the supremum distance between distri
 
 \paragraph{Uniformity.} We fix $k$, the graphs $H_2,\dots,H_k$ and a compact set $\cK$ of vectors $(\beta_1,\dots,\beta_k)$ with $\alpha(\beta)<1$. The vector $\beta$ may depend on $n$ as long as it stays in $\cK$. All constants $C,c$ below depend only on $\cK$, the graphs, and the further parameters named in each statement ($K$, $s$, $\eps$); they do not depend on $n$, $m$ or $\beta\in\cK$.
 
+\paragraph{The graph at first order.} Whatever the signs of the coefficients, a graph $Y$ with law~\eqref{eq:model} and $\beta\in\cK$ looks at first order like the Erd\H{o}s--R\'enyi graph $G(n,\rho)$. Given all other pairs, each pair is an edge with probability between $c_0$ and $1-c_0$ for a constant $c_0>0$ (Section~\ref{sec:glauber}). Revealing the pairs one at a time therefore gives a coupling with $G(n,c_0)\subseteq Y\subseteq G(n,1-c_0)$, so with probability tending to one $Y$ is connected and has diameter two. By Lemmas~\ref{lem:mean} and~\ref{lem:lp}, $\norm{t(H,Y)-\rho^{e(H)}}_s=O(1/n)$ for each fixed graph $H$ and each $s\ge1$, and for every $\eps>0$ all degrees lie within $n^{1/2+\eps}$ of $(n-1)\rho$ with probability tending to one. In particular $Y$ is quasirandom in the sense of Chung, Graham and Wilson \cite{CGW89}: with probability tending to one, every set of at least $\eps n$ vertices spans edge density $\rho+o(1)$. The graph thus has no hubs and no denser or sparser regions. The coefficients and their signs show up only in the fluctuations, which the results below describe.
+
 \subsection{Results}
 
 \begin{theorem}[Edge count]\label{th:edges}
@@ -130,6 +132,8 @@ Let $\widetilde p=\E M/N$ and $\mu=\E M=N\widetilde p$. Then
 In particular, for every $K$ there are $c_K>0$ and $n_K$ such that $\Prb(M=m)\ge c_K/n$ whenever $|m-N\rho|\le Kn$ and $n\ge n_K$.
 \end{theorem}
 
+\emph{In the graph.} The graph has edge density $\rho$, as $G(n,\rho)$ does, and its number of edges fluctuates on the same scale $\sqrt N$, with variance multiplied by $1/d$. When $\varphi'(\rho)>0$, as for attractive terms, the edge count varies more than in $G(n,\rho)$; when $\varphi'(\rho)<0$ it varies less. Part~(c) says that the law of $M$ is a smooth discretized Gaussian down to single values, so the model is a smooth mixture of its fixed-edge slices $\{M=m\}$, which Theorem~\ref{th:cclt} describes.
+
 \begin{theorem}[Two-stars given the edge count]\label{th:cclt}
 Fix $K>0$ and $\eps>0$. For an integer $m$ with $|m-N\rho|\le Kn$ let $p=m/N$, let $q$ and $\tau$ be evaluated at $p$, and put
 \[
@@ -140,6 +144,8 @@ Then, uniformly in such $m$,
  d_W\Big(\law\big((W-m_n)/s_n\,\big|\,M=m\big),\,Z\Big)\le C_{K,\eps}\,n^{-1/2+\eps}.
 \]
 \end{theorem}
+
+\emph{In the graph.} Since the degrees add up to $2m$, the two-star count $W=\sum_j\binom{d_j}2$ given $M=m$ measures only how unevenly the edges are spread over the vertices. A positive $\Psi$ spreads the degrees more widely around $2m/n$, and a negative $\Psi$ makes the graph closer to regular, always on the scale $\sqrt n$. Triangles and longer paths affect this spread only through their contributions to $\Psi$.
 
 \begin{remark}\label{rem:cclt}
 (1) The centre and the scale depend on the higher coefficients only through $\Psi(p)$. Graphs without two-stars, such as two disjoint edges, do not enter them, although they enter $\rho$ and $d$.
@@ -166,6 +172,8 @@ where terms with $w_i=0$ or $t_i=0$ are omitted,
 
 For example, for the two-star model ($k=2$, $H_2=K_{1,2}$) with $\beta_2=-0.8$ at $\rho=1/2$, formula~\eqref{eq:meanlim} gives $n(\widetilde p-\rho)\to4/9$; simulations at $n=200$ give $0.443\pm0.009$ (Appendix~\ref{app:numerics}). Proposition~\ref{prop:constants} is an asymptotic equality, with signs: a repulsive two-star term ($\Psi<0$) makes adjacent edges negatively correlated. The covariance bounds of Section~\ref{sec:glauber} give only the orders $1/n$ and $1/n^2$.
 
+\emph{In the graph.} Two edges at a common vertex attract each other when $\Psi>0$ and repel each other when $\Psi<0$; this is the edge-level source of the degree spread in Theorem~\ref{th:cclt}. The covariance of two disjoint edges is what remains of the edge-count variance $Nq/d$ after the contributions of single edges and of pairs sharing a vertex. The mean degree differs from $(n-1)\rho$ by about $n(\widetilde p-\rho)$, a constant given by~\eqref{eq:meanlim}; in the example above each vertex has on average $4/9$ more neighbours.
+
 \begin{corollary}[Degree variance]\label{cor:degree}
 Let $d_j$ be the degree of vertex $j$ and $s^2=n^{-1}\sum_j(d_j-2M/n)^2$. On $\{M=m\}$, with $p,q,\tau,m_n,s_n$ as in Theorem~\ref{th:cclt},
 \[
@@ -179,6 +187,8 @@ satisfies $\sqrt n\,(\widehat\Psi-\Psi(\rho))\to N\big(0,1/(2q_\rho^2\tau(\rho)^
 \end{corollary}
 
 For $k=2$ and $H_2=K_{1,2}$ we have $\Psi=\beta_2$, so $\widehat\Psi$ estimates the two-star coefficient at rate $n^{-1/2}$. Statistics of this kind for the two-star model were studied by Mukherjee and Xu \cite{MX}.
+
+\emph{In the graph.} The degree variance of the graph is $\tau$ times that of a uniform random graph with the same number of edges, and so is its standard deviation from sample to sample. The spread of the degrees is therefore the feature of the shape that carries the interactions at this order: a single graph determines $\Psi$ up to $O(n^{-1/2})$, while graphs without two-stars, such as two disjoint edges, do not enter $\tau$.
 
 The Erd\H{o}s--R\'enyi hypothesis $\beta_2=\dots=\beta_k=0$ makes the law given $M=m$ uniform on the graphs with $m$ edges. Under this uniform law write $\E_0$ and $\Var_0$; with $L=N(n-2)$, $\delta=2(n-2)$ and $p_j=\ff mj/\ff Nj$ we have $\E_0W=Lp_2$ and
 \begin{equation}\label{eq:nullvar}
@@ -194,6 +204,8 @@ where $\E(|R|\mid M=m)\le C_Kn^{-1/2}$. Consequently $\Prb(Z_W>z\mid M=m)=\Prb(\
 \end{corollary}
 
 If $\Psi$ is of order $n^{-1/2}$, for instance $\Psi(\rho)=\theta/\sqrt n$ along a sequence of models in $\cK$, then $\tau\to1$ and $\Delta_n\to\sqrt2\,q_\rho\theta$, so the test has nontrivial limiting power on this scale. The proof needs the null standard deviation with relative error $o(n^{-1/2})$, because $\Delta_n$ grows like $\sqrt n$ for fixed alternatives; formula~\eqref{eq:nullvar} gives relative error $O(1/n)$.
+
+\emph{In the graph.} The test asks whether the degrees of the observed graph are more or less spread out than those of a uniform graph with the same number of edges. A fixed $\Psi\ne0$ changes the degree variance by a constant factor, and the two-sided test detects it with probability tending to one. A $\Psi$ of order $n^{-1/2}$ changes it by a relative amount of order $n^{-1/2}$, which is just detectable.
 
 \paragraph{Models with at most three edges.} Given $M$, disconnected counts with at most three edges are affine in connected ones. Writing $N_H$ for the number of copies of $H$ in $y$ (so that $\inj(H,y)=|\mathrm{Aut}\,H|\,N_H$), one has
 \begin{equation}\label{eq:affine}
@@ -219,6 +231,8 @@ Let $e_i\le3$ for all $i$, and suppose that the limiting reduced vector $(\beta_
 
 For example, $\beta_{K_{1,2}}=0.5$ and $\beta_{2K_2}=-1$ give $\alpha=1.5$, but the reduced vector has $\beta'_{K_{1,2}}=0.5+4/n$ and $\alpha=0.5+4/n$. For larger $k$ a disconnected count can contain a product of two connected counts, and no such reduction is available; Theorem~\ref{th:cclt} handles disconnected graphs directly.
 
+\emph{In the graph.} By~\eqref{eq:affine}, $N_{2K_2}=\binom M2-W$, so a term in pairs of disjoint edges acts mainly on the number of edges: it reweights the law of $M$, and on a slice $\{M=m\}$ it is a two-star term of size $O(1/n)$. A two-star together with a separate edge acts on a slice as a two-star with $\rho$ times its coefficient, plus small terms in triangles, three-stars and paths. For patterns with at most three edges, the shape of the graph at a given number of edges is thus governed by connected patterns only.
+
 \paragraph{Vanishing perturbations of a ferromagnetic model.} Let $\beta=\beta^{(n)}\to\beta^0$, where $\beta^0_i\ge0$ for $i\ge2$ and the mean-field map $\varphi_0$ of $\beta^0$ has a unique fixed point $\rho_0$ with $\varphi_0'(\rho_0)<1$. The coefficients $\beta^{(n)}_i$ may have either sign. For large $n$ the map $\varphi$ of $\beta^{(n)}$ has a unique fixed point $\rho_n\to\rho_0$ (Section~\ref{sec:vanishing}).
 
 \begin{theorem}\label{th:vanishing}
@@ -230,6 +244,8 @@ Here the limiting model may lie outside $\cD$: a subcritical ferromagnetic model
 \begin{corollary}\label{cor:reduced}
 Let $e_i\le3$ for all $i$. Suppose that the limiting reduced vector of Corollary~\ref{cor:reduction} has nonnegative coefficients and that, with the edge coefficient chosen to make $\rho$ a fixed point, the limiting reduced model is subcritical with unique fixed point $\rho$. Then the conclusion of Theorem~\ref{th:cclt} holds, uniformly for $|m-N\rho|\le Kn$.
 \end{corollary}
+
+\emph{In the graph.} A repulsive perturbation that vanishes as $n$ grows leaves the picture of the ferromagnetic limit model in place: the degree spread $\tau$, the edge-count fluctuations and the conditional law of the two-star count are computed from the perturbed coefficients and converge to those of the limit model. This covers models whose coefficients are attractive but whose reduced coefficients on a slice, as in~\eqref{eq:reduced}, are slightly repulsive.
 
 \section{Glauber dynamics, a Poincar\'e inequality and covariances}\label{sec:glauber}
 
@@ -818,6 +834,7 @@ Claude (Anthropic) is gratefully acknowledged as the mathematical interlocutor, 
 \bibitem{BD97} R.~Bubley, M.~Dyer, Path coupling: a technique for proving rapid mixing in Markov chains, Proceedings of the 38th Annual Symposium on Foundations of Computer Science (FOCS 1997), IEEE Computer Society, 1997, 223--231, doi:10.1109/SFCS.1997.646111.
 \bibitem{CD13} S.~Chatterjee, P.~Diaconis, Estimating and understanding exponential random graph models, Ann.\ Statist.\ 41 (2013), no.~5, 2428--2461, doi:10.1214/13-AOS1155.
 \bibitem{CGS11} L.~H.~Y. Chen, L.~Goldstein, Q.-M.~Shao, Normal Approximation by Stein's Method, Probability and Its Applications, Springer, Berlin, Heidelberg, 2011, doi:10.1007/978-3-642-15007-4.
+\bibitem{CGW89} F.~R.~K. Chung, R.~L. Graham, R.~M. Wilson, Quasi-random graphs, Combinatorica 9 (1989), no.~4, 345--362, doi:10.1007/BF02125347.
 \bibitem{FLSW} X.~Fang, S.-H.~Liu, Z.~Su, X.~Wang, Conditional central limit theorems for exponential random graphs, arXiv:2506.15159 (2025).
 \bibitem{FLSZ} X.~Fang, S.-H.~Liu, Q.-M.~Shao, Y.-K.~Zhao, Normal approximation for exponential random graphs, Probab.\ Theory Related Fields 196 (2026), no.~1--2, 551--590, doi:10.1007/s00440-025-01397-2; arXiv:2404.01666.
 \bibitem{FLW} X.~Fang, S.-H.~Liu, X.~Wang, Mixing time of conditional two star exponential random graphs, arXiv:2609.14335 (2026).
