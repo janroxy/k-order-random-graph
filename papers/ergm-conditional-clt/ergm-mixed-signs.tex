@@ -627,7 +627,7 @@ Fix $K>0$ and an integer $m$ with $|m-N\rho|\le Kn$. From now on $p=m/N$, so tha
 \begin{equation}\label{eq:transfer}
  \norm F_{L^r(\Prb_m)}\le\norm F_s\,\Prb(M=m)^{-1/s}=O_{r,\eps}(n^{b+\eps}),
 \end{equation}
-by H\"older's inequality and Theorem~\ref{th:edges}, choosing $s\ge r$ with $1/s<\eps$. We prove all estimates under $\mu$ and pay this loss once.
+by H\"older's inequality and Theorem~\ref{th:edges}, choosing $s\ge r$ with $1/s<\eps$. We prove all estimates under $\mu$ and apply~\eqref{eq:transfer} only at the end, in the proof of Theorem~\ref{th:cclt}; this is the only source of the factor $n^{\eps}$ there.
 
 \subsection{An exchangeable pair on the slice}
 From a graph $y$ choose an ordered pair $(e,f)$ uniformly from $E_n\times E_n$. If $y_e=1$ and $y_f=0$, move to $y'=y-e+f$ (delete $e$, insert $f$) with probability $(1-\pi_e(y))\,\pi_f(y^{e0})$; otherwise stay at $y$. This is a heat-bath step down at $e$ followed by a heat-bath step up at $f$, in which every other outcome is replaced by staying. The kernel preserves $M$. For a move $y\to y'$ let $z=y^{e0}=y'^{f0}$ be the common intermediate graph. Its stationary flow is
