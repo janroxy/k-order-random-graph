@@ -106,7 +106,7 @@ the second sum running over unordered pairs. Recall from the introduction that $
 \]
 For each $i$ let $w_i$ be the number of unordered pairs of edges of $H_i$ that share a vertex, $b_i$ the number of pairs of disjoint edges, and $t_i$ the number of triangles; thus $w_i+b_i=\binom{e_i}2$, since two distinct edges share at most one vertex. For example, $(w_i,b_i,t_i)$ is $(1,0,0)$ for $K_{1,2}$, $(3,0,1)$ for $K_3$, $(3,0,0)$ for $K_{1,3}$, $(2,1,0)$ for the path $P_4$ and $(0,1,0)$ for $2K_2$. The count $w_i$ enters $\Psi$ below, $b_i$ enters only the influence bound of Lemma~\ref{lem:influence}, and $t_i$ enters only Proposition~\ref{prop:constants} and the field expansion of Lemma~\ref{lem:field}. We write $\ff xr=x(x-1)\cdots(x-r+1)$ for falling factorials, following Graham, Knuth and Patashnik \cite{GKP}. Let $\sigma(t)=1/(1+e^{-t})$ and $\logit p=\log(p/(1-p))$.
 
-The mean-field approximation, explained below, uses three polynomial functions of an edge density $x\in[0,1]$: the mean field $\Phi$, the mean-field map $\varphi$, and the two-star interaction $\Psi$,
+The mean-field approximation, explained below, uses three functions of an edge density $x\in[0,1]$: the mean field $\Phi$ and the two-star interaction $\Psi$, which are polynomials, and the mean-field map $\varphi$, a logistic function of $\Phi$,
 \[
  \Phi(x)=\sum_{i=1}^k\beta_ie_ix^{e_i-1},\qquad \varphi(x)=\sigma\big(2\Phi(x)\big),\qquad \Psi(x)=\sum_{i=2}^k\beta_iw_ix^{e_i-2}.
 \]
