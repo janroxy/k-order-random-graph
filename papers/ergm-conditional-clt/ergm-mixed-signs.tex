@@ -132,6 +132,8 @@ Let $\widetilde p=\E M/N$ and $\mu=\E M=N\widetilde p$. Then
 In particular, for every $K$ there are $c_K>0$ and $n_K$ such that $\Prb(M=m)\ge c_K/n$ whenever $|m-N\rho|\le Kn$ and $n\ge n_K$.
 \end{theorem}
 
+Theorem~\ref{th:edges} is proved in Section~\ref{sec:proofedges}; part~(a) is Lemma~\ref{lem:mean}.
+
 \emph{In the graph.} The graph has edge density $\rho$, as $G(n,\rho)$ does, and its number of edges fluctuates on the same scale $\sqrt N$, with variance multiplied by $1/d$. When $\varphi'(\rho)>0$, as for attractive terms, the edge count varies more than in $G(n,\rho)$; when $\varphi'(\rho)<0$ it varies less. Part~(c) says that the law of $M$ is a smooth discretized Gaussian down to single values, so the model is a smooth mixture of its fixed-edge slices $\{M=m\}$, which Theorem~\ref{th:cclt} describes.
 
 \begin{theorem}[Two-stars given the edge count]\label{th:cclt}
@@ -144,6 +146,8 @@ Then, uniformly in such $m$,
  d_W\Big(\law\big((W-m_n)/s_n\,\big|\,M=m\big),\,Z\Big)\le C_{K,\eps}\,n^{-1/2+\eps}.
 \]
 \end{theorem}
+
+Theorem~\ref{th:cclt} is proved in Section~\ref{sec:proofcclt}.
 
 \emph{In the graph.} Since the degrees add up to $2m$, the two-star count $W=\sum_j\binom{d_j}2$ given $M=m$ measures only how unevenly the edges are spread over the vertices. A positive $\Psi$ spreads the degrees more widely around $2m/n$, and a negative $\Psi$ makes the graph closer to regular, always on the scale $\sqrt n$. Triangles and longer paths affect this spread only through their contributions to $\Psi$.
 
@@ -170,6 +174,8 @@ where terms with $w_i=0$ or $t_i=0$ are omitted,
 \end{equation}
 \end{proposition}
 
+Proposition~\ref{prop:constants} is proved in Section~\ref{sec:proofconstants}.
+
 For example, for the two-star model ($k=2$, $H_2=K_{1,2}$) with $\beta_2=-0.8$ at $\rho=1/2$, formula~\eqref{eq:meanlim} gives $n(\widetilde p-\rho)\to4/9$; simulations at $n=200$ give $0.443\pm0.009$ (Appendix~\ref{app:numerics}). Proposition~\ref{prop:constants} is an asymptotic equality, with signs: a repulsive two-star term ($\Psi<0$) makes adjacent edges negatively correlated. The covariance bounds of Section~\ref{sec:glauber} give only the orders $1/n$ and $1/n^2$.
 
 \emph{In the graph.} Two edges at a common vertex attract each other when $\Psi>0$ and repel each other when $\Psi<0$; this is the edge-level source of the degree spread in Theorem~\ref{th:cclt}. The covariance of two disjoint edges is what remains of the edge-count variance $Nq/d$ after the contributions of single edges and of pairs sharing a vertex. The mean degree differs from $(n-1)\rho$ by about $n(\widetilde p-\rho)$, a constant given by~\eqref{eq:meanlim}; in the example above each vertex has on average $4/9$ more neighbours.
@@ -186,14 +192,17 @@ Hence, given $M=m$, $\sqrt{n-1}\,(s^2/((n-1)q)-\tau)$ is within $C_{K,\eps}n^{-1
 satisfies $\sqrt n\,(\widehat\Psi-\Psi(\rho))\to N\big(0,1/(2q_\rho^2\tau(\rho)^2)\big)$ in law.
 \end{corollary}
 
+Corollary~\ref{cor:degree} is proved in Section~\ref{sec:proofcor}.
+
 For $k=2$ and $H_2=K_{1,2}$ we have $\Psi=\beta_2$, so $\widehat\Psi$ estimates the two-star coefficient at rate $n^{-1/2}$. Statistics of this kind for the two-star model were studied by Mukherjee and Xu \cite{MX}.
 
 \emph{In the graph.} The degree variance of the graph is $\tau$ times that of a uniform random graph with the same number of edges, and so is its standard deviation from sample to sample. The spread of the degrees is therefore the feature of the shape that carries the interactions at this order: a single graph determines $\Psi$ up to $O(n^{-1/2})$, while graphs without two-stars, such as two disjoint edges, do not enter $\tau$.
 
 The Erd\H{o}s--R\'enyi hypothesis $\beta_2=\dots=\beta_k=0$ makes the law given $M=m$ uniform on the graphs with $m$ edges. Under this uniform law write $\E_0$ and $\Var_0$; with $L=N(n-2)$, $\delta=2(n-2)$ and $p_j=\ff mj/\ff Nj$ we have $\E_0W=Lp_2$ and
 \begin{equation}\label{eq:nullvar}
- \Var_0W=L(p_2-p_4)+N\delta(\delta-1)(p_3-p_4)+L^2(p_4-p_2^2).
+ \Var_0W=L(p_2-p_4)+N\delta(\delta-1)(p_3-p_4)+L^2(p_4-p_2^2),
 \end{equation}
+as shown in the proof of Corollary~\ref{cor:test}.
 
 \begin{corollary}[Conditional two-star test]\label{cor:test}
 Let $Z_W=(W-\E_0W)/(\Var_0W)^{1/2}$. Under a model as in Theorem~\ref{th:cclt}, given $M=m$,
@@ -202,6 +211,8 @@ Let $Z_W=(W-\E_0W)/(\Var_0W)^{1/2}$. Under a model as in Theorem~\ref{th:cclt}, 
 \]
 where $\E(|R|\mid M=m)\le C_Kn^{-1/2}$. Consequently $\Prb(Z_W>z\mid M=m)=\Prb(\tau Z+\Delta_n>z)+o(1)$ uniformly in $z\in\mathbb R$ and in $m$ with $|m-N\rho|\le Kn$.
 \end{corollary}
+
+Corollary~\ref{cor:test} is proved in Section~\ref{sec:proofcor}.
 
 If $\Psi$ is of order $n^{-1/2}$, for instance $\Psi(\rho)=\theta/\sqrt n$ along a sequence of models in $\cK$, then $\tau\to1$ and $\Delta_n\to\sqrt2\,q_\rho\theta$, so the test has nontrivial limiting power on this scale. The proof needs the null standard deviation with relative error $o(n^{-1/2})$, because $\Delta_n$ grows like $\sqrt n$ for fixed alternatives; formula~\eqref{eq:nullvar} gives relative error $O(1/n)$.
 
@@ -214,7 +225,7 @@ If $\Psi$ is of order $n^{-1/2}$, for instance $\Psi(\rho)=\theta/\sqrt n$ along
  N_{3K_2}&=\tbinom M3-(M-2)W+2N_{K_3}+2N_{K_{1,3}}+N_{P_4},
 \end{aligned}
 \end{equation}
-by counting a marked two-star together with a third edge. Hence, given $M=m$, a model with all $e_i\le3$ has the law of the model with only the connected graphs $K_{1,2},K_3,K_{1,3},P_4$ and the reduced coefficients
+the first and the third by classifying pairs and triples of edges, the second by counting a marked two-star together with a third edge. Substituting~\eqref{eq:affine} into the energy, with $\inj(H,y)=|\mathrm{Aut}\,H|\,N_H$, shows that, given $M=m$, a model with all $e_i\le3$ has the law of the model with only the connected graphs $K_{1,2},K_3,K_{1,3},P_4$ and the reduced coefficients
 \begin{equation}\label{eq:reduced}
 \begin{aligned}
  \beta'_{K_{1,2}}&=\beta_{K_{1,2}}-\frac{4\beta_{2K_2}}{n}+\frac{2(m-2)}{n^2}\Big(\beta_{K_{1,2}\sqcup K_2}-\frac{12\beta_{3K_2}}{n}\Big),\qquad
@@ -226,8 +237,10 @@ by counting a marked two-star together with a third edge. Hence, given $M=m$, a 
 and any edge coefficient, which does not change the law on the slice. On the window $|m-N\rho|\le Kn$ the first coefficient is $\beta_{K_{1,2}}+\rho\beta_{K_{1,2}\sqcup K_2}+O(1/n)$, and the others converge to $\beta_{K_3},\beta_{K_{1,3}},\beta_{P_4}$.
 
 \begin{corollary}[Reduction]\label{cor:reduction}
-Let $e_i\le3$ for all $i$, and suppose that the limiting reduced vector $(\beta_{K_{1,2}}+\rho\beta_{K_{1,2}\sqcup K_2},\beta_{K_3},\beta_{K_{1,3}},\beta_{P_4})$ satisfies~\eqref{eq:dobrushin}. Then the conclusion of Theorem~\ref{th:cclt} holds for the original model, uniformly for $|m-N\rho|\le Kn$, with $\Psi$ computed from the original coefficients.
+Let $\rho\in(0,1)$, let $e_i\le3$ for all $i$, and suppose that the limiting reduced vector $(\beta_{K_{1,2}}+\rho\beta_{K_{1,2}\sqcup K_2},\beta_{K_3},\beta_{K_{1,3}},\beta_{P_4})$ satisfies~\eqref{eq:dobrushin}. Then the conclusion of Theorem~\ref{th:cclt} holds for the original model, uniformly for $|m-N\rho|\le Kn$, with $\Psi$ computed from the original coefficients.
 \end{corollary}
+
+Corollary~\ref{cor:reduction} is proved in Section~\ref{sec:proofcor}.
 
 For example, $\beta_{K_{1,2}}=0.5$ and $\beta_{2K_2}=-1$ give $\alpha=1.5$, but the reduced vector has $\beta'_{K_{1,2}}=0.5+4/n$ and $\alpha=0.5+4/n$. For larger $k$ a disconnected count can contain a product of two connected counts, and no such reduction is available; Theorem~\ref{th:cclt} handles disconnected graphs directly.
 
@@ -239,11 +252,15 @@ For example, $\beta_{K_{1,2}}=0.5$ and $\beta_{2K_2}=-1$ give $\alpha=1.5$, but 
 Under these assumptions, Theorem~\ref{th:cclt} holds with $\rho_n$ in place of $\rho$, and Theorem~\ref{th:edges} holds with $\rho_n$ in place of $\rho$ and with the bounds in (b) and (c) multiplied by a fixed power of $\log n$.
 \end{theorem}
 
+Theorem~\ref{th:vanishing} is proved in Section~\ref{sec:vanishing}.
+
 Here the limiting model may lie outside $\cD$: a subcritical ferromagnetic model can have $\alpha\ge1$. The finite coefficients may be repulsive, which places the model outside the scope of \cite{FLSW} for every $n$. This happens in the reduction~\eqref{eq:reduced}: if $\beta_{K_{1,2}\sqcup K_2}>0$ and $\beta_{K_3}=\beta_{K_{1,3}}=\beta_{P_4}=0$, the reduced coefficients of $K_3$, $K_{1,3}$ and $P_4$ are negative for every $n$, although they tend to zero.
 
 \begin{corollary}\label{cor:reduced}
 Let $e_i\le3$ for all $i$. Suppose that the limiting reduced vector of Corollary~\ref{cor:reduction} has nonnegative coefficients and that, with the edge coefficient chosen to make $\rho$ a fixed point, the limiting reduced model is subcritical with unique fixed point $\rho$. Then the conclusion of Theorem~\ref{th:cclt} holds, uniformly for $|m-N\rho|\le Kn$.
 \end{corollary}
+
+Corollary~\ref{cor:reduced} is proved at the end of Section~\ref{sec:vanishing}.
 
 \emph{In the graph.} A repulsive perturbation that vanishes as $n$ grows leaves the picture of the ferromagnetic limit model in place: the degree spread $\tau$, the edge-count fluctuations and the conditional law of the two-star count are computed from the perturbed coefficients and converge to those of the limit model. This covers models whose coefficients are attractive but whose reduced coefficients on a slice, as in~\eqref{eq:reduced}, are slightly repulsive.
 
@@ -542,7 +559,7 @@ Then $f$ and $f'$ are bounded by absolute constants, and for Lipschitz $h$ the d
 \end{equation}
 where the indicator is present only for $h=\ind\{\cdot\le t\}$.
 
-\subsection{Proof of Theorem~\ref{th:edges}}
+\subsection{Proof of Theorem~\ref{th:edges}}\label{sec:proofedges}
 Part~(a) is Lemma~\ref{lem:mean}. For~(b) define the corrected observable
 \[
  V=M+\frac{\lambda_U}{2(1-a_*)n}\,U+\frac{\lambda_T}{3n}\,T .
@@ -569,7 +586,7 @@ With $l=\lceil\sqrt n\rceil$, \eqref{eq:smooth} and $d_K(M,G)=O(1/n)$ give~(c). 
 
 The averaging inequality is an elementary discrete version of the smoothing arguments used for local limit theorems, as in R\"ollin and Ross \cite{RR15}; with the rate $n^{-1}$ of~(b) and the smoothness~\eqref{eq:smooth} it gives the rate $n^{-3/2}$ directly.
 
-\subsection{Proof of Proposition~\ref{prop:constants}}
+\subsection{Proof of Proposition~\ref{prop:constants}}\label{sec:proofconstants}
 By exchangeability, $\E U=N(n-2)\big(c_1+(\widetilde p-\rho)^2\big)$ and
 \[
  \frac{\Var M}{N}=\widetilde p(1-\widetilde p)+2(n-2)c_1+\tbinom{n-2}2c_2 .
@@ -669,14 +686,14 @@ Since $J(f(Z_1')-f(Z_1))=J^2f'(Z_1)+O(|J|^3)$, we obtain
 \]
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{th:cclt}}
+\subsection{Proof of Theorem~\ref{th:cclt}}\label{sec:proofcclt}
 On the slice $S=0$, so $W=N(n-2)p^2+2p(n-2)S+U=N(n-2)p^2+U$ and
 \[
  Z_1:=\frac{W-m_n}{s_n}=\frac{U-U_*}{s_n},\qquad J=\frac{\Delta U}{s_n}.
 \]
 Apply Lemma~\ref{lem:stein} under $\Prb_m$ with $\lambda=2q/(N\tau)\asymp n^{-2}$ and $s_n\asymp n^{3/2}$. By Lemma~\ref{lem:swap} and~\eqref{eq:transfer}, the three terms are $n^2\cdot n^{-1+\eps}/n^{3/2}$, $n^{1/2+\eps}/(\lambda s_n^2)$ and $n^2\cdot n^{3/2+\eps}/n^{9/2}$, that is, $O_\eps(n^{-1/2+\eps})$, $O_\eps(n^{-1/2+\eps})$ and $O_\eps(n^{-1+\eps})$, since $\lambda s_n^2=2nq^3\tau$. The constants depend only on $\cK$, $K$ and $\eps$. \qed
 
-\subsection{Proofs of the corollaries}
+\subsection{Proofs of the corollaries}\label{sec:proofcor}
 
 \begin{proof}[Proof of Corollary~\ref{cor:degree}]
 Since $\sum_jd_j^2=2M+2W$, on the slice $s^2=2(W+m)/n-4m^2/n^2$. Using $2N/n=n-1$ and $U_*=Nq(\tau-1)$,
@@ -706,7 +723,7 @@ By~\eqref{eq:affine}, on the slice the energy of the original model equals, up t
 
 \section{Vanishing perturbations of a ferromagnetic model}\label{sec:vanishing}
 
-In this section $\beta=\beta^{(n)}\to\beta^0$ as in Theorem~\ref{th:vanishing}. We write $\widetilde O$ and $\widetilde O_s$ for $O$ and $O_s$ with an extra factor $(\log n)^{C}$, for a constant $C$ that may change from line to line. All constants depend on the sequence only through bounds that hold for large $n$.
+This section proves Theorem~\ref{th:vanishing}; the proof ends with the paragraph ``Conclusion'', and the proof of Corollary~\ref{cor:reduced} follows it. In this section $\beta=\beta^{(n)}\to\beta^0$ as in Theorem~\ref{th:vanishing}. We write $\widetilde O$ and $\widetilde O_s$ for $O$ and $O_s$ with an extra factor $(\log n)^{C}$, for a constant $C$ that may change from line to line. All constants depend on the sequence only through bounds that hold for large $n$.
 
 \paragraph{Fixed points.} The maps $\varphi$ of $\beta^{(n)}$ converge to $\varphi_0$ in $C^1[0,1]$. The function $\varphi_0(x)-x$ is positive at $0$, negative at $1$, vanishes only at $\rho_0$, and has derivative $\varphi_0'(\rho_0)-1<0$ there. Hence, for every small interval $I$ around $\rho_0$ and large $n$, $\varphi(x)-x$ has no zero outside $I$ and is strictly decreasing on $I$, so $\varphi$ has a unique fixed point $\rho_n\in I$, and $\rho_n\to\rho_0$.
 
