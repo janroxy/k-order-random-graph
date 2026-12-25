@@ -63,7 +63,7 @@ where $Z_n$ is the normalizing constant (the partition function)
 \[
  Z_n=\sum_{x\in\{0,1\}^{\binom{[n]}2}}\exp\Big(n^2\sum_{i=1}^k\beta_i\,t(H_i,x)\Big),
 \]
-the sum running over all $2^{\binom n2}$ simple graphs $x$ on $[n]$, $H_1=K_2$ is a single edge, $H_2,\dots,H_k$ are fixed finite simple graphs without isolated vertices, and $t(H,y)=\inj(H,y)/n^{v(H)}\in[0,1]$ is the density of injective homomorphisms of $H$ into $y$: here $\inj(H,y)$ is the number of injective maps from the vertices of $H$ to $[n]$ that send edges of $H$ to edges of $y$, and $v(H)$ is the number of vertices of $H$ (Section~\ref{sec:setting}). A positive coefficient $\beta_i$ favours copies of $H_i$ (a ferromagnetic, or attractive, term). A negative coefficient penalizes them (an antiferromagnetic, or repulsive, term). These models go back to Frank and Strauss \cite{FS86} and are a standard tool in the statistics of networks \cite{WP96}. Their mathematical study in the dense regime started with Bhamidi, Bresler and Sly \cite{BBS11} and Chatterjee and Diaconis \cite{CD13}.
+the sum running over all $2^{\binom n2}$ simple graphs $x$ on $[n]$, $H_1=K_2$ is a single edge, $H_2,\dots,H_k$ are fixed finite simple graphs without isolated vertices, and $t(H,y)$ is the density of injective homomorphisms of $H$ into $y$. Precisely, for a graph $H$ with $v(H)$ vertices and $e(H)$ edges, let $\inj(H,y)$ be the number of injective maps from the vertices of $H$ to $[n]$ that send edges of $H$ to edges of $y$; then $t(H,y)=\inj(H,y)/n^{v(H)}\in[0,1]$. A positive coefficient $\beta_i$ favours copies of $H_i$ (a ferromagnetic, or attractive, term). A negative coefficient penalizes them (an antiferromagnetic, or repulsive, term). These models go back to Frank and Strauss \cite{FS86} and are a standard tool in the statistics of networks \cite{WP96}. Their mathematical study in the dense regime started with Bhamidi, Bresler and Sly \cite{BBS11} and Chatterjee and Diaconis \cite{CD13}.
 
 When all of $\beta_2,\dots,\beta_k$ are nonnegative and the model is subcritical (its mean-field equation has a unique solution, which is stable; see Section~\ref{sec:setting}), a sample from~\eqref{eq:model} looks like an Erd\H{o}s--R\'enyi graph whose edge probability $p$ equals the mean-field solution $\rho$, and its fluctuations are well understood: concentration of measure \cite{GN}, normal approximation for the edge count \cite{FLSZ}, and a conditional central limit theorem for the number of two-stars given the number of edges \cite{FLSW}. A two-star is a copy of $K_{1,2}$, that is, two edges with a common endvertex; it is also called a wedge, or a path $P_3$.
 
@@ -98,7 +98,7 @@ Write $E_n=\binom{[n]}2$ for the set of $N=\binom n2$ unordered pairs of vertice
 \[
  M(y)=\sum_{e}y_e,\qquad W(y)=\sum_{\{e,f\}:\,e\sim f}y_ey_f ,
 \]
-the second sum running over unordered pairs. For a graph $H$ write $e(H)$ and $v(H)$ for its numbers of edges and vertices, and $\inj(H,y)$ for the number of injective maps $\iota\colon V(H)\to[n]$ with $y_{\iota(u)\iota(v)}=1$ for every edge $uv$ of $H$. Then $t(H,y)=\inj(H,y)/n^{v(H)}$, and the exponent in~\eqref{eq:model} is the energy
+the second sum running over unordered pairs. Recall from the introduction that $\inj(H,y)$ is the number of injective maps $\iota\colon V(H)\to[n]$ with $y_{\iota(u)\iota(v)}=1$ for every edge $uv$ of $H$, and $t(H,y)=\inj(H,y)/n^{v(H)}$. The exponent in~\eqref{eq:model} is the energy
 \[
  \cH(y)=\sum_{i=1}^k\beta_i\,n^{2-v_i}\inj(H_i,y),\qquad e_i=e(H_i),\quad v_i=v(H_i).
 \]
