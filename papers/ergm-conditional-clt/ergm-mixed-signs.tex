@@ -275,16 +275,29 @@ Corollary~\ref{cor:reduced} is proved at the end of Section~\ref{sec:vanishing}.
 
 \section{Glauber dynamics, a Poincar\'e inequality and covariances}\label{sec:glauber}
 
-Throughout Sections~\ref{sec:glauber}--\ref{sec:swap}, $\beta\in\cK$ and $Y$ denotes a random graph with law $\mu$. For a pair $e$ let $y^{e1}$ and $y^{e0}$ be $y$ with $y_e$ set to $1$ and to $0$, and $d_eF(y)=F(y^{e1})-F(y^{e0})$. The local field and the conditional edge probability are
-\[
- J_e=d_e\cH,\qquad \pi_e=\sigma(J_e)=\mu\big(Y_e=1\,\big|\,Y_f=y_f,\ f\ne e\big).
-\]
-A pair lies in the image of exactly $2e_i\ff{(n-2)}{v_i-2}$ injective maps of $H_i$, so $|J_e|\le2\sum_i|\beta_i|e_i$, and $\pi_e\in[c_0,1-c_0]$ for a constant $c_0>0$. Write $q_e=\pi_e(1-\pi_e)$.
+This section introduces the main tool of the proofs: a Markov chain on graphs whose stationary law is $\mu$, and the Poincar\'e inequality that it yields. Throughout Sections~\ref{sec:glauber}--\ref{sec:swap}, $\beta\in\cK$ and $Y$ denotes a random graph with law $\mu$. The letters $F$ and $G$ denote real functions of the graph, $F,G\colon\{0,1\}^{E_n}\to\mathbb R$, such as $M$ or $W$.
 
-The heat-bath Glauber dynamics chooses a pair $e$ uniformly and resamples $Y_e$ from its conditional law. Let $P_eF(y)=\pi_e(y)F(y^{e1})+(1-\pi_e(y))F(y^{e0})$ be the conditional expectation given the other coordinates, $P=N^{-1}\sum_eP_e$ the transition operator and $L=N(P-I)$ its generator. Each $P_e$ is an orthogonal projection in $L^2(\mu)$, so $P$ is self-adjoint with spectrum in $[0,1]$. Given the other coordinates, $F$ is affine in $Y_e$, and the conditional covariance of $F$ and $G$ is $q_e\,d_eF\,d_eG$. Hence
+\paragraph{Discrete derivatives and the local field.} For a pair $e$ let $y^{e1}$ and $y^{e0}$ be the graph $y$ with $e$ made an edge and a non-edge, respectively. The discrete derivative
+\[
+ d_eF(y)=F(y^{e1})-F(y^{e0})
+\]
+is the change of $F$ when $e$ is switched from non-edge to edge; it does not depend on $y_e$. The local field $J_e=d_e\cH$ is the change in the exponent of~\eqref{eq:model}. Since $\mu(y^{e1})/\mu(y^{e0})=e^{J_e}$, the conditional probability that $e$ is an edge, given all other pairs, is
+\[
+ \pi_e=\mu\big(Y_e=1\,\big|\,Y_f=y_f,\ f\ne e\big)=\frac{e^{J_e}}{1+e^{J_e}}=\sigma(J_e).
+\]
+A pair lies in the image of exactly $2e_i\ff{(n-2)}{v_i-2}$ injective maps of $H_i$ (choose the edge of $H_i$ sent to $e$, its orientation, and the images of the other $v_i-2$ vertices), and each such map changes $\cH$ by at most $|\beta_i|n^{2-v_i}$. Hence $|J_e|\le2\sum_i|\beta_i|e_i$, and $\pi_e\in[c_0,1-c_0]$ with $c_0=\sigma\big(-2\sum_i|\beta_i|e_i\big)>0$. We write $q_e=\pi_e(1-\pi_e)$ for the conditional variance of $Y_e$.
+
+\paragraph{The dynamics.} The heat-bath Glauber dynamics is the Markov chain on graphs that, at each step, chooses a pair $e$ uniformly at random and redraws $Y_e$ from its conditional law: $e$ becomes an edge with probability $\pi_e$ and a non-edge otherwise. Since each step redraws one coordinate from its conditional law under $\mu$, the law $\mu$ is stationary and the chain is reversible. In operator form, let
+\[
+ P_eF(y)=\pi_e(y)F(y^{e1})+\big(1-\pi_e(y)\big)F(y^{e0})=\E\big[F(Y)\,\big|\,Y_f=y_f,\ f\ne e\big]
+\]
+be the conditional expectation of $F$ given the other coordinates. Then $PF(y)=N^{-1}\sum_eP_eF(y)$ is the expected value of $F$ after one step from $y$, and $L=N(P-I)$ is the generator of the chain in continuous time, in which each pair is redrawn at rate one. Each $P_e$ is an orthogonal projection in $L^2(\mu)$, so $P$ is self-adjoint with spectrum in $[0,1]$.
+
+\paragraph{The Dirichlet form.} Given the other coordinates, $F=F(y^{e0})+Y_e\,d_eF$ is affine in $Y_e$, so the conditional covariance of $F$ and $G$ is $q_e\,d_eF\,d_eG$. Since $-L=\sum_e(I-P_e)$ and $\E[(F-P_eF)\,G]$ is the expected conditional covariance,
 \begin{equation}\label{eq:dirichlet}
  \E[(-LF)\,G]=\sum_e\E\big[q_e\,d_eF\,d_eG\big].
 \end{equation}
+The left side is the Dirichlet form of the chain. Combined with a bound on the spectral gap, it gives the Poincar\'e inequality of Proposition~\ref{prop:poincare}, which bounds the variance of any function by the sizes of its discrete derivatives; all moment bounds below rest on it.
 
 \begin{lemma}[Influences]\label{lem:influence}
 For $e\ne f$ let $C_{ef}=\sup_y|d_f\pi_e(y)|$. Put $a=\frac12\sum_{i\ge2}|\beta_i|w_i$ and $b=2\sum_{i\ge2}|\beta_i|b_i$. Then $C_{ef}\le a/n$ if $e\sim f$ and $C_{ef}\le b/n^2$ if $e\perp f$. Let $A_1$ and $A_2$ be the adjacency matrices of the relations $\sim$ and $\perp$ on $E_n$, and $\bar C=(a/n)A_1+(b/n^2)A_2$. Every row and column of $\bar C$ sums to at most $2a+b/2=\alpha$.
